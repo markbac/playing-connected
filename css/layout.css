@@ -100,3 +100,7 @@ svg .pl[tabindex]:focus-visible .dot{stroke:#fff;stroke-width:4}
 .rule h2{font-size:22px}
 .rule p{font-size:15px;line-height:1.45}
 .tabs{margin-top:10px}}
+.six{background:var(--surface);border:1px solid var(--line);border-left:6px solid #ffd23f;border-radius:10px;padding:14px 18px;margin:0 0 10px;max-width:780px}
+.six h3{font:700 26px/1 var(--display);text-transform:uppercase;margin:0 0 6px}
+.six p{margin:0 0 6px}
+.six ol{margin:0;padding-left:22px;display:grid;gap:4px}

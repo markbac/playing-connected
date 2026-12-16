@@ -413,3 +413,79 @@ scene('switch',{
         {t:.86,ball:[335,223],note:'Forward to the right winger, who has room to run at their full back.'},
         {t:1,ball:[335,223],note:'We moved them across, then went to the empty side. Patient, not rushed.'}]}
   }});
+
+/* ---------- 14. Full back and winger (Football DNA's wide combinations) ---------- */
+/* We attack up the left. Their right back (rb) and right midfielder (rm) are on our left of the screen. */
+var FW_O={g:[210,48],rb:[88,150],c1:[165,132],c2:[248,132],lb:[330,140],rm:[95,232],m1:[170,212],m2:[245,212],lm:[318,222],s1:[185,300],s2:[255,305]};
+var FW_U={GK:[210,478],CBL:[160,382],CBR:[262,385],RB:[345,345],DM:[210,330],CM:[160,268],LB:[68,315],LM:[55,205],RM:[340,240],ST1:[178,178],ST2:[250,172],ball:[160,268]};
+var FW_BOX={ST1:[172,80],ST2:[236,94],RM:[312,80],CM:[195,155],c1:[194,68],c2:[260,80],lb:[290,104],m1:[166,142],m2:[232,140],g:[200,42]};
+scene('fbw',{
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat(UACT()),
+  modes:{
+    over:{label:'Overlap',dur:9000,
+      links:[{a:'LM',b:'LB',c:'ok',t0:.3,t1:.56}],
+      keys:[
+        S(S(FW_O,FW_U),{t:0,note:'The central midfielder has it. Our left back and left winger are a pair: the winger is wide and high, the full back behind him.'}),
+        {t:.16,ball:[58,206],rb:[80,172],rm:[100,245],note:'Into the winger\'s feet. Their right back steps up to him.'},
+        {t:.4,LM:[108,190],ball:[112,192],rb:[108,170],LB:[50,230],rm:[110,248],note:'The winger dribbles inside and takes their right back with him. Our left back sprints round the outside.'},
+        {t:.56,ball:[50,140],LB:[50,142],RM:[352,196],note:'The winger slips it down the line into the space their right back has left.'},
+        {t:.78,LB:[56,100],ball:[58,100],rb:[95,140],ST1:[172,82],ST2:[236,95],RM:[312,84],CM:[190,160],c1:[194,70],c2:[260,82],lb:[290,106],m1:[166,148],m2:[232,146],LM:[120,150],note:'The left back is in behind, and the box fills: near post, penalty spot, far post, and the central midfielder on the edge.'},
+        S(FW_BOX,{t:1,LB:[58,92],ball:[174,80],note:'Low cross to the near post. Two of us against one defender out wide.'})]},
+    under:{label:'Underlap',dur:9000,
+      links:[{a:'LM',b:'LB',c:'ok',t0:.36,t1:.6}],
+      keys:[
+        S(S(FW_O,FW_U),{t:0,note:'Same start. This time the winger stays wide and keeps their right back out by the touchline.'}),
+        {t:.16,ball:[58,206],rb:[78,172],rm:[92,250],note:'Into the winger, who faces up their right back on the outside.'},
+        {t:.27,LB:[126,268]},
+        {t:.4,LM:[50,190],ball:[52,192],rb:[66,172],LB:[118,215],c1:[160,135],rm:[96,242],note:'Our left back runs inside him, into the gap between their right back and centre back. That is an underlap.'},
+        {t:.6,LB:[128,140],ball:[128,140],c1:[150,122],rb:[76,160],RM:[352,196],note:'The winger plays it into the half-space for the runner.'},
+        {t:.8,LB:[138,100],ball:[140,100],c1:[162,86],ST1:[184,96],ST2:[240,96],RM:[312,84],CM:[195,165],c2:[262,82],lb:[290,106],m1:[168,152],m2:[232,146],LM:[46,140],note:'He is inside their box from an angle, with runners ahead of him.'},
+        S(FW_BOX,{t:1,LB:[140,100],ST1:[188,100],c1:[164,82],ball:[196,156],note:'Their centre back blocks the near post, so he cuts it back to the central midfielder on the edge.'})]},
+    wall:{label:'Wall pass',dur:9000,
+      links:[{a:'LB',b:'LM',c:'ok',t0:.18,t1:.5}],
+      keys:[
+        S(S(FW_O,FW_U),{t:0,ball:[68,315],LB:[68,315],note:'This time our left back has the ball, with the winger ahead of him.'}),
+        {t:.18,LB:[70,280],ball:[72,282],rm:[92,262],note:'Their right midfielder comes to close him down.'},
+        {t:.34,ball:[84,206],LM:[84,206],LB:[66,248],rb:[80,176],note:'Pass into the winger, who has come short. The left back keeps running.'},
+        {t:.52,ball:[72,148],LB:[52,165],RM:[352,196],LM:[84,206],rm:[96,250],rb:[82,182],note:'One touch, round the corner and into the space. Their right midfielder is out of the game.'},
+        {t:.78,LB:[60,108],ball:[62,106],rb:[90,150],ST1:[172,82],ST2:[236,95],RM:[312,84],CM:[190,160],c1:[194,70],c2:[260,82],lb:[290,106],m1:[166,148],m2:[232,146],LM:[112,165],note:'Give and go: past two of them with two passes.'},
+        S(FW_BOX,{t:1,LB:[62,100],ball:[238,94],note:'Cross to the penalty spot.'})]},
+    spin:{label:'Winger spins',dur:9000,
+      links:[{a:'LB',b:'LM',c:'ok',t0:.32,t1:.56}],
+      keys:[
+        S(S(FW_O,FW_U),{t:0,ball:[68,315],LB:[68,315],note:'The left back has it. The winger comes short, as if he wants it to his feet.'}),
+        {t:.24,LM:[70,250],rb:[78,215],note:'Their right back follows him towards the ball.'},
+        {t:.42,LM:[62,170],rb:[92,205],ball:[68,312],note:'The winger spins and runs in behind. Their right back is facing the wrong way.'},
+        {t:.58,ball:[58,135],LM:[58,138],rb:[86,180],RM:[352,196],note:'The left back plays it down the line, into the space and not to feet.'},
+        {t:.8,LM:[56,100],ball:[58,98],rb:[82,138],ST1:[172,82],ST2:[236,95],RM:[312,84],CM:[190,160],LB:[70,230],c1:[194,70],c2:[260,82],lb:[290,106],m1:[166,148],m2:[232,146],note:'He is clear down the side with runners in the box.'},
+        S(FW_BOX,{t:1,LM:[58,95],ball:[300,84],note:'Cross to the far post, where the right winger arrives.'})]}
+  }});
+
+/* ---------- 15. Defending when outnumbered ---------- */
+var OB={A:[200,105],W1:[85,120],W2:[318,126],X3:[230,40],X4:[150,30],D1:[168,262],D2:[238,266],R:[205,38],LB:[70,40],RB:[340,36],GK:[200,402],ball:[200,121]};
+var ONOTE0='They have won it and break three against two. Our two centre backs (D1, D2) are on their own. Our holding midfielder (R) is sprinting back.';
+scene('outnum',{
+  pitch:{W:400,H:460,x0:30,x1:370,y0:10,y1:420,openTop:true,box:{bw:190,bh:100,sw:90,sh:32,gw:44}},
+  actors:OA('A:ST W1:RM W2:LM X3:CM X4:CM').concat([
+    {id:'GK',kind:'team',l:'GK'},{id:'LB',kind:'team',l:'LB'},{id:'RB',kind:'team',l:'RB'},{id:'R',kind:'team',l:'DM'},{id:'D1',kind:'team',l:'D1'},{id:'D2',kind:'team',l:'D2'},{id:'ball',kind:'ball'}]),
+  modes:{
+    rush:{label:'Go to win it',dur:8500,
+      links:[],
+      keys:[
+        S(OB,{t:0,note:ONOTE0}),
+        {t:.3,A:[200,170],ball:[200,186],D1:[196,198],D2:[240,262],W1:[92,185],W2:[312,190],R:[205,90],X3:[228,95],X4:[150,85],LB:[78,90],RB:[332,88],note:'D1 sprints out to win it. Now there is a big gap behind him.'},
+        {t:.45,ball:[104,222],W1:[104,220],A:[212,200],D1:[200,196],note:'One pass round him and he is out of the game. Two of them against D2.'},
+        {t:.68,W1:[118,280],ball:[120,282],A:[205,262],W2:[290,262],D2:[150,292],D1:[198,226],R:[205,165],X3:[230,160],LB:[90,160],RB:[325,150],note:'D2 has to go to the ball, so the far side is open.'},
+        {t:.85,ball:[285,318],W2:[284,316],D2:[142,300],GK:[225,398],note:'Square pass to the free runner.'},
+        {t:1,ball:[255,422],W2:[282,322],D1:[205,250],R:[205,215],note:'Goal. D1 tried to win it alone and we were left two against three.'}]},
+    hold:{label:'Delay until help arrives',dur:9000,
+      links:[{a:'D1',b:'D2',c:'ok',t0:.1,t1:1},{a:'R',b:'D1',c:'ok',t0:.62,t1:1}],
+      keys:[
+        S(OB,{t:0,note:ONOTE0}),
+        {t:.3,A:[200,170],ball:[200,186],D1:[180,262],D2:[228,272],W1:[92,185],W2:[312,190],R:[205,105],X3:[228,95],X4:[150,85],LB:[80,100],RB:[330,98],note:'D1 and D2 drop together and stay narrow, between the ball and the goal. Neither dives in.'},
+        {t:.52,A:[200,212],ball:[200,228],D1:[190,262],D2:[238,282],W1:[88,228],W2:[306,232],R:[188,185],X3:[226,150],X4:[152,140],LB:[90,170],RB:[322,165],note:'D1 stands side-on and shows him wide. D2 covers inside and watches the runner. Every step back buys time.'},
+        {t:.7,ball:[92,256],W1:[92,256],A:[212,240],D1:[118,276],D2:[222,282],R:[178,262],W2:[300,262],note:'He goes wide. D1 follows him out, R has made it back into the middle. Three against three now.'},
+        {t:.86,W1:[95,302],ball:[96,304],D1:[110,306],D2:[232,292],R:[180,298],A:[205,280],LB:[100,235],RB:[318,235],X3:[220,210],note:'D1 keeps him on the outside, away from goal. The other two have the middle.'},
+        {t:1,W1:[98,318],D1:[118,326],ball:[96,330],note:'He has run out of room. D1 blocks the cross and the ball goes out. We are back in shape.'}]}
+  }});
