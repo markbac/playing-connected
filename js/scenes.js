@@ -7,27 +7,27 @@ var DS1={B:[112,250],X1:[62,235],X2:[330,215],X3:[150,190],X4:[250,170],X5:[80,1
 var DNOTE0='Their attacker runs at us with his team coming up behind him. Our first defender (D1) faces him, with cover (D2) behind and to the side.';
 scene('delay',{
   pitch:{W:400,H:460,x0:30,x1:370,y0:10,y1:420,openTop:true,box:{bw:190,bh:100,sw:90,sh:32,gw:44}},
-  actors:[{id:'A',kind:'opp',l:'ST'}].concat(OA('B:ST X3:CM'),[
-    {id:'D',kind:'team',l:'D1'},{id:'C',kind:'team',l:'D2'},{id:'M',kind:'team',l:'CM'},{id:'ball',kind:'ball'}]),
+  actors:[{id:'A',kind:'opp',l:'ST'}].concat(OA('B:ST X1:RM X2:LM X3:CM X4:CM'),[
+    {id:'LB',kind:'team',l:'LB'},{id:'RB',kind:'team',l:'RB'},{id:'H',kind:'team',l:'DM'},{id:'D',kind:'team',l:'D1'},{id:'C',kind:'team',l:'D2'},{id:'M',kind:'team',l:'CM'},{id:'ball',kind:'ball'}]),
   modes:{
     dive:{label:'Dive in',dur:8000,
       links:[{a:'D',b:'C',c:'ok',t0:0,t1:.28}],
       keys:[
-        S(DB,{t:0,D:[200,225],C:[285,262],M:[335,170],ball:[200,116],note:DNOTE0}),
-        S(DS3,{t:.3,A:[200,165],D:[200,205],C:[285,285],M:[322,215],ball:[200,181],note:'D1 gets impatient and rushes in.'}),
+        S(DB,{t:0,D:[200,225],C:[285,262],M:[335,170],LB:[110,235],RB:[345,250],H:[160,165],ball:[200,116],note:DNOTE0}),
+        S(DS3,{t:.3,A:[200,165],D:[200,205],C:[285,285],LB:[112,245],RB:[348,262],H:[162,170],M:[322,215],ball:[200,181],note:'D1 gets impatient and rushes in.'}),
         {t:.42,A:[200,180],D:[205,188],ball:[200,196]},
-        S(DS55,{t:.55,A:[160,215],D:[212,205],ball:[154,226],note:'One dropped shoulder and he is past. D1 has gone to ground and cannot recover.'}),
-        {t:.75,A:[150,300],D:[195,250],C:[245,305],M:[292,262],ball:[146,312],note:'The cover is too late. Nobody is between him and the goal.'},
+        S(DS55,{t:.55,A:[160,215],D:[212,205],LB:[112,255],RB:[345,270],H:[202,160],ball:[154,226],note:'One dropped shoulder and he is past. D1 has gone to ground and cannot recover.'}),
+        {t:.75,A:[150,300],D:[195,250],C:[245,305],M:[292,262],LB:[125,290],RB:[335,300],H:[168,232],ball:[146,312],note:'The cover is too late. Nobody is between him and the goal.'},
         {t:.9,A:[158,335],D:[192,285],ball:[160,342]},
-        S(DS1,{t:1,A:[165,360],D:[190,300],C:[225,330],M:[260,300],ball:[205,432],note:'Shot on goal. One rushed tackle did all of this.'})]},
+        S(DS1,{t:1,A:[165,360],D:[190,300],C:[225,330],M:[260,300],LB:[140,345],RB:[320,330],H:[170,262],ball:[205,432],note:'Shot on goal. One rushed tackle did all of this.'})]},
     delay:{label:'Delay and deny',dur:8000,
       links:[{a:'D',b:'C',c:'ok',t0:0,t1:1},{a:'C',b:'M',c:'ok',t0:.55,t1:1}],
       keys:[
-        S(DB,{t:0,D:[200,225],C:[285,262],M:[335,170],ball:[200,116],note:DNOTE0}),
-        S(DS3,{t:.3,A:[200,165],D:[200,215],C:[258,272],M:[305,225],ball:[200,181],note:'D1 backs off a few steps and stays on his feet. D2 gets into cover position.'}),
-        S(DS55,{t:.55,A:[240,215],D:[222,240],C:[255,292],M:[285,236],ball:[246,227],note:'D1 stands side-on and shows him towards the help. Our midfielder is tracking back.'}),
-        {t:.8,A:[250,240],D:[230,256],C:[255,288],M:[272,250],ball:[258,252],note:'Three of us around him. Every route is shut.'},
-        S(DS1,{t:1,A:[256,246],D:[236,264],C:[255,290],M:[268,262],ball:[266,266],note:'Heavy touch, and we win it. Delay, deny, then win it.'})]}
+        S(DB,{t:0,D:[200,225],C:[285,262],M:[335,170],LB:[110,235],RB:[345,250],H:[160,165],ball:[200,116],note:DNOTE0}),
+        S(DS3,{t:.3,A:[200,165],D:[200,215],C:[258,272],LB:[112,245],RB:[348,262],H:[165,175],M:[305,225],ball:[200,181],note:'D1 backs off a few steps and stays on his feet. D2 gets into cover position.'}),
+        S(DS55,{t:.55,A:[240,215],D:[222,240],LB:[115,250],RB:[345,270],H:[180,190],C:[255,292],M:[285,236],ball:[246,227],note:'D1 stands side-on and shows him towards the help. Our midfielder is tracking back.'}),
+        {t:.8,A:[250,240],D:[230,256],C:[255,288],M:[272,250],LB:[120,275],RB:[340,275],H:[190,205],ball:[258,252],note:'Three of us around him, and the others have tracked their runners. Every route is shut.'},
+        S(DS1,{t:1,A:[256,246],D:[236,264],C:[255,290],M:[268,262],LB:[122,285],RB:[335,270],H:[195,212],ball:[266,266],note:'Heavy touch, and we win it. Delay, deny, then win it.'})]}
   }});
 
 /* ---------- 3. Play out from the back ---------- */
