@@ -90,3 +90,4 @@
 .mday li::marker{font:700 20px var(--display);color:var(--brand)}
 footer.src{margin:56px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 footer.src p{margin:0 0 6px;max-width:72ch}
+.oppnote{margin:6px 0 0;color:var(--muted);min-height:3em}
