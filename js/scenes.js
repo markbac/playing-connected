@@ -68,13 +68,22 @@ scene('playout',{
         {t:1,ball:[62,334],LB:[60,335],note:'The keeper was a free extra player. Using him is not a step back, it is how we keep the ball.'}]}
   }});
 
+/* Move a close-up drill onto the full pitch: shift every position, and stand the rest of both teams in the first frame. */
+function onPitch(modes,dx,dy,extra){
+  Object.keys(modes).forEach(function(m){modes[m].keys.forEach(function(k,i){
+    Object.keys(k).forEach(function(id){var v=k[id];if(Array.isArray(v)&&v.length===2&&typeof v[0]==='number')k[id]=[v[0]+dx,v[1]+dy];});
+    if(i===0)Object.keys(extra).forEach(function(id){k[id]=extra[id];});
+  });});
+  return modes;
+}
 /* ---------- 4. Scan before you receive ---------- */
 var SB={P:[240,135],Q:[60,150],U:[300,70],W:[210,50],V:[310,200]};
 scene('scan',{
-  pitch:{W:360,H:300,x0:10,x1:350,y0:10,y1:290,stripes:6},
-  actors:OA('P:CM Q:RM U:LB W:CB V:LM').concat([
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  actors:OA('g rb c2 m2 s1 s2 P:CM Q:RM U:LB W:CB V:LM').concat([
+    {id:'GK',kind:'team',l:'GK'},{id:'CB2',kind:'team',l:'CB'},{id:'LB',kind:'team',l:'LB'},{id:'RB',kind:'team',l:'RB'},{id:'DM',kind:'team',l:'DM'},{id:'RM',kind:'team',l:'RM'},{id:'ST2',kind:'team',l:'ST'},
     {id:'CB',kind:'team',l:'CB'},{id:'R',kind:'team',l:'CM'},{id:'T1',kind:'team',l:'ST'},{id:'T3',kind:'team',l:'LM'},{id:'ball',kind:'ball'}]),
-  modes:{
+  modes:onPitch({
     wait:{label:'Wait for the ball',dur:7000,
       links:[{a:'P',b:'R',c:'bad',t0:.3,t1:1}],
       keys:[
@@ -94,19 +103,21 @@ scene('scan',{
         {t:.66,P:[200,182],R:[158,197],ball:[152,199]},
         {t:.86,P:[190,190],R:[158,197],T1:[108,100],ball:[108,104],note:'Forward pass played.'},
         {t:1,P:[184,194],T1:[108,100],ball:[108,100],note:'The scan gave him the answer before the ball arrived. Look, receive, play.'}]}
-  }});
+  },30,105,{g:[210,52],rb:[95,170],c2:[160,150],m2:[188,230],s1:[175,355],s2:[262,392],
+    GK:[210,490],CB2:[135,408],LB:[70,375],RB:[345,375],DM:[275,330],RM:[350,240],ST2:[278,150]})});
 
 /* ---------- 5. Always give two options ---------- */
 var OB={P:[180,150],Q:[140,158],U:[305,150],W:[120,50]};
 scene('options',{
-  pitch:{W:360,H:300,x0:10,x1:350,y0:10,y1:290,stripes:6},
-  actors:OA('P:ST Q:CM U:LM W:CB').concat([
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  actors:OA('g rb c1 c2 lb rm s2 P:ST Q:CM U:LM W:CM').concat([
+    {id:'GK',kind:'team',l:'GK'},{id:'CBL',kind:'team',l:'CB'},{id:'CBR',kind:'team',l:'CB'},{id:'LB',kind:'team',l:'LB'},{id:'RM',kind:'team',l:'RM'},{id:'ST1',kind:'team',l:'ST'},{id:'ST2',kind:'team',l:'ST'},
     {id:'BC',kind:'team',l:'You'},{id:'T1',kind:'team',l:'T1'},{id:'T2',kind:'team',l:'T2'},{id:'T3',kind:'team',l:'T3'},{id:'ball',kind:'ball'}]),
-  modes:{
+  modes:onPitch({
     still:{label:'Standing still',dur:7000,
       links:[{a:'BC',b:'T1',c:'bad',t0:0,t1:.5},{a:'BC',b:'T2',c:'bad',t0:0,t1:.5}],
       keys:[
-        S(OB,{t:0,BC:[180,200],T1:[180,70],T2:[95,115],T3:[320,270],ball:[180,206],note:'You have the ball. Both forward teammates stand behind an opponent, so every pass is blocked.'}),
+        S(OB,{t:0,BC:[180,200],T1:[180,70],T2:[95,115],T3:[320,270],ball:[180,206],note:'You have the ball. Both forward teammates stand behind an opponent, their other striker blocks the pass back, and T3 is too far away to help.'}),
         {t:.4,P:[180,172],ball:[180,206]},
         {t:.55,ball:[180,206],note:'You force the pass anyway.'},
         {t:.7,P:[180,174],ball:[180,178],note:'Intercepted.'},
@@ -117,10 +128,11 @@ scene('options',{
       keys:[
         S(OB,{t:0,BC:[180,200],T1:[180,70],T2:[95,115],T3:[320,270],ball:[180,206],note:'Same start. This time your teammates move to make angles.'}),
         {t:.3,P:[190,172],Q:[150,162],T1:[255,95],T2:[88,190],T3:[246,252],ball:[180,206],note:'T1, T2 and T3 move out of the shadows. You now have a safe pass and more than one option.'},
-        {t:.6,P:[190,186],Q:[155,170],ball:[244,248],note:'Safe pass first. It drags their presser across.'},
-        {t:.85,P:[200,198],Q:[170,185],ball:[254,100],note:'Now the forward pass is open. Safe first, then forward.'},
+        {t:.6,P:[196,180],Q:[155,170],ball:[244,248],note:'Safe pass first. It drags their presser across.'},
+        {t:.85,P:[206,190],Q:[162,182],ball:[254,100],note:'Now the forward pass is open. Safe first, then forward.'},
         {t:1,P:[205,200],ball:[255,93],T1:[255,92],note:'Ball kept and moved on, with no risk.'}]}
-  }});
+  },30,150,{g:[210,50],rb:[95,150],c1:[175,140],c2:[255,140],lb:[330,150],rm:[85,285],s2:[182,388],
+    GK:[210,490],CBL:[150,420],CBR:[292,440],LB:[70,405],RM:[355,240],ST1:[180,175],ST2:[262,180]})});
 
 /* ---------- 6. Do not carry it sideways ---------- */
 var CB0={g:[222,48],rb:[95,160],c1:[160,140],c2:[240,140],lb:[330,160],rm:[75,248],m1:[180,262],m2:[262,262],lm:[340,250],s1:[140,285],s2:[240,305]};
