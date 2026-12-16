@@ -5,7 +5,7 @@
 .demo-text p{margin:0 0 10px}
 .demo-text ul{margin:0 0 12px;padding-left:20px}
 .demo-text li{margin-bottom:6px}
-.demo-fig{margin:0;width:100%;max-width:560px;justify-self:center;position:sticky;top:76px}
+.demo-fig{margin:0;width:100%;max-width:560px;justify-self:center;position:sticky;top:calc(var(--tabs-h,62px) + 14px)}
 @media (max-width:760px){.demo-fig{position:static}}
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;padding:0;list-style:none;font:500 14px var(--body);color:var(--muted)}
 .key li{display:flex;align-items:center;gap:6px}
@@ -99,3 +99,5 @@ footer.src p{margin:0 0 6px;max-width:72ch}
 #role442{order:2;margin:0 0 6px}
 #oppLab442,#opp442,#oppNote442{order:3}
 #oppLab442{margin-top:14px}}
+/* Side by side (tablet landscape, laptops): shrink the pinned pitch so it, its key and caption fit below the tab bar */
+@media (min-width:761px){.demo-fig svg{width:min(100%,calc((100dvh - var(--tabs-h,62px) - 150px) * var(--ar,.7)));margin-inline:auto}}

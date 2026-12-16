@@ -25,6 +25,12 @@
   /* tapping one of our players on the 4-4-2 pitch fills in his job card below the pitch: scroll just enough to show its top */
   var svg442=document.getElementById('svg442');
   if(svg442)svg442.addEventListener('click',function(e){if(e.target.closest('.pl[tabindex]'))setTimeout(function(){show(document.getElementById('role442'),0,170);},30);});
+  /* The pinned tab bar is one row on wide screens and two on tablets: keep its height in --tabs-h so pinned pitches and jump links sit below it */
+  /* Each pitch's width/height, so CSS can shrink a pinned pitch to fit a short screen */
+  [].slice.call(document.querySelectorAll('.demo-fig svg[viewBox]')).forEach(function(v){var b=v.getAttribute('viewBox').split(/[ ,]+/).map(Number);if(b[2]&&b[3])v.style.setProperty('--ar',(b[2]/b[3]).toFixed(4));});
+  var tabBar=document.querySelector('.tabs');
+  function barH(){if(tabBar)document.documentElement.style.setProperty('--tabs-h',tabBar.offsetHeight+'px');}
+  barH();window.addEventListener('resize',barH);if(window.ResizeObserver&&tabBar)new ResizeObserver(barH).observe(tabBar);
   var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
   tabs.forEach(function(t,i){
     var panel=document.getElementById(t.getAttribute('aria-controls'));if(!panel)return;
