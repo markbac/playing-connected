@@ -104,3 +104,7 @@ svg .pl[tabindex]:focus-visible .dot{stroke:#fff;stroke-width:4}
 .six h3{font:700 26px/1 var(--display);text-transform:uppercase;margin:0 0 6px}
 .six p{margin:0 0 6px}
 .six ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.playerlink{display:inline-flex;flex-direction:column;gap:2px;margin:20px 0 16px;padding:12px 18px;border-radius:12px;background:#ffd23f;color:#1b1500;text-decoration:none;box-shadow:0 6px 0 #b8931f;max-width:100%}
+.playerlink b{font:800 26px/1 var(--display);text-transform:uppercase}
+.playerlink span{font:600 15px/1.3 var(--body)}
+.playerlink:active{transform:translateY(4px);box-shadow:0 2px 0 #b8931f}

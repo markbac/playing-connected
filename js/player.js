@@ -1,0 +1,291 @@
+/* Player version: pick your position, learn your job, then "What would you do?".
+   Reuses the scene data from scenes.js (kept in window.SCENES by core.js). */
+(function(){
+var REG=window.SCENES||{};
+
+/* ---------- positions, written to the player ---------- */
+var POS={
+  gk:{code:'GK',name:'Keeper',plural:'keepers',tag:'You are our first attacker and our last defender.',
+    on:['You are the spare player. When a centre back is pressed, show for it to his side.','Short when they stand off. Long only when the team pushes up together.','Use your feet. Pass to the side away from their striker, never across goal.'],
+    off:['Stand off your line, ready to sweep up balls played in behind.','Talk. You can see everything, so tell the back four where to be.','Decide early on crosses, then shout: keeper or away.'],
+    mate:'Your back four and the holding midfielder. Stay within about 15 yards of the centre backs.',
+    watch:{scene:'gkA',modes:['short','bad','long'],you:'GK'}},
+  cb:{code:'CB',name:'Centre back',plural:'centre backs',tag:'Calm on the ball. Patient without it.',
+    on:['Split wide when the keeper has it, so he has an easy pass.','Look for the holding midfielder first. Break a line if you can.','Nothing on? Sideways or back to the keeper is fine. A hopeful hoof is not.'],
+    off:['Work as a pair: one goes to the ball, the other covers behind.','Stay on your feet. Show him wide, away from goal.','Outnumbered? Drop together and wait for help.'],
+    mate:'The other centre back. Then the holding midfielder in front of you.',
+    watch:{scene:'outnum',modes:['rush','hold'],you:'D1'}},
+  fb:{code:'FB',name:'Full back',plural:'full backs',tag:'You defend the side and you attack the side.',
+    on:['Give us width when we build up.','Overlap when your winger cuts inside. Underlap when he stays wide.','One full back always stays back with the centre backs.'],
+    off:['Ball on the far side? Tuck in, level with the centre backs.','Ball on your side? Delay him and let your winger help.','Their throw: stay on your feet and show him back down the line.'],
+    mate:'Your winger in front and the centre back beside you. You three are a triangle.',
+    watch:{scene:'fbw',modes:['over','under','wall','spin'],you:'LB'}},
+  dm:{code:'DM',name:'Holding midfielder',plural:'holding midfielders',tag:'You are the link and the shield.',
+    on:['Drop into the pocket in front of the centre backs and show for it.','Receive side-on, so you can play forward first time.','Cannot go forward? Switch it to the other side.'],
+    off:['Screen the space in front of the centre backs.','Do not get dragged into the back four, or the midfield splits.','When we attack, you stay back as part of the safety net.'],
+    mate:'The central midfielder in front, the centre backs behind. About 15 yards from both.',
+    watch:{scene:'playout',modes:['long','out'],you:'DM'}},
+  cm:{code:'CM',name:'Central midfielder',plural:'central midfielders',tag:'You are the engine. Get everywhere, but never leave a hole.',
+    on:['Scan before every pass reaches you. Three looks.','Take it on the half-turn, facing forward.','Arrive late on the edge of their box for the cut-back.'],
+    off:['Stay close to the holding midfielder, so the midfield does not split.','Squeeze the side the ball is on.','Lose it? Press straight away for six seconds, then drop.'],
+    mate:'The holding midfielder behind you, the wingers beside you, the strikers in front.',
+    watch:{scene:'scan',modes:['wait','scan'],you:'R'}},
+  wide:{code:'LM',name:'Winger',plural:'wingers',tag:'You stretch them, then you hurt them.',
+    on:['Get it early and play early, or run in behind.','Do not dribble sideways into trouble. Pass, then move.','Ball on the other side? Get to the far post.'],
+    off:['Tuck in to protect the middle.','Show their winger down the line and help your full back.','Lose it? Sprint back. You are needed.'],
+    mate:'Your full back behind you and the central midfielder inside you.',
+    watch:{scene:'carry',modes:['side','early'],you:'LM'}},
+  st:{code:'ST',name:'Striker',plural:'strikers',tag:'Two of you, two jobs: one drops, one runs.',
+    on:['One of you drops between their lines to link the play.','The other runs in behind their back four.','Ball out wide? Both get in the box: near post and penalty spot.'],
+    off:['Press as a pair and show the ball to one side.','Block the pass into their holding midfielder.','Their goal kick? Stand right on their centre backs.'],
+    mate:'Your strike partner. Always know where he is.',
+    watch:{scene:'box',modes:['watch','arrive'],you:'ST1'}}
+};
+var ORDER=['gk','cb','fb','dm','cm','wide','st'];
+
+/* ---------- questions: a moment from a scene, then you choose ----------
+   show: the version on screen while you decide. at: the moment it freezes.
+   Each choice plays its own version if it has one, otherwise the right version plays. */
+var Q=[
+ {id:'delay',scene:'delay',show:'delay',you:'D',pos:['cb','fb','dm'],
+  set:'Their striker is running at you. Your cover is behind you.',
+  c:[{t:'Go in for the tackle before he gets closer',m:'dive',w:'He drops a shoulder and he is gone. One rushed tackle and he is through on goal.'},
+     {t:'Back off, stay on your feet, show him towards your cover',ok:1,m:'delay',w:'Every step back buys time. Help arrives, and he runs out of options.'},
+     {t:'Turn and sprint back to the goal line',w:'Turn your back and he has a free run at goal. Face him, side-on, and slow him down.'}]},
+ {id:'outnum',scene:'outnum',show:'hold',you:'D1',pos:['cb','dm'],
+  set:'They break three against two. You are the nearest centre back. Our holding midfielder is sprinting back.',
+  c:[{t:'Sprint out and win it before they get going',m:'rush',w:'One pass round you, and your partner is left with two to mark.'},
+     {t:'Drop with your partner, stay narrow, show him wide',ok:1,m:'hold',w:'You bought the time for help to arrive. Three against three, and he ran out of room.'},
+     {t:'Leave the ball and mark the runner on the far side',w:'Then nobody slows the ball down. Someone has to face him without diving in.'}]},
+ {id:'scan',scene:'scan',show:'scan',you:'R',pos:['cm','dm','wide','st'],
+  set:'The ball is on its way to you in midfield.',
+  c:[{t:'Watch the ball all the way onto your foot',m:'wait',w:'You never saw him coming. The pressure arrived with the ball.'},
+     {t:'Look over both shoulders before it arrives',ok:1,m:'scan',w:'You knew where the pressure was and who was free before you touched it.'},
+     {t:'Run towards the ball as fast as you can',w:'Running in blind just takes you to the pressure faster. Look first.'}]},
+ {id:'options',scene:'options',show:'angles',you:'BC',pos:['cm','dm','fb','st'],
+  set:'You have it under pressure. Your teammates are hiding behind opponents.',
+  c:[{t:'Force the pass forward anyway',m:'still',w:'Every lane is blocked, so the forced pass gets cut out.'},
+     {t:'Shout for them to show, then play the safe pass first',ok:1,m:'angles',w:'They moved out of the shadows. Safe pass first, then the forward pass opened up.'},
+     {t:'Try to dribble out of it',w:'Three of them round you and nobody to help. Get your teammates to make angles.'}]},
+ {id:'carry',scene:'carry',show:'early',you:'LM',pos:['wide'],
+  set:'You have it on the wing. The striker, the central midfielder and your full back are all free.',
+  c:[{t:'Carry it inside to find something better',m:'side',w:'The longer you held it, the more they closed in. By the time you looked up, nothing was on.'},
+     {t:'Pass early while the lane is open, then move',ok:1,m:'early',w:'Pass and move. You got it back further up, facing goal.'}]},
+ {id:'box',scene:'box',show:'arrive',you:'ST1',pos:['st','cm','wide'],
+  set:'Our winger has it out wide and is about to look up.',
+  c:[{t:'Wait on the edge to see where the cross goes',m:'watch',w:'Nobody in the box means a wasted cross. You have to arrive before the ball does.'},
+     {t:'Go now, at full pace, into the box',ok:1,m:'arrive',w:'Near post, penalty spot, far post. Same cross, but this time someone was there.'}]},
+ {id:'lines',scene:'lines',show:'through',you:'CBL',pos:['cb','dm'],
+  set:'You have it at the back. They sit in three lines in front of you.',
+  c:[{t:'Keep it safe: across the back, then down the line',m:'round',w:'Safe, but you beat nobody. All three of their lines are still in front of the ball.'},
+     {t:'Find the holding midfielder and go through them',ok:1,m:'through',w:'Four passes and three lines broken. Now we are facing their back four.'}]},
+ {id:'switch',scene:'switch',show:'switch',you:'LM',pos:['wide','cm'],
+  set:'Their whole team has slid across to your side. The other wing is empty.',
+  c:[{t:'Squeeze a pass through the crowd to the striker',m:'force',w:'Too many bodies. It gets cut out and they break with us on the wrong side.'},
+     {t:'Go back to the central midfielder so we can switch it',ok:1,m:'switch',w:'Back, across, forward. We moved them over, then went where they were not.'},
+     {t:'Take them all on yourself',w:'Four of them and one of you. Move the ball to where the space is.'}]},
+ {id:'overlap',scene:'fbw',show:'over',at:.22,you:'LB',pos:['fb'],
+  set:'You are the left back. Your winger is dribbling inside and their full back is following him.',
+  c:[{t:'Sprint round the outside into the space',ok:1,m:'over',w:'Their full back went with your winger, so the space down the line was yours.'},
+     {t:'Stay where you are in case we lose it',w:'The right back is staying back this time. This run is yours, and the space will not last.'},
+     {t:'Ask for it short, behind him',w:'Going backwards kills the move. The space is down the line.'}]},
+ {id:'spin',scene:'fbw',show:'spin',at:.42,you:'LB',pos:['fb','wide'],
+  set:'You have the ball. Your winger came short, dragged their full back with him, and has just spun in behind.',
+  c:[{t:'Pass it to his feet',w:'He is running away from you. A pass to feet makes him stop. Put it into the space.'},
+     {t:'Play it down the line, into the space ahead of him',ok:1,m:'spin',w:'Into the space, not to feet. Their full back was facing the wrong way.'}]},
+ {id:'wall',scene:'fbw',show:'wall',at:.18,you:'LM',pos:['wide'],
+  set:'You are the winger. Your full back has it and their midfielder is closing him down.',
+  c:[{t:'Come short and give him a one-touch wall pass',ok:1,m:'wall',w:'Give and go. Two passes, and two of them were out of the game.'},
+     {t:'Stay high and wide and wait for a long ball',w:'He is about to be closed down with no pass on. Come and help him, then play it round the corner.'}]},
+ {id:'restdef',scene:'trans',show:'safe',you:'LB',pos:['fb'],
+  set:'We are attacking down the right and the cross is coming in. You are the left back.',
+  c:[{t:'Bomb forward and join the attack',m:'high',w:'Their centre back cleared it, and it was three of them against two of us.'},
+     {t:'Stay level with the centre backs',ok:1,m:'safe',w:'You were part of the safety net. Nothing was on for them.'}]},
+ {id:'transdm',scene:'trans',show:'safe',at:.45,you:'DM',pos:['dm'],
+  set:'We have lost it. Their striker has the long clearance and you are the nearest player.',
+  c:[{t:'Dive in and win it back',w:'If you miss, he is through. Stay on your feet and let the team get back.'},
+     {t:'Stay on your feet, side-on, and slow him down',ok:1,m:'safe',w:'You delayed, everyone squeezed up behind you, and he had to go backwards.'}]},
+ {id:'playout',scene:'playout',show:'out',you:'DM',pos:['dm'],
+  set:'Our keeper has it and their strikers are pressing.',
+  c:[{t:'Stay high so you can receive it further up',m:'long',w:'Nobody was close, so the centre back had to kick it long. It came straight back.'},
+     {t:'Drop into the pocket in front of the centre backs',ok:1,m:'out',w:'You gave him a pass. Short, short, and their press was split.'}]},
+ {id:'keeper',scene:'playout',show:'keeper',you:'GK',pos:['gk','cb'],
+  set:'Your centre back is being closed down and has no pass on.',
+  c:[{t:'Stay on your line and leave him to it',w:'He has nowhere to go. You are the spare player, so show for it.'},
+     {t:'Show to his side, take it, and play it to the free side',ok:1,m:'keeper',w:'The keeper is an extra player. Using you is how we keep the ball.'}]},
+ {id:'gkshort',scene:'gkA',show:'short',you:'GK',pos:['gk'],
+  set:'Our goal kick. Their strikers are standing off.',
+  c:[{t:'Kick it as far as you can',w:'Why give it away? Nobody is pressing, so keep it.'},
+     {t:'Short to a centre back who has split wide',ok:1,m:'short',w:'Three short passes and we were past their strikers, with nobody rushed.'}]},
+ {id:'gklong',scene:'gkA',show:'long',you:'GK',pos:['gk'],
+  set:'Our goal kick, but this time they are pressing high.',
+  c:[{t:'Kick it long straight away',m:'bad',w:'The midfield was still back by our box. Their centre back won it and it came straight back.'},
+     {t:'Go long, but only once the team has pushed up',ok:1,m:'long',w:'Everyone went together, so we won the second ball.'}]},
+ {id:'gkb',scene:'gkB',show:'deep',you:'CM',pos:['cm','st','cb','gk'],
+  set:'Their goal kick, and we are set up like this. Look at the gap between our lines.',
+  c:[{t:'Stay here. It is safe',m:'deep',w:'They had the whole middle of the pitch, and the game was played in our half.'},
+     {t:'Squeeze up together, close to where it will land',ok:1,m:'squeeze',w:'Compact means we are close to the second ball. We won it 35 yards from their goal.'}]},
+ {id:'quick',scene:'patterns',show:'quick',at:.38,you:'ST2',pos:['st'],
+  set:'We have just won it, and the first pass is going into your strike partner\'s feet.',
+  c:[{t:'Drop to help him',w:'Then nobody threatens their back line. One drops, one runs.'},
+     {t:'Run in behind their back line',ok:1,m:'quick',w:'One drops, one runs. Quick and direct, with numbers forward.'},
+     {t:'Stand still and wait to see what he does',w:'By the time he looks up, their back line has dropped. Make the run as he receives.'}]},
+ {id:'throwA',scene:'throwA',show:'theirs',you:'RB',pos:['fb'],
+  set:'Their throw, in our half, right by you.',
+  c:[{t:'Nip in and tackle as it lands',w:'If you miss, he is in behind you. Stay on your feet.'},
+     {t:'Stay on your feet and show him back down the line',ok:1,m:'theirs',w:'The touchline was your extra defender. He had to go backwards.'}]},
+ {id:'throwB',scene:'throwB',show:'theirs',you:'RM',pos:['wide','st'],
+  set:'Their throw, deep in their own half. You are the nearest winger.',
+  c:[{t:'Drop back into our half',w:'This is a chance to win it high up. Press, while the midfielder cuts off the inside.'},
+     {t:'Close him down, stay on your feet, wait for the mistake',ok:1,m:'theirs',w:'Nowhere to turn, so he forced it. Won high up, 25 yards from goal.'}]}
+];
+
+/* ---------- a small player for one scene ---------- */
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function Mini(svg,cfg,onNote){
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  svg.setAttribute('viewBox','0 0 '+cfg.pitch.W+' '+cfg.pitch.H);
+  pitch(svg,cfg.pitch);
+  var linkG=el('g',{},svg),trail=el('polyline',{class:'trail'},svg),ring=el('g',{class:'you',opacity:0},svg);
+  el('circle',{r:18,class:'you-ring'},ring);
+  var acts=[],ball=null;
+  cfg.actors.forEach(function(a){if(a.kind==='ball')ball=a;else acts.push({id:a.id,kind:a.kind,l:a.l});});
+  if(cfg.fixed)Object.keys(cfg.fixed).forEach(function(id){acts.push({id:id,kind:'team',l:cfg.fixed[id][2]||id,fix:cfg.fixed[id]});});
+  if(ball)acts.push({id:'ball',kind:'ball'});
+  acts.forEach(function(a){a.g=player(svg,a.kind,a.l);});
+  var tag=el('g',{class:'you-tag',opacity:0},svg);el('rect',{x:-17,y:-33,width:34,height:15,rx:7.5},tag);
+  var tt=el('text',{y:-22,'text-anchor':'middle'},tag);tt.textContent='YOU';
+  var mode=null,t=0,t0=0,raf=0,youId=null,from=null,blend=1,moving=false;
+  function at(a,m,x){return a.fix||posAt(cfg.modes[m].keys,a.id,x);}
+  function cur(a){var p=at(a,mode,t);if(from&&from[a.id]&&blend<1){var u=blend*blend*(3-2*blend);p=[lerp(from[a.id][0],p[0],u),lerp(from[a.id][1],p[1],u)];}return p;}
+  function render(){
+    var m=cfg.modes[mode],me=null;
+    acts.forEach(function(a){var p=cur(a);put(a.g,p[0],p[1]);if(a.id===youId)me=p;});
+    if(me){put(ring,me[0],me[1]);put(tag,me[0],me[1]);ring.setAttribute('opacity',1);tag.setAttribute('opacity',1);}
+    else{ring.setAttribute('opacity',0);tag.setAttribute('opacity',0);}
+    var pts=[];
+    if(moving&&blend>=1)for(var i=Math.round(t0*100);i<=Math.round(t*100);i++){var q=posAt(m.keys,'ball',i/100);if(q)pts.push(q[0].toFixed(1)+','+q[1].toFixed(1));}
+    trail.setAttribute('points',pts.join(' '));
+    while(linkG.firstChild)linkG.removeChild(linkG.firstChild);
+    if(moving&&blend>=1)(m.links||[]).forEach(function(l){if(t>=(l.t0||0)&&t<=(l.t1===undefined?1.01:l.t1)){var a=posAt(m.keys,l.a,t),c=posAt(m.keys,l.b,t);if(a&&c)el('line',{x1:a[0],y1:a[1],x2:c[0],y2:c[1],class:'link '+(l.c||'')},linkG);}});
+    if(onNote&&moving){var n='';m.keys.forEach(function(k){if(k.note&&k.t<=t+1e-6)n=k.note;});onNote(n);}
+  }
+  function snap(){var s={};if(mode)acts.forEach(function(a){s[a.id]=cur(a);});return s;}
+  return {
+    you:function(id){youId=id;if(mode)render();},
+    show:function(m,x){cancelAnimationFrame(raf);mode=m;t=x||0;from=null;blend=1;moving=false;render();},
+    play:function(m,x,done){
+      cancelAnimationFrame(raf);var s=snap();x=x||0;mode=m;t=x;t0=x;moving=true;
+      if(still){from=null;blend=1;t=1;render();if(done)done();return;}
+      from=s;blend=0;var bl=450,dur=(cfg.modes[m].dur||9000)*(1-x),st=0;
+      function step(ts){if(!st)st=ts;var e=ts-st;
+        if(e<bl){blend=e/bl;t=x;}else{blend=1;from=null;t=Math.min(1,x+(1-x)*(e-bl)/dur);}
+        render();if(t<1)raf=requestAnimationFrame(step);else if(done)done();}
+      raf=requestAnimationFrame(step);},
+    stop:function(){cancelAnimationFrame(raf);}
+  };
+}
+
+/* ---------- helpers ---------- */
+var app=document.getElementById('app'),live=null;
+function h(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function best(k){try{return JSON.parse(localStorage.getItem('pc-best-'+k)||'null');}catch(e){return null;}}
+function keep(k,v){try{localStorage.setItem('pc-best-'+k,JSON.stringify(v));}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function bestLine(k){var b=best(k);return b?'<p class="best">Your best: <b>'+b.s+' out of '+b.n+'</b></p>':'';}
+function top(){window.scrollTo(0,0);}
+
+/* ---------- home: pick your position ---------- */
+var SHIRTS=[['gk',180,402,'GK'],['fb',58,318,'LB'],['cb',138,340,'CB'],['cb',222,340,'CB'],['fb',302,318,'RB'],['dm',180,282,'DM'],
+  ['wide',62,196,'LM'],['cm',180,214,'CM'],['wide',298,196,'RM'],['st',140,122,'ST'],['st',220,118,'ST']];
+function home(){
+  var svg='<svg class="pick" viewBox="0 0 360 440" role="group" aria-label="Our team in a 4-4-2. Choose your position.">';
+  svg+='<rect width="360" height="440" class="g-bg"/>';
+  for(var i=1;i<8;i+=2)svg+='<rect x="16" y="'+(16+i*51)+'" width="328" height="51" class="g-stripe"/>';
+  svg+='<rect x="16" y="16" width="328" height="408" class="g-line"/><line x1="16" x2="344" y1="220" y2="220" class="g-line"/><circle cx="180" cy="220" r="40" class="g-line"/>';
+  svg+='<rect x="90" y="344" width="180" height="80" class="g-line"/><rect x="138" y="398" width="84" height="26" class="g-line"/><rect x="90" y="16" width="180" height="80" class="g-line"/><rect x="138" y="16" width="84" height="26" class="g-line"/>';
+  SHIRTS.forEach(function(s){svg+='<a href="#/p/'+s[0]+'" class="shirt" aria-label="'+h(POS[s[0]].name)+' ('+s[3]+')"><g transform="translate('+s[1]+' '+s[2]+')"><circle r="21" class="hit"/><circle r="17" class="dot"/><text dy="5" text-anchor="middle">'+s[3]+'</text></g></a>';});
+  svg+='</svg>';
+  var chips=ORDER.map(function(k){return '<li><a href="#/p/'+k+'">'+h(POS[k].name)+'</a></li>';}).join('');
+  app.innerHTML='<header class="hero"><p class="crumbs"><a href="./">Coach\'s notes</a></p><h1>Your game</h1><p class="lede">Tap your position. Learn your job in a minute. Then see if you would make the right call.</p></header>'+
+    '<div class="homegrid"><div class="pickbox">'+svg+'<p class="hint">Tap a shirt</p></div>'+
+    '<div class="homeside"><ul class="chips" aria-label="Positions">'+chips+'</ul>'+
+    '<a class="cta" href="#/q/all"><span class="cta-t">What would you do?</span><span class="cta-s">10 match moments from every position. You choose, then watch what happens.</span></a>'+bestLine('all')+'</div></div>';
+}
+
+/* ---------- position page ---------- */
+function posPage(k){
+  var p=POS[k];if(!p)return home();
+  var w=p.watch,cfg=REG[w.scene],n=Q.filter(function(q){return q.pos.indexOf(k)>=0;}).length;
+  var li=function(a){return a.map(function(x){return '<li>'+h(x)+'</li>';}).join('');};
+  app.innerHTML='<p class="crumbs"><a href="#/">All positions</a></p>'+
+    '<header class="poshead"><span class="badge" aria-hidden="true">'+p.code+'</span><div><h1>'+h(p.name)+'</h1><p class="tagline">'+h(p.tag)+'</p></div></header>'+
+    '<div class="posgrid"><figure class="watch"><svg role="img" aria-label="An animated move for the '+h(p.name.toLowerCase())+'. You are the player with the gold ring."></svg><div class="modes" role="group" aria-label="Choose a version"></div><figcaption class="cap" aria-live="polite"></figcaption></figure>'+
+    '<div class="jobs"><section class="job"><h2>With the ball</h2><ul>'+li(p.on)+'</ul></section><section class="job"><h2>Without it</h2><ul>'+li(p.off)+'</ul></section><section class="job mate"><h2>Your partner</h2><p>'+h(p.mate)+'</p></section>'+
+    '<a class="cta" href="#/q/'+k+'"><span class="cta-t">Test yourself</span><span class="cta-s">'+n+' match moments for '+h(p.plural)+'</span></a>'+bestLine(k)+'</div></div>';
+  if(!cfg)return;
+  var fig=app.querySelector('.watch'),cap=fig.querySelector('.cap'),box=fig.querySelector('.modes');
+  var mini=Mini(fig.querySelector('svg'),cfg,function(n){cap.textContent=n;});mini.you(w.you);live=mini;
+  var btns=w.modes.map(function(m,i){var b=document.createElement('button');b.type='button';b.className='mb';b.textContent=cfg.modes[m].label;
+    b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});mini.play(m,0);});box.appendChild(b);return b;});
+  btns[0].setAttribute('aria-pressed','true');mini.play(w.modes[0],0);
+}
+
+/* ---------- the challenge ---------- */
+var RANKS=[[.9,'Captain material','You read the game like a coach.'],[.7,'Starting eleven','You make the right call most of the time.'],[.4,'Squad player','Getting there. Watch the replays and try again.'],[0,'Back to training','Every one of these is a habit you can learn. Have another go.']];
+function quiz(k){
+  var pool=Q.filter(function(q){return k==='all'||q.pos.indexOf(k)>=0;});
+  if(!pool.length)return home();
+  var qs=shuffle(pool).slice(0,k==='all'?10:pool.length),i=0,score=0,res=[];
+  var title=k==='all'?'Every position':POS[k].name;
+  function dots(){return qs.map(function(_,j){var c=j<res.length?(res[j]?'ok':'no'):(j===i?'now':'');return '<i class="'+c+'"></i>';}).join('');}
+  function ask(){
+    var q=qs[i],cfg=REG[q.scene],ch=shuffle(q.c);
+    app.innerHTML='<div class="qbar"><a href="'+(k==='all'?'#/':'#/p/'+k)+'" class="quit">Quit</a><span class="qcount">'+h(title)+' · '+(i+1)+' of '+qs.length+'</span><span class="dots" aria-hidden="true">'+dots()+'</span></div>'+
+      '<div class="qgrid"><figure class="qfig"><svg role="img" aria-label="A match moment. You are the player with the gold ring."></svg><figcaption class="cap" aria-live="polite"></figcaption></figure>'+
+      '<div class="qside"><p class="setup">'+h(q.set)+'</p><h2 class="ask">What would you do?</h2><div class="choices">'+
+      ch.map(function(c,j){return '<button type="button" class="choice" data-j="'+j+'">'+h(c.t)+'</button>';}).join('')+
+      '</div><div class="verdict" hidden aria-live="polite"></div></div></div>';
+    var fig=app.querySelector('.qfig'),cap=fig.querySelector('.cap');
+    var mini=Mini(fig.querySelector('svg'),cfg,function(n){cap.textContent=n;});live=mini;
+    mini.you(q.you);mini.show(q.show,q.at||0);
+    var right=q.c.filter(function(c){return c.ok;})[0];
+    [].forEach.call(app.querySelectorAll('.choice'),function(b){b.addEventListener('click',function(){
+      var c=ch[+b.dataset.j];res.push(!!c.ok);if(c.ok)score++;
+      [].forEach.call(app.querySelectorAll('.choice'),function(x){x.disabled=true;var cx=ch[+x.dataset.j];if(cx.ok)x.classList.add('right');});
+      b.classList.add(c.ok?'right':'wrong');b.setAttribute('aria-pressed','true');
+      app.querySelector('.dots').innerHTML=dots();
+      var v=app.querySelector('.verdict');v.hidden=false;
+      var showWrong=!c.ok&&c.m;
+      v.innerHTML='<p class="vhead '+(c.ok?'ok':'no')+'">'+(c.ok?'Spot on':'Not quite')+'</p><p class="why">'+h(c.w)+'</p>'+
+        (c.ok?'':'<p class="fix"><b>Better:</b> '+h(right.t.charAt(0).toLowerCase()+right.t.slice(1))+'.</p>')+
+        '<div class="vbtns">'+(showWrong?'<button type="button" class="ghostb see">See the right way</button>':'')+'<button type="button" class="nextb">'+(i+1<qs.length?'Next':'See your score')+'</button></div>';
+      mini.play(showWrong?c.m:right.m,q.at||0);
+      var see=v.querySelector('.see');if(see)see.addEventListener('click',function(){mini.play(right.m,q.at||0);see.remove();});
+      v.querySelector('.nextb').addEventListener('click',function(){i++;if(i<qs.length){ask();top();}else end();});
+      if(window.innerWidth<=760)setTimeout(function(){fig.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});},60);
+    });});
+  }
+  function end(){
+    if(live)live.stop();
+    var r=score/qs.length,rk=RANKS.filter(function(x){return r>=x[0];})[0],b=best(k),nb=!b||score/qs.length>b.s/b.n;
+    if(nb)keep(k,{s:score,n:qs.length});
+    app.innerHTML='<div class="end"><p class="crumbs"><a href="#/">All positions</a></p><p class="endk">'+h(title)+'</p><p class="score"><b>'+score+'</b><span> out of '+qs.length+'</span></p>'+
+      '<h1>'+rk[1]+'</h1><p class="lede">'+rk[2]+(nb&&b?' That is a new best.':'')+'</p><p class="dots big" aria-label="'+score+' right">'+dots()+'</p>'+
+      '<div class="vbtns"><a class="nextb" href="#/q/'+k+'" data-again>Try again</a><a class="ghostb" href="'+(k==='all'?'#/':'#/p/'+k)+'">'+(k==='all'?'Pick your position':'Back to '+h(POS[k].name.toLowerCase()))+'</a></div></div>';
+    var again=app.querySelector('[data-again]');again.addEventListener('click',function(e){e.preventDefault();quiz(k);top();});
+    top();
+  }
+  ask();
+}
+
+/* ---------- routes: #/  #/p/cb  #/q/cb  #/q/all ---------- */
+function route(){
+  if(live){live.stop();live=null;}
+  var m=/^#\/(p|q)\/(\w+)/.exec(location.hash);
+  if(m&&m[1]==='p')posPage(m[2]);else if(m&&m[1]==='q')quiz(m[2]);else home();
+  var h1=app.querySelector('h1,h2');document.title=(h1&&m?h1.textContent+' · ':'')+'Your game · Playing connected';
+  top();
+}
+window.addEventListener('hashchange',route);route();
+})();

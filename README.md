@@ -18,3 +18,5 @@ Plain static site: open `index.html` in a browser, or serve the folder with any 
 | `js/risk-and-map.js` | "Where to take risks" slider and the pitch-zones map |
 | `js/formation.js` | "Our 4-4-2" phases and player roles |
 | `js/tabs.js` | Tab navigation and automatic links to the Concepts tab |
+
+`player.html` is the player version: tap a position for that player's job, written to them, and a "What would you do?" challenge (`js/player.js`, `css/player.css`). It reuses the scene data from `js/scenes.js`.

@@ -456,7 +456,7 @@ scene('fbw',{
       keys:[
         S(S(FW_O,FW_U),{t:0,ball:[68,315],LB:[68,315],note:'The left back has it. The winger comes short, as if he wants it to his feet.'}),
         {t:.24,LM:[70,250],rb:[78,215],note:'Their right back follows him towards the ball.'},
-        {t:.42,LM:[62,170],rb:[92,205],ball:[68,312],note:'The winger spins and runs in behind. Their right back is facing the wrong way.'},
+        {t:.42,LM:[62,170],rb:[92,205],ball:[68,312],LB:[68,315],note:'The winger spins and runs in behind. Their right back is facing the wrong way.'},
         {t:.58,ball:[58,135],LM:[58,138],rb:[86,180],RM:[352,196],note:'The left back plays it down the line, into the space and not to feet.'},
         {t:.8,LM:[56,100],ball:[58,98],rb:[82,138],ST1:[172,82],ST2:[236,95],RM:[312,84],CM:[190,160],LB:[70,230],c1:[194,70],c2:[260,82],lb:[290,106],m1:[166,148],m2:[232,146],note:'He is clear down the side with runners in the box.'},
         S(FW_BOX,{t:1,LM:[58,95],ball:[300,84],note:'Cross to the far post, where the right winger arrives.'})]}

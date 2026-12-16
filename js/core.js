@@ -59,7 +59,10 @@ function posAt(keys,id,t){
   return [lerp(a[id][0],b[id][0],u),lerp(a[id][1],b[id][1],u)];
 }
 function scene(id,cfg){
-  var root=document.getElementById(id),svg=root.querySelector('svg'),ctl=root.querySelector('[data-ctl]'),noteEl=root.querySelector('[data-note]'),meter=root.querySelector('[data-meter]');
+  /* every scene's data is kept in SCENES, so the player page can reuse it without the coach's page around it */
+  (window.SCENES=window.SCENES||{})[id]=cfg;
+  var root=document.getElementById(id);if(!root)return;
+  var svg=root.querySelector('svg'),ctl=root.querySelector('[data-ctl]'),noteEl=root.querySelector('[data-note]'),meter=root.querySelector('[data-meter]');
   pitch(svg,cfg.pitch);
   if(cfg.fixed){var bi=cfg.actors.map(function(a){return a.id;}).indexOf('ball');Object.keys(cfg.fixed).forEach(function(id){cfg.actors.splice(bi<0?cfg.actors.length:bi,0,{id:id,kind:'team',l:cfg.fixed[id][2]||id});});}
   var linkG=el('g',{},svg),trail=el('polyline',{class:'trail'},svg);
