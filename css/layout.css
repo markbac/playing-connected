@@ -87,3 +87,14 @@ svg .pl[tabindex]:focus-visible .dot{stroke:#fff;stroke-width:4}
 .gaprow{grid-template-columns:minmax(0,1fr)}
 .gm{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "right" "bottom" "left" "mid"}}
 @media print{.tabs,.rules,header.top .lede{display:none!important}.panel{display:block!important}.panel .sec:not(#matchday),.panel>.demo,.panel>.sec{display:none!important}.panel .sec#matchday{display:block!important}}
+/* Phones: the four team rules become a row you swipe, so the tabs are on the first screen */
+@media (max-width:600px){
+.top{padding:30px 0 40px}
+.top h1{margin-bottom:10px}
+.lede{font-size:17px}
+.rules{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:-26px -16px 0;padding:0 16px 10px;scroll-padding:0 16px}
+.rules::-webkit-scrollbar{display:none}
+.rule{scroll-snap-align:start;padding:14px 16px}
+.rule h2{font-size:22px}
+.rule p{font-size:15px;line-height:1.45}
+.tabs{margin-top:10px}}

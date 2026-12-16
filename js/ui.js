@@ -8,6 +8,23 @@
     items.forEach(function(it){var li=document.createElement('li');li.innerHTML='<i class="'+it[0]+'" aria-hidden="true"></i>'+it[1];ul.appendChild(li);});
     svg.insertAdjacentElement('afterend',ul);
   });
+  /* On phones the pitch sits below its buttons. After a button is pressed, scroll so the whole pitch shows under the tab bar. */
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(node,pad,peek){
+    if(window.innerWidth>760||!node)return;
+    var bar=document.querySelector('.tabs'),top=bar?bar.getBoundingClientRect().bottom:0,r=node.getBoundingClientRect();
+    if(peek){if(r.top>window.innerHeight-peek)window.scrollBy({top:r.top-(window.innerHeight-peek),behavior:still?'auto':'smooth'});return;}
+    if(r.top>=top-2&&r.bottom<=window.innerHeight+2)return;
+    var y=r.height>window.innerHeight-top-pad?r.top-top-pad:(r.top<top?r.top-top-pad:r.bottom-window.innerHeight+pad);
+    window.scrollBy({top:y,behavior:still?'auto':'smooth'});
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.demo-text button');if(!b)return;
+    var d=b.closest('.demo');setTimeout(function(){show(d&&d.querySelector('.demo-fig svg'),8);},30);
+  });
+  /* tapping one of our players on the 4-4-2 pitch fills in his job card below the pitch: scroll just enough to show its top */
+  var svg442=document.getElementById('svg442');
+  if(svg442)svg442.addEventListener('click',function(e){if(e.target.closest('.pl[tabindex]'))setTimeout(function(){show(document.getElementById('role442'),0,170);},30);});
   var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
   tabs.forEach(function(t,i){
     var panel=document.getElementById(t.getAttribute('aria-controls'));if(!panel)return;

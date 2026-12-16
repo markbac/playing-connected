@@ -30,7 +30,7 @@ var OPP={
 };
 var form='442';
 var opp=OPP[form].def.map(function(d){var g=player(svg,'opp',d[0]);return {g:g,t:g.querySelector('text')};});
-var actors=PL.map(function(p){var g=player(svg,'team',p.l);g.setAttribute('tabindex','0');g.setAttribute('role','button');g.style.cursor='pointer';g.setAttribute('aria-label',ROLES[p.role].name+' ('+p.id+')');return {id:p.id,role:p.role,g:g};});
+var actors=PL.map(function(p){var g=player(svg,'team',p.l);g.insertBefore(el('circle',{r:19,fill:'transparent'}),g.firstChild);g.setAttribute('tabindex','0');g.setAttribute('role','button');g.style.cursor='pointer';g.setAttribute('aria-label',ROLES[p.role].name+' ('+p.id+')');return {id:p.id,role:p.role,g:g};});
 var ball=player(svg,'ball');
 var cur=0,sel='DM',raf=0;
 var seg=document.getElementById('phase442'),noteEl=document.getElementById('phaseNote442'),roleEl=document.getElementById('role442');

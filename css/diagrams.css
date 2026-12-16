@@ -91,3 +91,11 @@
 footer.src{margin:56px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 footer.src p{margin:0 0 6px;max-width:72ch}
 .oppnote{margin:6px 0 0;color:var(--muted);min-height:3em}
+/* Phones: put the pitch right under the buttons that change it, and the job card just below the pitch */
+@media (max-width:760px){
+#shape442,#shape{display:flex;flex-direction:column;gap:0}
+#shape442 .demo-text,#shape .demo-text{display:contents}
+#shape442 .demo-fig,#shape .demo-fig{order:1;margin:6px 0 14px}
+#role442{order:2;margin:0 0 6px}
+#oppLab442,#opp442,#oppNote442{order:3}
+#oppLab442{margin-top:14px}}

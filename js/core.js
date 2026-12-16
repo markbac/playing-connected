@@ -105,7 +105,6 @@ function scene(id,cfg){
   }
   function setMode(n){
     modeKey=n;names.forEach(function(k){btns[k].setAttribute('aria-pressed',k===n?'true':'false');});play();
-    if(window.innerWidth<=760){var r=svg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)svg.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});}
   }
   slider.addEventListener('input',function(){cancelAnimationFrame(raf);t=slider.value/1000;render();});
   render();
