@@ -2,7 +2,7 @@
 (function(){
   var root=document.getElementById('thirds'),svg=root.querySelector('svg'),range=root.querySelector('input');
   var zoneEl=root.querySelector('[data-zone]'),advEl=root.querySelector('[data-advice]');
-  var P={W:360,H:540,x0:20,x1:340,y0:10,y1:520},LW=P.x1-P.x0,LH=P.y1-P.y0;
+  var P={W:384,H:540,x0:44,x1:364,y0:10,y1:520},LW=P.x1-P.x0,LH=P.y1-P.y0;
   pitch(svg,{W:P.W,H:P.H,x0:P.x0,x1:P.x1,y0:P.y0,y1:P.y1,both:true,halfway:true,r:40,stripes:6,box:{bw:180,bh:90,sw:90,sh:30,gw:40}});
   var zs=[
     {n:'Our third',y:P.y0+LH*2/3,h:LH/3,c:'rgba(143,200,255,.28)',a:'Keep it simple. Pass to a teammate or clear it wide. Do not dribble here, because losing it means a shot at our goal.'},
@@ -10,7 +10,9 @@
     {n:'Their third',y:P.y0,h:LH/3,c:'rgba(110,231,168,.28)',a:'Be brave. Dribble, try a trick, shoot. If you lose it here, they are a long way from our goal.'}];
   zs.forEach(function(z){
     z.r=el('rect',{x:P.x0,y:z.y,width:P.x1-P.x0,height:z.h,fill:z.c,class:'zone'},svg);
-    z.t=el('text',{x:P.x0+8,y:z.y+18,class:'zl'});z.t.textContent=z.n;
+    /* zone names sit in a strip beside the touchline, so no player can cover them */
+    z.b=el('rect',{x:8,y:z.y+3,width:26,height:z.h-6,rx:6,fill:z.c,class:'zone'},svg);
+    var cy=z.y+z.h/2;z.t=el('text',{x:21,y:cy,transform:'rotate(-90 21 '+cy+')','text-anchor':'middle','dominant-baseline':'central',class:'zl'},svg);z.t.textContent=z.n;
   });
   /* Both teams move as blocks with the ball. Depth is in yards from our goal line (0 to 90); x is the share of the pitch width from the left.
      We attack upwards. Each rule gives [x, depth from the ball's depth B]. */
@@ -33,7 +35,6 @@
   var them=THEM.map(function(r){return {r:r,g:player(svg,'opp',r[0])};});
   var us=US.map(function(r){return {r:r,g:player(svg,'team',r[0])};});
   var me=player(svg,'team','You'),ball=player(svg,'ball');
-  zs.forEach(function(z){svg.appendChild(z.t);}); /* zone names sit on top of the players */
   function update(){
     var d=range.value/100,B=8+d*76,L=backLine(B),zi=d<1/3?0:(d<2/3?1:2),z=zs[zi];
     var me0=toXY(.5,B),all=[];
@@ -51,7 +52,7 @@
     }
     all.forEach(function(o){put(o.g,o.p[0],o.p[1]);});
     put(me,me0[0],me0[1]);put(ball,me0[0]+14,me0[1]-9);
-    zs.forEach(function(q,i){q.r.style.opacity=i===zi?1:.35;});
+    zs.forEach(function(q,i){var o=i===zi?1:.35;q.r.style.opacity=o;q.b.style.opacity=o;q.t.style.opacity=i===zi?1:.7;});
     zoneEl.textContent=z.n;advEl.textContent=z.a;range.setAttribute('aria-valuetext',z.n);
   }
   range.addEventListener('input',update);update();
