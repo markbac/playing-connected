@@ -12,7 +12,7 @@
     z.r=el('rect',{x:P.x0,y:z.y,width:P.x1-P.x0,height:z.h,fill:z.c,class:'zone'},svg);
     var t=el('text',{x:P.x0+8,y:z.y+18,class:'zl'},svg);t.textContent=z.n;
   });
-  var opp=player(svg,'opp',''),me=player(svg,'team','You'),ball=player(svg,'ball');
+  var opp=player(svg,'opp','CM'),me=player(svg,'team','You'),ball=player(svg,'ball');
   function update(){
     var d=range.value/100,y=P.y1-12-d*(LH-24),x=150,zi=d<1/3?0:(d<2/3?1:2),z=zs[zi];
     put(me,x,y);put(ball,x+15,y-9);put(opp,x+14,Math.max(P.y0+16,y-44));

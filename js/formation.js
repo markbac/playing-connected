@@ -34,7 +34,7 @@ function setPhase(i){
   raf=requestAnimationFrame(step);
 }
 function pick(id){sel=id;var a=actors.filter(function(x){return x.id===id;})[0],r=ROLES[a.role];
-  actors.forEach(function(x){x.g.style.opacity=x.id===id?1:.55;});
+  actors.forEach(function(x){x.g.classList.toggle('sel',x.id===id);x.g.setAttribute('aria-pressed',x.id===id?'true':'false');});
   roleEl.innerHTML='<h4>'+r.name+'</h4><p><span class="lab">Without the ball</span>'+r.out+'</p><p><span class="lab">With the ball</span>'+r.in+'</p><p><span class="lab">Stay close to</span>'+r.near+'</p>';}
 actors.forEach(function(a){a.g.addEventListener('click',function(){pick(a.id);});a.g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(a.id);}});});
 place(PH[0].pos);put(ball,PH[0].pos.CM[0]+60,PH[0].pos.CM[1]-90);noteEl.textContent=PH[0].note;pick('DM');

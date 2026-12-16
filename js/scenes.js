@@ -7,7 +7,7 @@ var DS1={B:[112,250],X1:[62,235],X2:[330,215],X3:[150,190],X4:[250,170],X5:[80,1
 var DNOTE0='Their attacker runs at us with his team coming up behind him. Our first defender (D1) faces him, with cover (D2) behind and to the side.';
 scene('delay',{
   pitch:{W:400,H:460,x0:30,x1:370,y0:10,y1:420,openTop:true,box:{bw:190,bh:100,sw:90,sh:32,gw:44}},
-  actors:[{id:'A',kind:'opp',l:'A'}].concat(OA('B X3'),[
+  actors:[{id:'A',kind:'opp',l:'ST'}].concat(OA('B:ST X3:CM'),[
     {id:'D',kind:'team',l:'D1'},{id:'C',kind:'team',l:'D2'},{id:'M',kind:'team',l:'CM'},{id:'ball',kind:'ball'}]),
   modes:{
     dive:{label:'Dive in',dur:8000,
@@ -31,9 +31,9 @@ scene('delay',{
   }});
 
 /* ---------- 3. Play out from the back ---------- */
-var PB={g:[210,30],rb:[65,112],c1:[160,92],c2:[255,92],lb:[355,112],rm:[80,262],m1:[165,262],m2:[290,262],lm:[350,262],s1:[240,335],s2:[160,338]};
+var PB={g:[210,40],rb:[70,172],c1:[160,160],c2:[255,162],lb:[350,172],rm:[80,262],m1:[165,262],m2:[290,262],lm:[350,262],s1:[240,335],s2:[160,338]};
 scene('playout',{
-  pitch:{W:420,H:520,x0:30,x1:390,y0:10,y1:480,openTop:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  pitch:{W:420,H:520,x0:30,x1:390,y0:10,y1:480,both:true,halfway:true,r:40,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
   fixed:{LM:[75,215,'LM'],RM:[355,215,'RM'],ST1:[165,185,'ST'],ST2:[255,185,'ST']},
   actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat([
     {id:'GK',kind:'team',l:'GK'},{id:'CBL',kind:'team',l:'CB'},{id:'CBR',kind:'team',l:'CB'},{id:'LB',kind:'team',l:'LB'},{id:'RB',kind:'team',l:'RB'},
@@ -44,8 +44,8 @@ scene('playout',{
         S(PB,{t:0,GK:[210,452],CBL:[150,400],CBR:[270,400],LB:[60,360],RB:[360,360],DM:[190,240],CM:[270,225],ball:[210,446],note:'The keeper passes to a centre back. Our midfielders are standing too far up the pitch, among their midfield.'}),
         {t:.2,s1:[300,365],s2:[175,350],ball:[270,396],note:'Their strikers close us down. There is no short pass, because nobody is close.'},
         {t:.42,s1:[292,380],s2:[178,360],ball:[270,396]},
-        {t:.58,CBR:[272,398],ball:[172,98],note:'He kicks it long and hopes.'},
-        {t:.7,ball:[172,94],c1:[165,92],note:'Their centre back wins the header easily.'},
+        {t:.58,CBR:[272,398],ball:[172,164],note:'He kicks it long and hopes.'},
+        {t:.7,ball:[170,168],c1:[168,170],note:'Their centre back wins the header easily.'},
         {t:.85,ball:[166,260],m1:[165,262]},
         {t:1,ball:[186,292],m1:[184,288],s1:[290,370],CBL:[150,400],CBR:[272,398],note:'It comes straight back at us. Our defence is facing the wrong way and the midfield is nowhere near.'}]},
     out:{label:'Play out',dur:9000,
@@ -62,7 +62,8 @@ scene('playout',{
       keys:[
         S(PB,{t:0,GK:[210,452],CBL:[150,400],CBR:[270,400],LB:[60,360],RB:[360,360],DM:[205,332],CM:[262,300],s1:[310,372],s2:[175,345],ball:[272,396],note:'The centre back has the ball and their striker is closing him down. A short pass is not on, and going long would be a guess. Use the keeper.'}),
         {t:.25,ball:[212,448],s1:[302,380],note:'Back to the keeper. He must play it with his feet, so the pass has to be to his side and not across goal.'},
-        {t:.5,ball:[152,402],s1:[262,432],s2:[168,372],note:'The keeper plays it to the free centre back. Four defenders and the keeper against two strikers.'},
+        {t:.38,s1:[298,422]},
+        {t:.5,ball:[152,402],s1:[252,440],s2:[168,372],note:'The keeper plays it to the free centre back. Four defenders and the keeper against two strikers.'},
         {t:.8,ball:[62,344],LB:[60,345],s2:[160,375],note:'Out wide to the full back. Their press has been dragged across, and we are up the side.'},
         {t:1,ball:[62,334],LB:[60,335],note:'The keeper was a free extra player. Using him is not a step back, it is how we keep the ball.'}]}
   }});
@@ -71,7 +72,7 @@ scene('playout',{
 var SB={P:[240,135],Q:[60,150],U:[300,70],W:[210,50],V:[310,200]};
 scene('scan',{
   pitch:{W:360,H:300,x0:10,x1:350,y0:10,y1:290,stripes:6},
-  actors:OA('P Q U W V').concat([
+  actors:OA('P:CM Q:RM U:LB W:CB V:LM').concat([
     {id:'CB',kind:'team',l:'CB'},{id:'R',kind:'team',l:'CM'},{id:'T1',kind:'team',l:'ST'},{id:'T3',kind:'team',l:'LM'},{id:'ball',kind:'ball'}]),
   modes:{
     wait:{label:'Wait for the ball',dur:7000,
@@ -99,7 +100,7 @@ scene('scan',{
 var OB={P:[180,150],Q:[140,158],U:[305,150],W:[120,50]};
 scene('options',{
   pitch:{W:360,H:300,x0:10,x1:350,y0:10,y1:290,stripes:6},
-  actors:OA('P Q U W').concat([
+  actors:OA('P:ST Q:CM U:LM W:CB').concat([
     {id:'BC',kind:'team',l:'You'},{id:'T1',kind:'team',l:'T1'},{id:'T2',kind:'team',l:'T2'},{id:'T3',kind:'team',l:'T3'},{id:'ball',kind:'ball'}]),
   modes:{
     still:{label:'Standing still',dur:7000,
@@ -109,7 +110,8 @@ scene('options',{
         {t:.4,P:[180,172],ball:[180,206]},
         {t:.55,ball:[180,206],note:'You force the pass anyway.'},
         {t:.7,P:[180,174],ball:[180,178],note:'Intercepted.'},
-        {t:1,P:[186,250],Q:[140,170],BC:[176,201],ball:[186,258],note:'Ball lost, and they are running at our goal.'}]},
+        {t:.85,P:[206,196],Q:[140,166],ball:[208,202]},
+        {t:1,P:[204,250],Q:[140,170],BC:[176,201],ball:[204,258],note:'Ball lost, and they are running at our goal.'}]},
     angles:{label:'Make angles',dur:7000,
       links:[{a:'BC',b:'T3',c:'ok',t0:.3,t1:.6},{a:'T3',b:'T1',c:'ok',t0:.6,t1:1},{a:'BC',b:'T2',c:'ok',t0:.3,t1:.6}],
       keys:[
@@ -124,7 +126,7 @@ scene('options',{
 var CB0={g:[222,48],rb:[95,160],c1:[160,140],c2:[240,140],lb:[330,160],rm:[75,248],m1:[180,262],m2:[262,262],lm:[340,250],s1:[140,285],s2:[240,305]};
 var CNOTE0='Our winger has the ball with three options open: the striker, the central midfielder and the full back.';
 scene('carry',{
-  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,goalTop:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
   fixed:{GK:[210,468,'GK'],CBL:[150,428,'CB'],CBR:[270,428,'CB'],RB:[362,395,'RB'],DM:[215,372,'DM'],ST2:[250,195,'ST']},
   actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat([
     {id:'LB',kind:'team',l:'LB'},{id:'CM',kind:'team',l:'CM'},{id:'ST',kind:'team',l:'ST'},{id:'RM',kind:'team',l:'RM'},{id:'LM',kind:'team',l:'LM'},{id:'ball',kind:'ball'}]),
@@ -135,7 +137,7 @@ scene('carry',{
         S(CB0,{t:0,LM:[62,300],LB:[48,400],CM:[170,330],ST:[205,170],RM:[345,300],ball:[70,296],opt:3,note:CNOTE0}),
         {t:.12,rm:[75,248]},
         {t:.22,LM:[100,305],ball:[108,301],rm:[128,282],m1:[176,282],s1:[150,298],m2:[255,272],lm:[335,258],opt:2,note:'He carries it sideways. Their midfielder slides across and the central pass closes.'},
-        {t:.45,LM:[150,315],ball:[158,311],CM:[175,345],rm:[150,298],m1:[188,308],s1:[155,278],c1:[162,148],c2:[240,148],m2:[248,282],lm:[325,268],opt:1,note:'Their back line has settled. The striker is marked and the full back is far behind him.'},
+        {t:.45,LM:[150,315],ball:[158,311],CM:[175,345],rm:[150,298],m1:[188,308],c1:[162,148],c2:[240,148],m2:[248,282],lm:[325,268],opt:1,s1:[172,270],note:'Their back line has settled. The striker is marked and the full back is far behind him.'},
         {t:.7,LM:[195,320],ball:[203,316],rm:[172,320],m1:[212,306],s1:[185,288],opt:0,note:'He is in the middle of three defenders. No pass is on.'},
         {t:1,LM:[200,322],ball:[212,300],m1:[210,302],rm:[180,322],s1:[188,290],opt:0,note:'Ball lost in the middle of the pitch, with our team caught high. The longer he held it, the fewer options he had.'}]},
     early:{label:'Pass early, then move',dur:9000,
@@ -146,38 +148,38 @@ scene('carry',{
         {t:.34,ball:[203,172],ST:[205,170],c1:[158,140],c2:[236,140],opt:3,note:'One touch, then the pass goes forward while the lane is open.'},
         {t:.5,ball:[168,258],CM:[165,255],LM:[125,270],rm:[78,236],m1:[205,268],opt:3,note:'The striker lays it off, and the winger runs into the space the pass has opened.'},
         {t:.7,ball:[142,208],LM:[140,205],CM:[170,255],ST:[212,168],c1:[152,138],c2:[238,138],opt:3,note:'Pass and move. He gets it back in a better place, facing goal, with defenders turned.'},
-        {t:.88,LM:[195,162],ball:[200,164],ST:[270,150],c2:[252,140],opt:3},
-        {t:1,LM:[198,155],ST:[275,140],ball:[192,25],opt:3,note:'Quick, simple football got him in on goal.'}]}
+        {t:.88,LM:[196,116],ball:[200,112],ST:[270,128],c1:[168,126],c2:[248,124],opt:3},
+        {t:1,LM:[198,106],ST:[275,118],ball:[192,25],opt:3,note:'Quick, simple football got him in on goal.'}]}
   }});
 
 /* ---------- Patterns of play ---------- */
-var QB={g:[238,56],rb:[95,185],c1:[160,176],c2:[255,176],lb:[335,185],m2:[60,345],m1:[140,325],lm:[330,340],s1:[165,395],s2:[255,400]};
-var DBK={g:[215,52],rb:[95,112],c1:[160,106],c2:[250,106],lb:[335,114],O1:[115,210],m1:[180,188],m2:[255,188],lm:[335,192],s1:[190,250],s2:[245,248]};
+var QB={g:[215,70],rb:[95,212],c1:[160,205],c2:[255,205],lb:[335,212],m2:[60,345],m1:[140,325],lm:[330,340],s1:[165,395],s2:[255,400]};
+var DBK={g:[215,52],rb:[95,128],c1:[160,124],c2:[250,124],lb:[335,130],m2:[115,210],O1:[180,188],m1:[255,188],lm:[335,192],s1:[190,250],s2:[245,248]};
 scene('patterns',{
-  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,goalTop:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
-  fixed:{GK:[210,468,'GK'],CBL:[150,428,'CB'],CBR:[270,428,'CB'],LB:[60,398,'LB'],RB:[362,398,'RB']},
-  actors:OA('g rb c1 c2 lb O1 m1 m2 lm s1 s2').concat([
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  actors:OA('g rb c1 c2 lb O1:CM m1 m2:RM lm s1 s2').concat([
+    {id:'GK',kind:'team',l:'GK'},{id:'CBL',kind:'team',l:'CB'},{id:'CBR',kind:'team',l:'CB'},{id:'LB',kind:'team',l:'LB'},{id:'RB',kind:'team',l:'RB'},
     {id:'DM',kind:'team',l:'DM'},{id:'CM',kind:'team',l:'CM'},{id:'ST1',kind:'team',l:'ST'},{id:'ST2',kind:'team',l:'ST'},{id:'LM',kind:'team',l:'LM'},{id:'RM',kind:'team',l:'RM'},{id:'ball',kind:'ball'}]),
   modes:{
     quick:{label:'Win it and go',dur:9000,
       links:[{a:'DM',b:'ST1',c:'ok',t0:.38,t1:.56},{a:'ST1',b:'ST2',c:'ok',t0:.58,t1:.78}],
       keys:[
-        S(QB,{t:0,O1:[210,335],DM:[190,355],CM:[255,365],ST1:[170,265],ST2:[228,215],LM:[75,300],RM:[345,285],ball:[212,338],note:'They have it in midfield, but we are compact, so the moment we win it the first pass is on.'}),
+        S(QB,{t:0,GK:[210,468],CBL:[150,428],CBR:[270,428],LB:[60,398],RB:[362,398],O1:[210,335],DM:[190,355],CM:[255,365],ST1:[170,265],ST2:[228,215],LM:[75,300],RM:[345,285],ball:[212,338],note:'They have it in midfield, but we are compact, so the moment we win it the first pass is on.'}),
         {t:.2,DM:[205,338],ball:[205,342],O1:[225,325],note:'We win it. Everyone is close, so the first pass is on.'},
         {t:.38,ball:[170,268],ST1:[170,265],note:'First pass goes straight forward to the dropping striker.'},
         {t:.52,ST2:[224,172],LM:[105,235],RM:[335,225],CM:[235,320],note:'One touch. The other striker runs in behind their high back line, and the wide players get forward.'},
-        {t:.76,ball:[216,128],ST2:[218,128],c1:[168,162],c2:[258,162]},
+        {t:.76,ball:[216,128],ST2:[218,128],c1:[176,150],c2:[250,146],rb:[110,170],lb:[310,175],g:[214,62]},
         {t:1,ball:[194,26],ST2:[205,100],note:'Quick and direct, with numbers forward. This is our strength.'}]},
     deep:{label:'Against a deep block',dur:9000,
       links:[{a:'LM',b:'DM',c:'ok',t0:.15,t1:.34},{a:'DM',b:'RM',c:'ok',t0:.36,t1:.6}],
       keys:[
-        S(DBK,{t:0,DM:[200,350],CM:[235,300],ST1:[185,150],ST2:[250,148],LM:[70,225],RM:[350,230],ball:[78,222],note:'They sit deep, so there is no space behind. Running in behind is not on.'}),
-        {t:.15,rb:[68,114],c1:[133,108],c2:[223,108],lb:[308,116],O1:[140,212],m1:[155,190],m2:[230,190],lm:[310,194],s1:[165,252],s2:[220,250],note:'Their block slides across to our winger.'},
+        S(DBK,{t:0,GK:[210,430],CBL:[160,330],CBR:[260,330],LB:[70,300],RB:[350,300],DM:[200,350],CM:[235,300],ST1:[185,150],ST2:[250,148],LM:[70,225],RM:[350,230],ball:[78,222],note:'They sit deep, so there is no space behind. Running in behind is not on.'}),
+        {t:.15,rb:[68,130],c1:[133,126],c2:[223,126],lb:[308,132],m2:[140,212],O1:[155,190],m1:[230,190],lm:[310,194],s1:[165,252],s2:[220,250],note:'Their block slides across to our winger.'},
         {t:.34,ball:[200,346],note:'Patience. Play it back to the holding midfielder.'},
-        {t:.6,ball:[348,236],RM:[348,236],rb:[78,114],c1:[145,108],c2:[235,108],lb:[318,116],O1:[150,215],m1:[168,190],m2:[243,190],lm:[323,194],s1:[178,252],s2:[232,250],note:'Switch the play. Their block is on the wrong side, so the far winger has space.'},
+        {t:.6,ball:[348,236],RM:[348,236],rb:[78,130],c1:[145,126],c2:[235,126],lb:[318,132],m2:[150,215],O1:[168,190],m1:[243,190],lm:[323,194],s1:[178,252],s2:[232,250],note:'Switch the play. Their block is on the wrong side, so the far winger has space.'},
         {t:.6,ST1:[185,150],ST2:[250,148]},
-        {t:.8,RM:[342,176],ball:[344,178],ST1:[172,84],ST2:[240,76],CM:[262,262],rb:[75,114],c1:[140,108],c2:[205,108],lb:[270,118],O1:[128,216],m1:[150,192],m2:[223,192],lm:[298,196],s1:[170,252],s2:[222,250],note:'The winger drives at the weak side while the strikers get into the box.'},
-        {t:.93,RM:[347,152],ball:[349,154]},
+        {t:.8,RM:[342,176],ball:[344,178],ST1:[172,84],ST2:[240,76],CM:[262,262],rb:[75,126],c1:[150,118],c2:[220,116],lb:[300,150],m2:[128,216],O1:[150,192],m1:[223,192],lm:[298,196],s1:[170,252],s2:[222,250],note:'The winger drives at the weak side while the strikers get into the box.'},
+        {t:.93,RM:[347,152],ball:[349,154],lb:[322,150]},
         {t:1,ball:[240,76],note:'Cross to the striker. Patient, then decisive.'}]}
   }});
 
@@ -185,7 +187,7 @@ scene('patterns',{
 var XB={g:[215,50],rb:[120,102],c1:[190,100],c2:[258,122],lb:[300,130],rm:[105,160],m1:[172,165],m2:[252,165],lm:[318,160],s1:[190,225],s2:[240,230],DM:[205,335],CB1:[165,375],CB2:[245,375]};
 var XBSTART={RM:[352,232],ST1:[195,200],ST2:[235,205],LM:[75,260],CM:[205,300],ball:[350,236]};
 scene('box',{
-  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,goalTop:true,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44},
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44},
     zones:[[70,98,'16'],[210,98,'17'],[350,98,'18'],[70,190,'13'],[210,190,'14'],[350,190,'15']]},
   fixed:{GK:[215,470,'GK'],LB:[105,335,'LB'],RB:[320,335,'RB']},
   actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat([
@@ -195,17 +197,17 @@ scene('box',{
     watch:{label:'Watch the winger',dur:9000,
       keys:[
         S(S(XB,XBSTART),{t:0,note:'Our winger has the ball in the wide channel, zone 15. Everyone else is watching.'}),
-        {t:.3,RM:[352,150],ball:[352,154],note:'He drives to zone 18 and looks up.'},
-        {t:.45,RM:[352,122],ball:[352,126],note:'Nobody is in the box. No near post, no far post, nobody on the edge of the area.'},
+        {t:.3,RM:[352,150],ball:[352,154],lb:[332,142],note:'He drives to zone 18 and looks up.'},
+        {t:.45,RM:[352,122],ball:[352,126],lb:[336,118],note:'Nobody is in the box. No near post, no far post, nobody on the edge of the area.'},
         {t:.62,ball:[184,62],note:'He crosses anyway.'},
         {t:.85,ball:[196,56],g:[198,56],note:'The keeper collects it easily. A good cross with nobody to meet it is wasted.'},
         {t:1,ball:[198,56]}]},
     arrive:{label:'Bust a gut to get in',dur:9000,
       keys:[
         S(S(XB,XBSTART),{t:0,note:'Same start. This time the others know the winger is about to cross, so they go early.'}),
-        {t:.3,RM:[352,150],ball:[352,154],note:'As he looks up, the runners go. Full pace, into the space.'},
-        {t:.45,RM:[352,122],ball:[352,126],ST1:[225,125],ST2:[212,145],LM:[130,205],CM:[218,205],rm:[95,152],m1:[170,155],m2:[255,150],s1:[178,208],s2:[258,210],note:'Near post, penalty spot, far post and the edge of the area for a cut-back. Each runner has a job.'},
-        {t:.62,ball:[162,70],ST1:[240,72],ST2:[212,108],LM:[160,66],CM:[225,150],note:'The cross arrives at the far post, and there are three players in the box to attack it.'},
+        {t:.3,RM:[352,150],ball:[352,154],lb:[332,142],note:'As he looks up, the runners go. Full pace, into the space.'},
+        {t:.45,RM:[352,122],ball:[352,126],lb:[336,118],ST1:[205,148],ST2:[242,126],LM:[130,205],CM:[218,205],rm:[95,152],m1:[170,155],m2:[255,150],s1:[178,208],s2:[258,210],note:'Near post, penalty spot, far post and the edge of the area for a cut-back. Each runner has a job.'},
+        {t:.62,ball:[162,70],ST1:[208,106],ST2:[246,74],LM:[160,66],CM:[225,150],note:'The cross arrives at the far post, and there are three players in the box to attack it.'},
         {t:.85,ball:[190,26],note:'Goal. The delivery was the same, but this time someone was there.'},
         {t:1,ball:[190,26]}]}
   }});
@@ -224,15 +226,15 @@ scene('trans',{
         S(TT,{t:0,GK:[218,545],LB:[70,215],CB1:[172,305],CB2:[248,305],RB:[345,165],DM:[215,215],CM:[222,160],LM:[92,130],RM:[345,115],ST1:[200,78],ST2:[236,82],ball:[347,119],note:'We attack down the right. Both full backs and the midfield are forward, and only two centre backs are left behind.'}),
         {t:.18,ball:[190,86],note:'The cross is met by their centre back.'},
         {t:.4,ball:[196,282],s1:[196,284],note:'He clears it long to their striker, who is level with our centre backs.'},
-        {t:.6,s1:[208,350],ball:[208,354],s2:[240,345],lm:[322,330],CB1:[176,340],CB2:[240,345],note:'Three of them against two of us. Our midfield and full backs are too far away to help.'},
-        {t:.82,s1:[214,438],ball:[216,442],s2:[256,420],lm:[300,430],CB1:[182,395],CB2:[238,400],note:'We cannot get back in time.'},
+        {t:.6,s1:[208,350],ball:[208,354],s2:[266,340],lm:[322,330],CB1:[176,340],CB2:[240,345],note:'Three of them against two of us. Our midfield and full backs are too far away to help.'},
+        {t:.82,s1:[214,438],ball:[216,442],s2:[270,418],lm:[300,430],CB1:[182,395],CB2:[238,400],note:'We cannot get back in time.'},
         {t:.95,ball:[192,586],note:'Goal for them. We lost the ball and nobody was left to delay it.'},
         {t:1,ball:[192,586]}]},
     safe:{label:'Keep a safety net',dur:10000,
       keys:[
         S(TT,{t:0,GK:[218,545],LB:[110,300],CB1:[172,308],CB2:[248,308],RB:[322,298],DM:[215,250],CM:[222,175],LM:[92,130],RM:[345,115],ST1:[200,78],ST2:[236,82],ball:[347,119],note:'Same attack, but this time the full backs stay level with the centre backs and the holding midfielder sits in front of them.'}),
         {t:.18,ball:[190,86],note:'The same cross is met by their centre back.'},
-        {t:.4,ball:[196,282],s1:[196,284],DM:[208,264],CM:[222,205],ST1:[200,125],ST2:[236,130],LM:[100,175],RM:[340,160],note:'The same long clearance. Now the nearest player, the holding midfielder, is straight on him.'},
+        {t:.4,ball:[196,282],s1:[196,284],DM:[208,264],CM:[222,205],ST1:[200,125],ST2:[236,130],LM:[122,170],RM:[340,160],note:'The same long clearance. Now the nearest player, the holding midfielder, is straight on him.'},
         {t:.62,DM:[210,262],note:'He does not dive in. He stays on his feet, side-on, and delays. Everyone else squeezes up behind him.'},
         {t:.85,ball:[170,208],s1:[196,284],m1:[168,204],note:'Nothing is on, so he has to pass it back. We have our shape, and the ball is nowhere near our goal.'},
         {t:1,ball:[168,206],CM:[226,215],note:'Delay first, win it second. The safety net gave us time.'}]}
@@ -242,7 +244,7 @@ scene('trans',{
 var LB0={g:[215,50],rb:[100,175],c1:[175,165],c2:[250,165],lb:[325,175],rm:[95,255],m1:[170,250],m2:[250,250],lm:[325,255],s1:[190,335],s2:[245,335]};
 var LO0={GK:[210,485],CBL:[160,450],CBR:[260,450],LB:[80,430],RB:[340,430],DM:[205,395],CM:[130,300],ST1:[140,205],ST2:[250,215],LM:[70,290],RM:[350,285]};
 scene('lines',{
-  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,goalTop:true,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
   actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat([
     {id:'GK',kind:'team',l:'GK'},{id:'CBL',kind:'team',l:'CB'},{id:'CBR',kind:'team',l:'CB'},{id:'LB',kind:'team',l:'LB'},{id:'RB',kind:'team',l:'RB'},
     {id:'DM',kind:'team',l:'DM'},{id:'CM',kind:'team',l:'CM'},{id:'LM',kind:'team',l:'LM'},{id:'RM',kind:'team',l:'RM'},
@@ -266,13 +268,13 @@ scene('lines',{
   }});
 
 /* ---------- 11. Throw-ins ---------- */
-var TA_O={g:[210,40],rb:[80,140],c1:[165,130],c2:[255,130],lb:[340,140],rm:[95,255],m1:[165,265],m2:[250,262],lm:[330,268],s1:[325,345],s2:[215,350]};
+var TA_O={g:[210,40],rb:[80,190],c1:[165,180],c2:[255,180],lb:[340,190],rm:[95,255],m1:[165,265],m2:[250,262],lm:[330,268],s1:[325,345],s2:[215,350]};
 var TA_U={GK:[210,452],CBL:[150,400],CBR:[270,400],LB:[70,385],RB:[388,340],DM:[250,330],CM:[190,300],LM:[85,305],RM:[350,300],ST1:[235,225],ST2:[165,215]};
-var TAT_O={g:[210,60],c1:[180,215],c2:[255,215],rb:[95,230],lb:[388,300],rm:[110,300],m1:[210,285],m2:[290,300],lm:[330,312],s1:[235,355],s2:[175,350]};
+var TAT_O={g:[210,40],c1:[180,215],c2:[255,215],rb:[95,230],lb:[388,300],rm:[110,300],m1:[210,285],m2:[290,300],lm:[330,312],s1:[235,355],s2:[175,350]};
 var TAT_U={GK:[210,452],LB:[100,385],CBL:[165,395],CBR:[250,395],RB:[350,340],LM:[90,325],DM:[205,335],CM:[285,330],RM:[345,290],ST1:[235,265],ST2:[170,262]};
 function UACT(){return [{id:'GK',kind:'team',l:'GK'},{id:'CBL',kind:'team',l:'CB'},{id:'CBR',kind:'team',l:'CB'},{id:'LB',kind:'team',l:'LB'},{id:'RB',kind:'team',l:'RB'},{id:'DM',kind:'team',l:'DM'},{id:'CM',kind:'team',l:'CM'},{id:'LM',kind:'team',l:'LM'},{id:'RM',kind:'team',l:'RM'},{id:'ST1',kind:'team',l:'ST'},{id:'ST2',kind:'team',l:'ST'},{id:'ball',kind:'ball'}];}
 scene('throwA',{
-  pitch:{W:420,H:520,x0:30,x1:390,y0:10,y1:480,openTop:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  pitch:{W:420,H:520,x0:30,x1:390,y0:10,y1:480,both:true,halfway:true,r:40,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
   actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat(UACT()),
   modes:{
     ours:{label:'Our throw',dur:9000,
@@ -296,7 +298,7 @@ var TB_U={RB:[388,225],RM:[340,205],CM:[285,262],DM:[230,330],ST1:[200,190],ST2:
 var TBT_O={g:[215,60],c1:[175,110],c2:[250,110],rb:[100,140],lb:[388,215],rm:[110,205],m1:[175,215],m2:[250,210],lm:[335,225],s1:[200,255],s2:[250,260]};
 var TBT_U={RM:[355,258],CM:[290,275],DM:[210,320],ST1:[165,275],ST2:[255,285],LM:[95,265],LB:[100,380],CBL:[165,400],CBR:[255,400],RB:[340,360],GK:[210,480]};
 scene('throwB',{
-  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,goalTop:true,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
   actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat(UACT()),
   modes:{
     ours:{label:'Our throw',dur:9000,
@@ -317,12 +319,12 @@ scene('throwB',{
   }});
 
 /* ---------- 12. Goal kicks ---------- */
-var GA_P={g:[210,150],rb:[100,205],c1:[170,190],c2:[250,195],lb:[320,205],rm:[90,300],m1:[170,312],m2:[250,310],lm:[330,300],s1:[170,385],s2:[250,385]};
+var GA_P={g:[210,70],rb:[100,205],c1:[170,190],c2:[250,195],lb:[320,205],rm:[90,300],m1:[170,312],m2:[250,310],lm:[330,300],s1:[170,385],s2:[250,385]};
 var GA_L={GK:[210,462],CBL:[135,432],CBR:[285,432],LB:[60,400],RB:[360,400],DM:[175,418],CM:[120,355],LM:[70,330],RM:[345,335],ST1:[205,285],ST2:[300,255]};
-var GA_S={g:[210,45],rb:[100,110],c1:[170,100],c2:[250,105],lb:[320,110],rm:[95,175],m1:[170,170],m2:[250,170],lm:[325,175],s1:[180,240],s2:[245,243]};
+var GA_S={g:[210,40],rb:[100,150],c1:[170,140],c2:[250,142],lb:[320,150],rm:[95,175],m1:[170,170],m2:[250,170],lm:[325,175],s1:[180,240],s2:[245,243]};
 var GA_SU={GK:[210,462],CBL:[135,425],CBR:[285,425],LB:[60,370],RB:[360,370],DM:[215,350],CM:[150,310],LM:[75,290],RM:[340,290],ST1:[200,200],ST2:[300,205]};
 scene('gkA',{
-  pitch:{W:420,H:520,x0:30,x1:390,y0:10,y1:480,openTop:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  pitch:{W:420,H:520,x0:30,x1:390,y0:10,y1:480,both:true,halfway:true,r:40,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
   actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat(UACT()),
   modes:{
     short:{label:'They stand off: play short',dur:9500,
@@ -350,11 +352,11 @@ scene('gkA',{
         {t:1,ball:[268,240],ST2:[268,238],CM:[160,283],note:'Laid off to the other striker, with the midfield alongside. We kept the ball, and nobody was left on his own.'}]}
   }});
 
-var GB_O={g:[215,58],c1:[150,85],c2:[280,85],rb:[85,135],lb:[345,135],rm:[95,225],m1:[175,232],m2:[255,232],lm:[335,225],s1:[190,295],s2:[250,298]};
-var GB_S={GK:[215,330],ST1:[150,115],ST2:[280,115],LM:[100,178],CM:[160,192],DM:[260,195],RM:[345,175],LB:[90,262],CBL:[165,258],CBR:[250,262],RB:[340,258]};
+var GB_O={g:[215,58],c1:[150,85],c2:[280,85],rb:[85,135],lb:[345,135],rm:[95,225],m1:[175,232],m2:[255,232],lm:[335,225],s1:[190,282],s2:[246,280]};
+var GB_S={GK:[215,418],ST1:[150,115],ST2:[280,115],LM:[100,200],CM:[160,212],DM:[260,214],RM:[345,198],LB:[90,300],CBL:[170,302],CBR:[252,304],RB:[340,300]};
 var GB_D={GK:[215,480],ST1:[150,320],ST2:[280,320],LM:[95,355],CM:[175,372],DM:[255,372],RM:[340,355],LB:[100,420],CBL:[170,430],CBR:[250,430],RB:[340,420]};
 scene('gkB',{
-  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,goalTop:true,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
   actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat(UACT()),
   modes:{
     squeeze:{label:'Squeeze up',dur:9500,
@@ -362,7 +364,7 @@ scene('gkB',{
       keys:[
         S(S(GB_O,GB_S),{t:0,ball:[215,66],note:'Their goal kick. We squeeze up: strikers on their centre backs, midfield tight, back line high. Our keeper is off his line.'}),
         {t:.35,ball:[196,258],m1:[225,250],note:'They kick it long. Because we are compact, the second ball is close to our players.'},
-        {t:.5,ball:[190,285],CBL:[188,276],s1:[205,296],note:'Our centre back gets there first, and the others are close for the second ball.'},
+        {t:.5,ball:[190,285],CBL:[188,286],s1:[200,292],note:'Our centre back gets there first, and the others are close for the second ball.'},
         {t:.64,ball:[188,282]},
         {t:.82,ball:[166,232],CM:[166,232],note:'He heads it down to the midfielder, who is already there. We win it about 35 yards from their goal.'},
         {t:1,ball:[166,232],note:'Squeezing up gave us the second ball. Now we attack with their defenders turned.'}]},
@@ -377,9 +379,9 @@ scene('gkB',{
 
 /* ---------- 13. Switch the play ---------- */
 var SW_O={g:[175,58],rb:[70,115],c1:[130,105],c2:[195,110],lb:[265,118],rm:[60,178],m1:[125,174],m2:[190,177],lm:[255,180],s1:[135,236],s2:[200,240]};
-var SW_U={GK:[210,480],CBL:[160,425],CBR:[262,425],LB:[85,400],RB:[352,395],DM:[215,362],CM:[165,305],LM:[70,258],RM:[335,225],ST1:[236,215],ST2:[292,205]};
+var SW_U={GK:[210,470],CBL:[160,385],CBR:[262,385],LB:[85,365],RB:[352,360],DM:[215,330],CM:[165,305],LM:[70,258],RM:[335,225],ST1:[236,215],ST2:[292,205]};
 scene('switch',{
-  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,goalTop:true,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
   actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat(UACT()),
   modes:{
     force:{label:'Force it down the crowded side',dur:9000,
@@ -394,8 +396,8 @@ scene('switch',{
       keys:[
         S(S(SW_O,SW_U),{t:0,ball:[70,258],note:'Same position. This time the winger is patient and goes back to the central midfielder.'}),
         {t:.24,ball:[160,303],note:'Back to the central midfielder, side-on and with time. Their block starts to slide across.'},
-        {t:.44,ball:[215,360],rm:[100,178],m1:[160,175],m2:[225,177],lm:[285,180],note:'On to the holding midfielder in the pocket. They are still sliding across.'},
-        {t:.66,ball:[352,393],rb:[100,118],c1:[160,108],c2:[225,112],lb:[300,120],s1:[165,238],s2:[232,242],note:'Across to the right back. Their block is a step too late.'},
+        {t:.44,ball:[215,330],rm:[100,178],m1:[160,175],m2:[225,177],lm:[285,180],note:'On to the holding midfielder in the pocket. They are still sliding across.'},
+        {t:.66,ball:[352,358],rb:[100,118],c1:[160,108],c2:[225,112],lb:[300,120],s1:[165,238],s2:[232,242],note:'Across to the right back. Their block is a step too late.'},
         {t:.86,ball:[335,223],note:'Forward to the right winger, who has room to run at their full back.'},
         {t:1,ball:[335,223],note:'We moved them across, then went to the empty side. Patient, not rushed.'}]}
   }});

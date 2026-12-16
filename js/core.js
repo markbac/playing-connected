@@ -105,6 +105,7 @@ function scene(id,cfg){
   }
   function setMode(n){
     modeKey=n;names.forEach(function(k){btns[k].setAttribute('aria-pressed',k===n?'true':'false');});play();
+    if(window.innerWidth<=760){var r=svg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)svg.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});}
   }
   slider.addEventListener('input',function(){cancelAnimationFrame(raf);t=slider.value/1000;render();});
   render();
@@ -116,4 +117,6 @@ function scene(id,cfg){
 
 /* small helpers used by the scene data */
 function S(a,b){var r={},k;for(k in a)r[k]=a[k];for(k in b)r[k]=b[k];return r;}
-function OA(s){return s.split(' ').map(function(i){return {id:i,kind:'opp'};});}
+/* opposition actors: 'id' uses the default position label below, 'id:LAB' sets one */
+var OPL={g:'GK',rb:'RB',lb:'LB',c1:'CB',c2:'CB',rm:'RM',lm:'LM',m1:'CM',m2:'CM',s1:'ST',s2:'ST'};
+function OA(s){return s.split(' ').map(function(i){var p=i.split(':');return {id:p[0],kind:'opp',l:p[1]||OPL[p[0]]||''};});}

@@ -58,18 +58,34 @@
     var t={},carrier=null,best=1e9,bpx=P.x0+bx*LW,bpy=P.y1-b*LH;
     opp.forEach(function(o){
       var a=oppTarget(o.base);t[o.id]=a;
-      roster.forEach(function(p){
-        var c=pos[p.id],dx=a[0]-c[0],dy=a[1]-c[1],d=Math.hypot(dx,dy);
-        if(d<30){if(d<.5){dx=1;dy=0;d=1;}a[0]+=dx/d*(30-d);a[1]+=dy/d*(30-d);}
-      });
-      a[0]=clamp(a[0],P.x0+6,P.x1-6);a[1]=clamp(a[1],P.y0+6,P.y1-6);
       if(poss==='them'&&o.base.id!=='GK'){var dd=Math.hypot(a[0]-bpx,a[1]-bpy);if(dd<best){best=dd;carrier=o;}}
     });
     if(carrier)t[carrier.id]=[bpx,bpy-11];
+    /* keep every player about 5 yards clear of the others: a few relaxation passes */
+    function away(a,c,min,share){
+      var dx=a[0]-c[0],dy=a[1]-c[1],d=Math.hypot(dx,dy);
+      if(d>=min)return;if(d<.5){dx=1;dy=0;d=1;}
+      var k=(min-d)*share;a[0]+=dx/d*k;a[1]+=dy/d*k;
+    }
+    if(carrier){
+      /* the player on the ball stays on it, but stands off our nearest defender */
+      var ca=t[carrier.id];
+      roster.forEach(function(p){away(ca,pos[p.id],24,1);});
+      var ox=ca[0]-bpx,oy=ca[1]-bpy,od=Math.hypot(ox,oy);
+      if(od>16){ca[0]=bpx+ox/od*16;ca[1]=bpy+oy/od*16;}
+    }
+    for(var it=0;it<6;it++){
+      opp.forEach(function(o,i){
+        if(o===carrier)return;var a=t[o.id];
+        roster.forEach(function(p){away(a,pos[p.id],28,1);});
+        opp.forEach(function(q,j){if(j!==i)away(a,t[q.id],26,q===carrier?1:.5);});
+        a[0]=clamp(a[0],P.x0+12,P.x1-12);a[1]=clamp(a[1],P.y0+12,P.y1-12);
+      });
+    }
     return t;
   }
   roster.forEach(function(p){p.g=player(svg,'team',p.l);var t=target(p);pos[p.id]=[t[0],t[1]];put(p.g,t[0],t[1]);});
-  var opp=roster.map(function(p){return {id:'o'+p.id,base:p,g:player(svg,'opp','')};}),opos={};
+  var opp=roster.map(function(p){return {id:'o'+p.id,base:p,g:player(svg,'opp',p.l)};}),opos={};
   svg.appendChild(bandTxt);
   var t0s=oppTargets();opp.forEach(function(o){opos[o.id]=[t0s[o.id][0],t0s[o.id][1]];put(o.g,opos[o.id][0],opos[o.id][1]);});
   var ball=el('g',{'class':'ballg',tabindex:0,role:'img','aria-label':'Ball. Drag it, or use the arrow keys, to move the team.'},svg);
