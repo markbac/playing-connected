@@ -1,0 +1,12 @@
+:root{/* layout: one reading column, each explanation sits beside its own diagram */
+--bg:#f3f1ea;--surface:#fff;--ink:#15231b;--muted:#4f6056;--line:#d9d6ca;--brand:#1f6b47;--on-brand:#fff;--bad:#c93a25;--ok:#16794f;--warn:#8a5a00;--on-chip:#fff;
+--display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;--body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--surface:#16251c;--ink:#ecf0e6;--muted:#a6b6ab;--line:#2b4034;--brand:#5fcf92;--on-brand:#0f1a14;--bad:#ff7d69;--ok:#5fd39b;--warn:#ffd23f;--on-chip:#0f1a14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a14;--surface:#16251c;--ink:#ecf0e6;--muted:#a6b6ab;--line:#2b4034;--brand:#5fcf92;--on-brand:#0f1a14;--bad:#ff7d69;--ok:#5fd39b;--warn:#ffd23f;--on-chip:#0f1a14;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+h1,h2,h3{text-wrap:balance}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -1,0 +1,20 @@
+# Playing connected
+
+Tactics notes for an under-14 team playing 4-4-2 with a holding midfielder, with animated pitch diagrams you can drag, replay and scrub.
+
+Plain static site: open `index.html` in a browser, or serve the folder with any web server.
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | Page content and tabs |
+| `css/base.css` | Colours, fonts, light/dark theme |
+| `css/layout.css` | Header, tabs, cards and section layout |
+| `css/diagrams.css` | Pitch diagrams, controls and print rules |
+| `js/core.js` | Shared drawing helpers and the keyframe scene player (load first) |
+| `js/stay-connected.js` | Draggable "Stay connected" team-shape diagram |
+| `js/scenes.js` | Animated scenes (delay, play out, scan, carry, patterns, box, transitions, restarts, switch) |
+| `js/risk-and-map.js` | "Where to take risks" slider and the pitch-zones map |
+| `js/formation.js` | "Our 4-4-2" phases and player roles |
+| `js/tabs.js` | Tab navigation and automatic links to the Concepts tab |

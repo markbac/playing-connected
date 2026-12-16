@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playing connected</title>
+<meta name="claude:search" content="A tactics page for an under-14 football team playing 4-4-2 with a holding midfielder. It explains why the team loses shape, with animated pitch diagrams you can drag, replay and scrub: team shape with and without the ball, delaying in defence, playing out from the back, scanning, carrying the ball too long, and where to take risks. Pitch green and chalk white, like a club notice board. Also called a team playbook or tactics guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/diagrams.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kick">U14 team notes · 4-4-2 with a holding midfielder</p>
+    <h1>Playing connected</h1>
+    <p class="lede">We are at our most dangerous on quick attacks and when we get in behind, and our defending is solid and hard-working. This page is about the next level: more game knowledge and better patterns of play, built on those core skills. Drag the diagrams and replay the moves.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="rules" aria-label="Four team rules">
+    <div class="rule"><h2>Stay connected</h2><p>Keep about 15 yards between our lines, with or without the ball. When the ball moves, we all move.</p></div>
+    <div class="rule"><h2>Delay first, win it second</h2><p>The first defender slows the attack and waits for help. Winning the ball is the bonus.</p></div>
+    <div class="rule"><h2>Scan before you receive</h2><p>Know what is around you before the ball arrives, then decide quickly.</p></div>
+    <div class="rule"><h2>Keep it when in doubt</h2><p>Safe passes in our half. Take people on in their half. Do not hold it too long.</p></div>
+  </div>
+</div>
+
+<div class="tabs"><div class="wrap"><div class="tabrow" role="tablist" aria-label="Sections"><button type="button" role="tab" id="t-p-start" aria-controls="p-start" aria-selected="false" tabindex="-1">Start here</button><button type="button" role="tab" id="t-p-442" aria-controls="p-442" aria-selected="false" tabindex="-1">Our 4-4-2</button><button type="button" role="tab" id="t-p-habits" aria-controls="p-habits" aria-selected="false" tabindex="-1">Habits</button><button type="button" role="tab" id="t-p-with" aria-controls="p-with" aria-selected="false" tabindex="-1">With the ball</button><button type="button" role="tab" id="t-p-pat" aria-controls="p-pat" aria-selected="false" tabindex="-1">Patterns</button><button type="button" role="tab" id="t-p-without" aria-controls="p-without" aria-selected="false" tabindex="-1">Without the ball</button><button type="button" role="tab" id="t-p-trans" aria-controls="p-trans" aria-selected="false" tabindex="-1">Transitions</button><button type="button" role="tab" id="t-p-rest" aria-controls="p-rest" aria-selected="false" tabindex="-1">Restarts</button><button type="button" role="tab" id="t-p-concepts" aria-controls="p-concepts" aria-selected="false" tabindex="-1">Concepts</button><button type="button" role="tab" id="t-p-train" aria-controls="p-train" aria-selected="false" tabindex="-1">Practise</button></div></div></div>
+<main class="wrap">
+<div class="panel stage" id="p-start" role="tabpanel" aria-labelledby="t-p-start" hidden>
+<noscript><p>The diagrams on this page need JavaScript to draw and move.</p></noscript>
+<section class="sec" id="where">
+  <h2 class="big">Where we are as a team</h2>
+  <p class="intro">A fair read of the team today, from watching matches. The good news first, because everything else builds on it. Most of what costs us is not skill. It is game understanding: where to be, when to move and what to do next.</p>
+</section>
+<section class="sec" id="strengths">
+  <h2 class="big">What we already do well</h2>
+  <p class="intro">Everything on this page builds on these. Nothing here should make us slower or less dangerous.</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Quick attacks</h3>
+      <p>When we win it and go, we are at our most dangerous. Getting in behind them is our biggest weapon.</p>
+      <p><span class="lab">Keep it</span>Every habit below should make this sharper, not slower.</p>
+    </article>
+    <article class="card">
+      <h3>Solid, hard-working defending</h3>
+      <p>Overall we defend with effort and discipline. We recover, we stay organised and we keep going.</p>
+      <p><span class="lab">Next level</span>Do it as one connected block, with a clear plan for when to drop, when to step up and when to delay.</p>
+    </article>
+    <article class="card">
+      <h3>Core skills</h3>
+      <p>The basics are the platform. Next comes game knowledge: where to be, when to move and what to do before the ball arrives.</p>
+      <p><span class="lab">Next level</span>Better decisions and patterns of play on top of what we can already do.</p>
+    </article>
+  </div>
+</section>
+<section class="sec" id="costs">
+  <h2 class="big">What costs us</h2>
+  <p class="intro">Eight things we see in matches, what is behind each one, and where to see it on this page.</p>
+  <div class="gap" role="list">
+    <div class="gaprow">
+      <div class="gapa"><b>Midfield goes missing</b></div>
+      <div class="gapb">Some of the midfield collapse into the defence while others drift up with the strikers, so there are gaps between our lines. Nobody has a distance rule.</div>
+      <div class="gapc"><a href="#shape" class="seeit">See it: Stay connected</a></div>
+    </div>
+    <div class="gaprow">
+      <div class="gapa"><b>Defence drops too deep</b></div>
+      <div class="gapb">When they have the ball the back four retreat, and there is nobody stepping up to squeeze the space in front of them.</div>
+      <div class="gapc"><a href="#shape" class="seeit">See it: Stay connected</a></div>
+    </div>
+    <div class="gaprow">
+      <div class="gapa"><b>Long clearances give it away</b></div>
+      <div class="gapb">Kicking it long with nobody near enough to win the second ball. It goes back to them, and the ball comes straight back.</div>
+      <div class="gapc"><a href="#gkA" class="seeit">See it: Our goal kick</a></div>
+    </div>
+    <div class="gaprow">
+      <div class="gapa"><b>Defenders over-commit into tackles</b></div>
+      <div class="gapb">Going to win the ball instead of delaying and denying, with a leg or a foot out, and no cover behind.</div>
+      <div class="gapc"><a href="#delay" class="seeit">See it: Delay first</a></div>
+    </div>
+    <div class="gaprow">
+      <div class="gapa"><b>Attackers take on too many</b></div>
+      <div class="gapb">Carrying it sideways for too long means fewer options each second and more chance of losing it.</div>
+      <div class="gapc"><a href="#carry" class="seeit">See it: Carry it forward</a></div>
+    </div>
+    <div class="gaprow">
+      <div class="gapa"><b>Everyone forces the pass</b></div>
+      <div class="gapb">No scan before the ball arrives, no supporting angle, and no patience to go back and try again.</div>
+      <div class="gapc"><a href="#scan" class="seeit">See it: Scan before you receive</a></div>
+    </div>
+    <div class="gaprow">
+      <div class="gapa"><b>We lose it and get caught</b></div>
+      <div class="gapb">Too many ahead of the ball and no safety net, so one clearance becomes a counter-attack.</div>
+      <div class="gapc"><a href="#trans" class="seeit">See it: When we lose it</a></div>
+    </div>
+    <div class="gaprow">
+      <div class="gapa"><b>Wide, but nobody in the box</b></div>
+      <div class="gapb">The ball reaches zone 16 or 18 and the runners arrive late or not at all.</div>
+      <div class="gapc"><a href="#box" class="seeit">See it: Get in the box</a></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="model">
+  <h2 class="big">How the game fits together</h2>
+  <p class="intro">Football goes round in a circle: we have the ball, we lose it, we do not have it, we win it. Coaches call the two changes of possession transitions. What holds all four together is cohesion: eleven players who move as one team.</p>
+  <div class="gm" role="group" aria-label="The game cycle: in possession, losing it, out of possession, winning it, with cohesion in the middle">
+    <div class="gmc gm-top"><h3>We have the ball</h3><p>Support, width, mobility. Keep it, find the gaps, break a line, get in the box.</p><a href="#p-with" class="seeit">With the ball</a></div>
+    <div class="gmc gm-right"><h3>We lose it</h3><p>Delay first, regain it in about five or six seconds, or get back into shape. Keep a safety net.</p><a href="#p-trans" class="seeit">Transitions</a></div>
+    <div class="gmc gm-bottom"><h3>They have the ball</h3><p>Delay, cover, compact, balance. Drop together and squeeze, do not just drop.</p><a href="#p-without" class="seeit">Without the ball</a></div>
+    <div class="gmc gm-left"><h3>We win it</h3><p>Go forward quickly if it is on, but not alone. If it is not, keep it and let the team arrive.</p><a href="#p-trans" class="seeit">Transitions</a></div>
+    <div class="gmc gm-mid"><h3>Cohesion</h3><p>Stay connected. When the ball moves, we all move.</p></div>
+  </div>
+</section>
+<section class="sec" id="principles">
+  <h2 class="big">The ideas behind it</h2>
+  <p class="intro">Coaches describe the game with a handful of core ideas called principles of play. Peter Prickett's book <i>Football's Principles of Play</i> looks at five for when we have the ball, five for when we do not, and the moment possession changes hands. Here they are in plain words, with the reason we need each one.</p>
+  <div class="cols">
+    <div class="pcol">
+      <h3>With the ball</h3>
+      <p class="sub">Attacking principles</p>
+      <dl>
+        <div><dt>Penetration</dt><dd>Get the ball forward past opponents when the chance is there. If it is not on, keep the ball and try again.</dd></div>
+        <div><dt>Support</dt><dd>Stand close and at an angle so the player on the ball always has a pass. This is the cure for forced passes and for carrying it too long.</dd></div>
+        <div><dt>Width</dt><dd>Use the whole pitch to pull defenders apart. It opens gaps in the middle.</dd></div>
+        <div><dt>Mobility</dt><dd>Move off the ball, drop into space, swap places. A moving player is hard to mark and makes new passing lanes.</dd></div>
+        <div><dt>Improvisation</dt><dd>Try something they do not expect. It works best in their third, where a mistake costs least.</dd></div>
+      </dl>
+    </div>
+    <div class="pcol">
+      <h3>Without the ball</h3>
+      <p class="sub">Defending principles</p>
+      <dl>
+        <div><dt>Delay</dt><dd>Slow the attack down so the team can get back and get set.</dd></div>
+        <div><dt>Depth</dt><dd>Have a teammate behind the first defender, ready to cover if he is beaten.</dd></div>
+        <div><dt>Concentration</dt><dd>Stay compact and squeeze the space around the ball, especially in the middle.</dd></div>
+        <div><dt>Balance</dt><dd>Cover the space and the players on the far side too, not only the ball.</dd></div>
+        <div><dt>Discipline and patience</dt><dd>Stay on your feet and wait for the right moment to tackle.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="trans">
+    <h3>When the ball changes hands</h3>
+    <p><b>We lose it:</b> the nearest player delays straight away and everyone else gets back into shape. A common coaching rule is to press hard to win it back for five or six seconds, and if it has not worked by then, drop into shape. This is why staying connected matters, because the closer we are, the quicker we recover.</p>
+    <p><b>We win it:</b> look forward quickly, but only if it is safe. A player who counter-attacks alone rarely gets anywhere, so the team needs to get forward in support. If it is not on, keep the ball and let the team move up.</p>
+    <p>The book also asks a bigger question: can keeping the ball be the best way of defending? If they never have it, they cannot hurt us.</p>
+  </div>
+</section>
+<section class="sec" id="matchday">
+  <h2 class="big">Match-day card</h2>
+  <p class="intro">Read it on the way to the game. Print it if you like.</p>
+  <div class="mday">
+    <ol>
+      <li><b>Scan.</b> Look before the ball arrives. Receive side-on.</li>
+      <li><b>Keep it when in doubt.</b> Safe in our half, brave in their third. Never carry it sideways.</li>
+      <li><b>Break a line.</b> Through, not just round. Look for the player between their lines.</li>
+      <li><b>Get in the box.</b> Ball wide in zone 16 or 18? Run, at full pace. Near post, far post, penalty spot, edge of the area.</li>
+      <li><b>Lose it? Delay first.</b> Nearest player slows them, the others squeeze, two stay back.</li>
+      <li><b>Drop together.</b> Stay about 15 yards apart. Stay on your feet. Delay and deny.</li>
+      <li><b>Throw-ins.</b> Ours: quick, two options. Theirs: mark, delay, squeeze.</li>
+    </ol>
+  </div>
+</section>
+</div>
+<div class="panel stage" id="p-442" role="tabpanel" aria-labelledby="t-p-442" hidden>
+<section class="sec" id="four">
+  <h2 class="big">Our 4-4-2</h2>
+  <p class="intro">We play 4-4-2 with a holding midfielder. In practice that means a back four, one midfielder who screens in front of them (the holding midfielder), three more midfielders (one central, two wide) and two strikers. No team stays in a perfect grid. What matters is the jobs, and the distances between players. Press a phase button, then press a player to see what he does.</p>
+  <div class="demo" id="shape442">
+    <div class="demo-text">
+      <h3>Where everyone is, and what they do</h3>
+      <p class="ptag"><span class="tag">Concentration · Balance · Support · Width</span></p>
+      <p class="seglab">Phase of play</p>
+      <div class="seg" role="group" aria-label="Phase of play" id="phase442"></div>
+      <p class="note" id="phaseNote442" aria-live="polite"></p>
+      <div class="role442" id="role442" aria-live="polite"></div>
+    </div>
+    <figure class="demo-fig">
+      <svg id="svg442" viewBox="0 0 420 600" role="img" aria-label="Our eleven players on a full pitch. The positions change with the phase of play. Press a player to read his job."></svg>
+      <figcaption class="note">We attack towards the top. Press or tap a player.</figcaption>
+    </figure>
+  </div>
+  <h3 class="sub2">How it should work</h3>
+  <div class="cards">
+    <article class="card"><h3>Without the ball: a compact block</h3>
+      <p>The back four drop to the edge of our box, no further. The holding midfielder sits in the pocket in front of them. The other three midfielders stay narrow, and the strikers are about 15 yards ahead of them. Lines about 15 yards apart, so we can reach each other in a few strides.</p>
+      <p><span class="lab">Watch for</span>The central midfielder drifting up with the strikers, and the holding midfielder dropping into the back four.</p>
+      <span class="tag">Concentration · Balance</span></article>
+    <article class="card"><h3>Building from the back</h3>
+      <p>The centre backs split, the keeper is in play, the full backs are wide, and the holding midfielder shows in the pocket. One striker drops into our half to link and the other stays near the halfway line, or just inside their half if their back line sits deep.</p>
+      <p><span class="lab">Watch for</span>Everybody standing square and the keeper kicking it long to nobody.</p>
+      <span class="tag">Support · Width · Patience</span></article>
+    <article class="card"><h3>Attacking with a safety net</h3>
+      <p>When the ball is out wide, the winger delivers, the strikers take the near post and penalty spot, the far-side winger comes in to the far post and the central midfielder arrives on the edge of the area. Behind the ball, the two centre backs and the holding midfielder stay, with the other full back tucked in.</p>
+      <p><span class="lab">Watch for</span>Everybody going forward at once, so one clearance is three of them against two of us.</p>
+      <span class="tag">Penetration · Balance</span></article>
+    <article class="card"><h3>Partnerships</h3>
+      <p>Nobody plays alone. Each player has a partner to stay close to: the full back and winger on each side, the two centre backs, the holding midfielder and central midfielder, and the two strikers. When one moves, the partner decides whether to follow, cover or hold.</p>
+      <p><span class="lab">Watch for</span>A player who cannot say who his partner is.</p>
+      <span class="tag">Support · Depth</span></article>
+  </div>
+  <h3 class="sub2">Rules of thumb</h3>
+  <ul class="games">
+    <li><b>15 yards.</b> Keep about 15 yards between lines, with or without the ball. If the gap is bigger, move into it.</li>
+    <li><b>Ball side, far side.</b> The ball side squeezes and delays. The far side tucks in to protect the middle and is ready to move across.</li>
+    <li><b>Two strikers, two jobs.</b> One drops, one runs. When the keeper has the ball, one is in our half and one is on or just past halfway.</li>
+    <li><b>Holding midfielder.</b> He is the safety net and the pocket. If he gets dragged to the back four, the midfield splits.</li>
+    <li><b>One full back always stays.</b> When we attack, one full back stays level with the centre backs.</li>
+  </ul>
+</section>
+</div>
+<div class="panel stage" id="p-habits" role="tabpanel" aria-labelledby="t-p-habits" hidden>
+<section class="sec" id="seen">
+  <h2 class="big">What to build on</h2>
+  <p class="intro">Twelve habits that will take us up a level. Each one has a reason behind it, and each one has a next step we can practise.</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Keep the midfield together</h3>
+      <p><span class="lab">Why it happens</span>Our holding midfielder gets dragged back into the defence and the other central midfielder drifts up with the strikers. Nobody knows how far apart to stand.</p>
+      <p><span class="lab">Next step</span>Give each midfielder a clear job and a distance rule: stay within about 15 yards of the line in front and the line behind. The holding midfielder screens the back four. Wide midfielders tuck in when the ball is on the far side.</p>
+      <span class="tag">Concentration · Balance</span>
+    </article>
+    <article class="card">
+      <h3>Drop together, and only as far as needed</h3>
+      <p><span class="lab">Why it happens</span>When they have the ball, our back line retreats to the edge of the penalty area and stays there. The midfield cannot follow, so a big gap opens in front of the defence.</p>
+      <p><span class="lab">Next step</span>Drop only as far as the ball makes us. Hold a higher line while the ball is far from goal, drop together as it gets close and step up together when it goes back out. The keeper stands higher and covers the space behind.</p>
+      <span class="tag">Depth · Concentration</span>
+    </article>
+    <article class="card">
+      <h3>Be deliberate when we go long</h3>
+      <p><span class="lab">Why it happens</span>When nobody is close enough to pass to, the clearance goes long and hopes. A long ball is a real weapon when our runners are ready for it, but not when it is the only option.</p>
+      <p><span class="lab">Next step</span>The holding midfielder drops into the pocket for a short pass, and one striker drops into our half to link. When we do go long, choose it, aim wide and have players ready for the second ball.</p>
+      <span class="tag">Support · Mobility</span>
+    </article>
+    <article class="card">
+      <h3>Delay first, then win it</h3>
+      <p><span class="lab">Why it happens</span>We work hard and want the ball back. Sometimes that energy turns into a lunge, and a lunge with no cover behind is a risk.</p>
+      <p><span class="lab">Next step</span>The first defender's job is to delay and deny. Stay on your feet, stay side-on, show him one way and wait for help.</p>
+      <span class="tag">Delay · Discipline and patience</span>
+    </article>
+    <article class="card">
+      <h3>Decide early on the ball</h3>
+      <p><span class="lab">Why it happens</span>Dribbling feels good, but the longer we hold the ball, the fewer options we have. Defenders get set, lanes close and teammates stop moving. A carry sideways across the pitch is the worst of all, because it goes nowhere.</p>
+      <p><span class="lab">Next step</span>Decide early. Pass and move, or drive forward with a purpose. Take people on in their third, where losing it costs little.</p>
+      <span class="tag">Support · Improvisation</span>
+    </article>
+    <article class="card">
+      <h3>Scan and give options</h3>
+      <p><span class="lab">Why it happens</span>We pass to where a teammate is standing, not where he could be, and we look at the ball instead of around us.</p>
+      <p><span class="lab">Next step</span>Scan before the ball arrives. Teammates move to make angles so there are always two options. A pass sideways or back that keeps the ball is a good pass.</p>
+      <span class="tag">Support · Mobility · Scanning</span>
+    </article>
+    <article class="card">
+      <h3>Get in the box when the ball is wide</h3>
+      <p><span class="lab">Why it happens</span>The winger gets to zone 16 or 18, looks up, and the others are standing on the edge of the area or still coming. The cross is good and nobody is there.</p>
+      <p><span class="lab">Next step</span>Go as the winger looks up, at full pace, into the space. Near post, penalty spot, far post, and someone on the edge for the cut-back. The runners arrive through the half-spaces and the centre.</p>
+      <span class="tag">Penetration · Support · Mobility</span>
+    </article>
+    <article class="card">
+      <h3>Win it back fast, and keep a safety net</h3>
+      <p><span class="lab">Why it happens</span>When we lose it in their half we are full of energy but spread out. One long clearance and we are exposed.</p>
+      <p><span class="lab">Next step</span>The nearest player delays, the others squeeze up behind him, and two or three stay back so we are never caught out. Press when it is safe, and drop when it is not.</p>
+      <span class="tag">Delay · Balance · Concentration</span>
+    </article>
+    <article class="card">
+      <h3>Receive on the half-turn</h3>
+      <p><span class="lab">Why it happens</span>Receiving with our back to play, or square-on, means the first touch goes sideways or backwards and we are closed down.</p>
+      <p><span class="lab">Next step</span>Scan, open the body side-on to the field and take the first touch away from pressure and forward. This is what turns scanning into a better decision.</p>
+      <span class="tag">Support · Scanning</span>
+    </article>
+    <article class="card">
+      <h3>Break the lines</h3>
+      <p><span class="lab">Why it happens</span>We keep the ball, which is good, but too many passes go round the outside and every one of their lines stays in front of us.</p>
+      <p><span class="lab">Next step</span>Look for the pass that goes through a line, to a player between their lines, usually in a half-space or the central channel. Safe passes first, then the pass that breaks a line.</p>
+      <span class="tag">Penetration · Improvisation</span>
+    </article>
+    <article class="card">
+      <h3>Use the keeper</h3>
+      <p><span class="lab">Why it happens</span>Passing back feels like a step backwards, so we either force the ball forward or go long.</p>
+      <p><span class="lab">Next step</span>When the press closes us down, pass back to the keeper and let him play it to the free side. He is an extra player, which gives us a spare man against two strikers. He plays it with his feet.</p>
+      <span class="tag">Support · Patience</span>
+    </article>
+    <article class="card">
+      <h3>Make throw-ins count</h3>
+      <p><span class="lab">Why it happens</span>The throw goes to whoever is nearest and we do not think about where we will be after it.</p>
+      <p><span class="lab">Next step</span>Ours in our half: safe, two options. Ours in their half: quick, a give and go. Theirs in our half: mark the short option, delay and squeeze. Theirs in their half: press and win it high. There is no offside from a throw-in.</p>
+      <span class="tag">Support · Delay · Mobility</span>
+    </article>
+  </div>
+</section>
+</div>
+<div class="panel stage" id="p-with" role="tabpanel" aria-labelledby="t-p-with" hidden>
+<section class="sec" id="with">
+  <h2 class="big">With the ball</h2>
+  <p class="intro">Keep it, move it, and take our chances. Every demo has a version where it goes wrong and one where it works. Press the buttons, drag the ball and scrub the slider.</p>
+  <div class="demo" id="playout">
+    <div class="demo-text">
+      <h3>Play out from the back</h3>
+      <p class="ptag"><span class="tag">Support · Width · Patience</span></p>
+      <p>When the keeper has the ball, the first question is who can help. If nobody is close, the ball goes long and comes straight back.</p>
+      <ul>
+        <li><b>Kick it long:</b> the midfield stays high, the centre back is pressed and clears it away.</li>
+        <li><b>Use the keeper:</b> pass back to him when the press closes you down, and he plays it to the free side. He is an extra player, and it is an overload. He must use his feet.</li>
+        <li><b>Play out:</b> the holding midfielder drops into the pocket in front of the defence, the ball moves in short passes and the back four step up behind it.</li>
+      </ul>
+      <p>The dashed lines show the triangles. Three players close together always give the ball an easy pass.</p>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 520" role="img" aria-label="Our defending half with the keeper on the ball. In one version the centre back kicks it long and the opposition wins it and counters. In the other the holding midfielder drops to help and the ball is passed safely forward."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+  <div class="demo" id="scan">
+    <div class="demo-text">
+      <h3>Scan before you receive</h3>
+      <p class="ptag"><span class="tag">Support · Mobility</span></p>
+      <p>Scanning means looking around before the ball arrives, so you already know what to do with it. The ball is slow. The defender is not. Look over both shoulders, more than once, while the pass is on its way.</p>
+      <ul>
+        <li><b>Wait for the ball:</b> he watches the ball only. Pressure arrives from his blind side with the pass.</li>
+        <li><b>Scan, then receive:</b> three looks (the yellow dotted lines) tell him where the pressure is, who is free and where the space is. He receives on the half-turn, side-on and facing the play, so his first touch takes him away from trouble and forward.</li>
+      </ul>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 360 300" role="img" aria-label="A midfielder waiting for a pass. In one version he only watches the ball and is closed down. In the other he looks over his shoulder three times, receives side-on and plays forward."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+  <div class="demo" id="options">
+    <div class="demo-text">
+      <h3>Always give two options</h3>
+      <p class="ptag"><span class="tag">Support · Patience</span></p>
+      <p>You are on the ball and under pressure. You are the player marked <b>You</b>. Do your teammates make it easy or hard?</p>
+      <ul>
+        <li><b>Standing still:</b> teammates stand behind opponents. Every pass is blocked, so the pass gets forced and lost.</li>
+        <li><b>Make angles:</b> teammates move out of the shadow. A safe pass is on, then the forward pass opens up.</li>
+      </ul>
+      <p>Red dashed lines are blocked. Green dashed lines are open.</p>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 360 300" role="img" aria-label="A ball carrier under pressure from a presser and a marker. In one version teammates stand still and a forced pass is intercepted. In the other they move to make angles and the ball is kept."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+  <div class="demo" id="carry">
+    <div class="demo-text">
+      <h3>Do not carry it sideways</h3>
+      <p class="ptag"><span class="tag">Support · Mobility</span></p>
+      <p>This is delay again, but now it is used against us. The longer our winger holds the ball, the more time the defence has to get set. Lanes close, and our teammates stop moving because the ball is not going anywhere.</p>
+      <ul>
+        <li><b>Carry it sideways:</b> he drifts across the pitch with the ball. Count the open passing options as he goes.</li>
+        <li><b>Pass early, then move:</b> one touch, a forward pass while the lane is open, then run into the space it creates.</li>
+      </ul>
+      <p>Red dashed lines are blocked. Green dashed lines are open. Their whole team is on the pitch, so you can see why the lanes close.</p>
+      <p class="readout">Open passing options<span class="chip" data-meter data-s="ok">3</span></p>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 520" role="img" aria-label="The attacking half. Our left midfielder has the ball. In one version he carries it sideways and the passing options close one by one until he loses it. In the other he passes early, moves, gets it back and shoots."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+  <div class="demo" id="lines">
+    <div class="demo-text">
+      <h3>Break the lines</h3>
+      <p class="ptag"><span class="tag">Penetration · Mobility</span></p>
+      <p>A line is a row of opponents: strikers, midfield, back four. A pass that goes through or past a line takes those players out of the game. Passing round the outside keeps the ball but gets us nowhere. The best targets sit between their lines, in the half-spaces and the central channel.</p>
+      <ul>
+        <li><b>Pass round them:</b> safe, but all three lines are still in front of us.</li>
+        <li><b>Break the lines:</b> pass to the holding midfielder, into the half-space between their strikers and midfield, through a gap to the striker between midfield and defence, then lay it off. Three lines gone in four passes.</li>
+      </ul>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 520" role="img" aria-label="Our attacking half against a 4-4-2 sitting in three lines. In one version we pass round the outside and make no progress. In the other, four passes go through their lines to a striker facing their back four."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+  <div class="demo" id="thirds">
+    <div class="demo-text">
+      <h3>Where to take risks</h3>
+      <p class="ptag"><span class="tag">Improvisation · Patience</span></p>
+      <p>Dribbling is not bad. The question is where, and for how long. Slide the ball up the pitch and see how the advice changes.</p>
+      <label class="sr" for="thirdsRange">Ball position on the pitch</label>
+      <input class="range" id="thirdsRange" type="range" min="0" max="100" value="50" aria-valuetext="Middle third">
+      <div class="advice" aria-live="polite"><b data-zone>Middle third</b><span data-advice></span></div>
+    </div>
+    <figure class="demo-fig" style="max-width:340px">
+      <svg viewBox="0 0 300 450" role="img" aria-label="A pitch split into our third, the middle third and their third, with a ball carrier you can move up and down."></svg>
+      <figcaption class="note">We attack towards the top.</figcaption>
+    </figure>
+  </div>
+  <div class="demo" id="box">
+    <div class="demo-text">
+      <h3>Get in the box</h3>
+      <p class="ptag"><span class="tag">Penetration · Mobility</span></p>
+      <p>When the ball is wide in the attacking third, in zone 16 or 18, the players in the middle have a job. They have to arrive, at full pace, before the ball does. A cross with nobody there to meet it is wasted.</p>
+      <ul>
+        <li><b>Watch the winger:</b> the cross comes in and nobody is in the box.</li>
+        <li><b>Bust a gut to get in:</b> as the winger looks up, runners go early to the near post, the penalty spot and the far post. One player stays on the edge of the area for a cut-back. They come through the half-spaces and the central channel into zone 17.</li>
+      </ul>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 520" role="img" aria-label="Our attacking half. Our right winger has the ball in the wide channel. In one version he crosses and nobody is in the box. In the other, runners arrive at the near post, penalty spot and far post and we score."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+<div class="panel stage" id="p-pat" role="tabpanel" aria-labelledby="t-p-pat" hidden>
+<section class="sec" id="patsec">
+  <h2 class="big">Patterns of play</h2>
+  <p class="intro">A pattern is a move we can repeat: the same shape and the same jobs every time. These are built from the principles of play in Peter Prickett's <i>Football's Principles of Play</i>, which also describes newer ideas such as positional play, triangles and diamonds, and creating from the half-space. Each pattern says what it is, who does what in our 4-4-2, when to use it and what to look out for. Terms in the text link to the Concepts tab.</p>
+  <div class="patgrid">
+    <article class="pat" id="pat-quick">
+      <h3>Win it and go</h3>
+      <p class="ptag"><span class="tag">Penetration · Mobility · Play forward early</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>When we win the ball and their back line is high or out of shape, the quickest route to goal is the best one. Prickett describes the positive transition as a race between the team that has just won the ball and the team that has just lost it, trying to get organised. A coaching rule of thumb is to get several players forward and into their half within a few passes.</dd></div>
+        <div><dt>Who does what</dt><dd>The player who wins it looks forward at once. First pass goes forward. One striker drops to link, the other runs in behind. The wide midfielders sprint forward. The central midfielder supports behind the ball. The holding midfielder and centre backs push up, ready to deal with a loose ball.</dd></div>
+        <div><dt>When to use it</dt><dd>We win it in midfield, their full backs are high and their back four is not set.</dd></div>
+        <div><dt>Watch out for</dt><dd>A lone runner with nobody supporting him. If it is not on, keep the ball and let the team arrive.</dd></div>
+      </dl>
+      <a class="seeit" href="#patterns">See it: Two ways to break them down</a>
+    </article>
+    <article class="pat" id="pat-out">
+      <h3>Play out from the back</h3>
+      <p class="ptag"><span class="tag">Support · Width · Patience</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>Prickett describes possession as a way to defend, because if they never have the ball they cannot score. Playing out from the back keeps the ball and draws their strikers forward, which opens space behind them. It needs a free player and a calm start.</dd></div>
+        <div><dt>Who does what</dt><dd>Keeper to a centre back who has split wide. The holding midfielder shows in the pocket, side-on. The full backs are wide. One striker drops to give a longer option. If they press, go back to the keeper and switch to the other side, or play through the pocket.</dd></div>
+        <div><dt>When to use it</dt><dd>They stand off, or they press with only two strikers and we have an extra player.</dd></div>
+        <div><dt>Watch out for</dt><dd>A pass into a crowded area with no angle. If there is nothing on, go long, but with a plan.</dd></div>
+      </dl>
+      <a class="seeit" href="#playout">See it: Play out from the back</a>
+    </article>
+    <article class="pat" id="pat-keeper">
+      <h3>Use the keeper</h3>
+      <p class="ptag"><span class="tag">Support · Patience</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>The keeper is another outfield player in the build-up. Passing back to him is not a failure. It moves their strikers, and a pass he plays forward may find a free player at the other end.</dd></div>
+        <div><dt>Who does what</dt><dd>Keeper stays off his line and gives a clear angle. The centre backs show on each side. The pass back goes to his feet, on the side where there is more space. He plays it to the free centre back or full back, or long if the team has stepped up.</dd></div>
+        <div><dt>When to use it</dt><dd>We are under pressure on one side, and the other side is free.</dd></div>
+        <div><dt>Watch out for</dt><dd>Passing back to the keeper with an opponent right behind the ball, or a back-pass that he has to kick with his hands.</dd></div>
+      </dl>
+      <a class="seeit" href="#playout">See it: Use the keeper</a>
+    </article>
+    <article class="pat" id="pat-lines">
+      <h3>Break the lines</h3>
+      <p class="ptag"><span class="tag">Penetration · Mobility</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>Their team is organised in lines. A pass through a line takes every player in that line out of the game. Prickett lists penetrating and creating space as the way the game progresses towards a goal.</dd></div>
+        <div><dt>Who does what</dt><dd>First pass from the back four to the holding midfielder breaks the line of strikers. Then into the half-space, between their midfielders. Then through the gap to the link striker. Every player in the pass chain is side-on and has scanned.</dd></div>
+        <div><dt>When to use it</dt><dd>Their lines are compact and there is a free player between them.</dd></div>
+        <div><dt>Watch out for</dt><dd>A square pass that stays in front of their line, or a pass to a player with his back to the play.</dd></div>
+      </dl>
+      <a class="seeit" href="#lines">See it: Break the lines</a>
+    </article>
+    <article class="pat" id="pat-triangles">
+      <h3>Triangles and diamonds</h3>
+      <p class="ptag"><span class="tag">Support · Mobility</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>Prickett lists diamonds and triangles as shapes that give the player on the ball several passing angles at once. If you are always in line with the ball, you are easy to defend against. If you stand at an angle, you are a real option.</dd></div>
+        <div><dt>Who does what</dt><dd>Full back, winger and central midfielder make a triangle on each flank. Holding midfielder, wide midfielders and central midfielder make a diamond in the middle. The nearest players stay about 10 to 15 yards from the ball and at different angles.</dd></div>
+        <div><dt>When to use it</dt><dd>Any time we have the ball in a crowded area.</dd></div>
+        <div><dt>Watch out for</dt><dd>Three players in a straight line, or two players standing in the same space.</dd></div>
+      </dl>
+      <a class="seeit" href="#options">See it: Always have an option</a>
+    </article>
+    <article class="pat" id="pat-third">
+      <h3>Pass, move, get it back</h3>
+      <p class="ptag"><span class="tag">Support · Mobility</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>A pass is only the start. The passer moves into the space the pass opened, so the ball can come back to him facing forward. A third player can lay it off. The defenders watch the ball, so the run is the surprise.</dd></div>
+        <div><dt>Who does what</dt><dd>The receiver lays it off, and the passer runs past into the space, or a third player arrives. Everyone in the move has scanned. It works in tight spaces and on the flank.</dd></div>
+        <div><dt>When to use it</dt><dd>A defender is tight on the receiver, and there is space behind him.</dd></div>
+        <div><dt>Watch out for</dt><dd>Pass and stand still. The pass is only half the job.</dd></div>
+      </dl>
+      <a class="seeit" href="#carry">See it: Pass, move, get it back</a>
+    </article>
+    <article class="pat" id="pat-switch">
+      <h3>Switch the play</h3>
+      <p class="ptag"><span class="tag">Width · Patience · Mobility</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>Prickett describes mobility and width as the way a team creates space. When their block slides to the ball, the far side is open. The patient route is back through the middle, then across.</dd></div>
+        <div><dt>Who does what</dt><dd>The player on the ball in a crowded area passes back or inside, usually to the holding midfielder. He moves it across, via a centre back or straight to the far full back or winger. The far-side winger is already wide and facing forward.</dd></div>
+        <div><dt>When to use it</dt><dd>We are crowded on one side and the other side is empty.</dd></div>
+        <div><dt>Watch out for</dt><dd>A hurried long diagonal that is intercepted, or a switch with no player ready on the other side.</dd></div>
+      </dl>
+      <a class="seeit" href="#switch">See it: Switch the play</a>
+    </article>
+    <article class="pat" id="pat-halfspace">
+      <h3>Create from the half-space</h3>
+      <p class="ptag"><span class="tag">Mobility · Support · Improvisation</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>Prickett explains that when teams defended zone 14 heavily, attackers moved to the half-spaces either side of the defensive midfielder. A player receiving there on the half-turn is hard to mark because he is between two defenders.</dd></div>
+        <div><dt>Who does what</dt><dd>The central midfielder or a wide midfielder moves into the half-space, between their full back and centre back, to receive side-on. From there he can play in behind, to the striker, or out to the winger. The full back overlaps to take the defender away.</dd></div>
+        <div><dt>When to use it</dt><dd>Their midfield is compact in the middle and the wide areas are free.</dd></div>
+        <div><dt>Watch out for</dt><dd>Receiving with your back to goal, or all three players going into the half-space at once.</dd></div>
+      </dl>
+      <a class="seeit" href="#map">See it: Names for the pitch</a>
+    </article>
+    <article class="pat" id="pat-1v1">
+      <h3>Take them on in their third</h3>
+      <p class="ptag"><span class="tag">Improvisation · Penetration</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>Prickett describes attacking one against one as a sub-principle of positional play. In their third, a mistake costs little, so we want players who dare to take a defender on.</dd></div>
+        <div><dt>Who does what</dt><dd>The wide midfielder gets the ball early with a teammate near for support, runs at the full back, and goes to the by-line (zone 16 or 18) or cuts inside. The nearest player gives a short option in case he loses it.</dd></div>
+        <div><dt>When to use it</dt><dd>We are in their third, with support close by.</dd></div>
+        <div><dt>Watch out for</dt><dd>Dribbling sideways in our own half, or when no support is near.</dd></div>
+      </dl>
+      <a class="seeit" href="#thirds">See it: Where to take risks</a>
+    </article>
+    <article class="pat" id="pat-box">
+      <h3>Wide play and box runs</h3>
+      <p class="ptag"><span class="tag">Width · Penetration · Mobility</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>Width stretches the defence. Penetration is the aim of everything. Put together, they give the cross or cut-back and the runners arriving.</dd></div>
+        <div><dt>Who does what</dt><dd>The wide player has the ball in zone 16 or 18. The strikers attack near post and penalty spot. The far-side winger comes in to the far post. The central midfielder arrives on the edge for a cut-back. The holding midfielder and centre backs stay back.</dd></div>
+        <div><dt>When to use it</dt><dd>The ball reaches the wide area, with a full back overlapping.</dd></div>
+        <div><dt>Watch out for</dt><dd>The cross goes in with nobody in zone 17.</dd></div>
+      </dl>
+      <a class="seeit" href="#box">See it: Get in the box</a>
+    </article>
+    <article class="pat" id="pat-deep">
+      <h3>Against a deep block</h3>
+      <p class="ptag"><span class="tag">Patience · Width · Penetration</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>When they drop deep, there is no space in behind. Prickett describes the aim as finding space by moving the ball and the defenders. We stretch their block, wait, and attack the space that opens.</dd></div>
+        <div><dt>Who does what</dt><dd>Keep the ball, move it from side to side through the holding midfielder, draw their block towards one side, then attack the other. Midfielders arrive late into the box. Shoot from the edge when it is on.</dd></div>
+        <div><dt>When to use it</dt><dd>Their back line sits on the edge of their box and there is nothing in behind.</dd></div>
+        <div><dt>Watch out for</dt><dd>Rushing a ball over the top that goes straight to their keeper.</dd></div>
+      </dl>
+      <a class="seeit" href="#patterns">See it: Two ways to break them down</a>
+    </article>
+    <article class="pat" id="pat-regain">
+      <h3>Win it back, or get back</h3>
+      <p class="ptag"><span class="tag">Delay · Pressure · Balance</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>Prickett describes a rule used by some teams: try to win the ball back immediately for about five or six seconds. After that, drop into your shape. The idea is that the other team is most disorganised just after winning the ball.</dd></div>
+        <div><dt>Who does what</dt><dd>The nearest player delays or presses at once. The next player cuts off the easy pass. The others squeeze. Two stay back as a safety net. If the ball is not won in about six seconds, we drop and compress.</dd></div>
+        <div><dt>When to use it</dt><dd>We lose it near their goal, or in midfield with players around.</dd></div>
+        <div><dt>Watch out for</dt><dd>Everyone chasing, so a ball over the top leaves nobody behind.</dd></div>
+      </dl>
+      <a class="seeit" href="#trans">See it: When we lose it</a>
+    </article>
+    <article class="pat" id="pat-restart">
+      <h3>Restarts</h3>
+      <p class="ptag"><span class="tag">Support · Delay · Pressure</span></p>
+      <dl>
+        <div><dt>The idea</dt><dd>Goal kicks and throw-ins are free restarts, and there is no offside from either. We plan them: who is the free player, which side is open, and where do we squeeze when it is theirs.</dd></div>
+        <div><dt>Who does what</dt><dd>Our goal kick: short if they stand off, long with a plan if they press. Their goal kick: squeeze up so we win the second ball. Our throw: two options and a quick restart. Their throw: mark, delay, show them back.</dd></div>
+        <div><dt>When to use it</dt><dd>Every restart.</dd></div>
+        <div><dt>Watch out for</dt><dd>Taking it quickly to nobody, or standing still waiting for the ball.</dd></div>
+      </dl>
+      <a class="seeit" href="#gkA">See it: Our goal kick</a>
+    </article>
+  </div>
+</section>
+<section class="sec" id="patdemos">
+  <h2 class="big">See the patterns move</h2>
+  <p class="intro">Two of the patterns, animated. Press the buttons, drag the ball and scrub the slider.</p>
+  <div class="demo" id="patterns">
+    <div class="demo-text">
+      <h3>Two ways to break them down</h3>
+      <p class="ptag"><span class="tag">Penetration · Width</span></p>
+      <p>Which pattern we use depends on where their back line sits. Reading that is part of game knowledge.</p>
+      <ul>
+        <li><b>Win it and go:</b> their back line is high, so there is space behind. The moment we win it, we go.</li>
+        <li><b>Against a deep block:</b> they sit deep, so running in behind is not on. We move the ball, shift their block to one side and attack the space on the other.</li>
+      </ul>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 520" role="img" aria-label="Our attacking half. In one version we win the ball in midfield, pass forward and a striker runs in behind a high back line to score. In the other the opposition sits deep, so we pass back, switch the play and cross from the far side."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+
+  <div class="demo" id="switch">
+    <div class="demo-text">
+      <h3>Switch the play</h3>
+      <p class="ptag"><span class="tag">Width · Patience · Mobility</span></p>
+      <p>When their block has slid across to where the ball is, the other side is empty. Forcing it down the crowded side loses the ball. Going back, then across, finds the space.</p>
+      <ul>
+        <li><b>Force it:</b> the winger tries to pass through the crowd and they intercept.</li>
+        <li><b>Switch:</b> back to the central midfielder, to the holding midfielder, across to the right back and forward to the right winger, who has room to run.</li>
+      </ul>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 520" role="img" aria-label="Their half, with their block crowded to our left. In one version the winger forces a pass through the crowd and loses it. In the other we play back, then across to the right, where there is space."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+<div class="panel stage" id="p-without" role="tabpanel" aria-labelledby="t-p-without" hidden>
+<section class="sec" id="without">
+  <h2 class="big">Without the ball</h2>
+  <p class="intro">Delay first, stay connected, and drop together. The other team has all eleven on the pitch too.</p>
+  <div class="demo" id="shape">
+    <div class="demo-text">
+      <h3>Stay connected</h3>
+      <p class="ptag"><span class="tag">Concentration · Balance · Depth</span></p>
+      <p>Real teams are never perfect lines. Players are staggered, the block shifts towards the ball and the far side tucks in. What matters is the gaps. Drag the ball and watch the biggest gap between neighbours. The other team's eleven are on the pitch too, and they move with the ball as well.</p>
+      <ul>
+        <li><b>They have the ball:</b> in <i>When we get stretched</i> the back four drop to the edge of the area, the holding midfielder drops in with them and the other central midfielder runs off with the strikers. In <i>Connected</i> we drop only as far as the ball makes us, and the holding midfielder screens in front.</li>
+        <li><b>We have the ball:</b> put the keeper on it. Connected, one striker drops into our half to link and the other holds the halfway line, or just inside their half if their back line sits deep.</li>
+      </ul>
+      <p class="seglab">Who has the ball</p>
+      <div class="seg" role="group" aria-label="Who has the ball">
+        <button class="btn" type="button" data-poss="them" aria-pressed="true">They have it</button>
+        <button class="btn" type="button" data-poss="us" aria-pressed="false">We have it</button>
+      </div>
+      <p class="seglab">Our shape</p>
+      <div class="seg" role="group" aria-label="Choose how the team plays">
+        <button class="btn" type="button" data-mode="now" aria-pressed="true">When we get stretched</button>
+        <button class="btn" type="button" data-mode="conn" aria-pressed="false">Connected</button>
+      </div>
+      <div id="lineWrap" hidden>
+        <p class="seglab">Their back line</p>
+        <div class="seg" role="group" aria-label="Where their back line sits">
+          <button class="btn" type="button" data-line="high" aria-pressed="true">High</button>
+          <button class="btn" type="button" data-line="deep" aria-pressed="false">Deep</button>
+        </div>
+      </div>
+      <p class="seglab">Move the ball to</p>
+      <div class="seg" role="group" aria-label="Move the ball to">
+        <button class="btn ghost" type="button" data-ball="us,0.5,0.08">Keeper has it</button>
+        <button class="btn ghost" type="button" data-ball="us,0.2,0.7">We attack down the left</button>
+        <button class="btn ghost" type="button" data-ball="them,0.5,0.5">They have it, halfway</button>
+        <button class="btn ghost" type="button" data-ball="them,0.5,0.2">They attack our area</button>
+      </div>
+      <p class="readout">Biggest gap between neighbours <strong id="shapeGap">about 22 yards</strong><span class="chip" id="shapeChip" data-s="bad">Hole in the middle</span></p>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 600" role="img" aria-label="A full pitch seen from behind our goal with our eleven players in a 4-4-2 with a holding midfielder, and the opposition's eleven in blue. You can drag the ball and the team shifts, showing the gaps between players."></svg>
+      <figcaption class="note">We attack towards the top. Gold ring on the ball means ours, blue ring means theirs. Drag the ball, or focus it and use the arrow keys. Gaps assume a pitch about 90 yards long.</figcaption>
+    </figure>
+  </div>
+  <div class="demo" id="delay">
+    <div class="demo-text">
+      <h3>Delay and deny</h3>
+      <p class="ptag"><span class="tag">Delay · Depth · Discipline and patience</span></p>
+      <p>We already defend with real effort. This is about pointing it in the right direction. Same attack, same defenders, two ideas of the job. The attacker (A) is the blue player running at our goal, and we defend the bottom goal. The rest of the blue team is coming up behind him. Their keeper is just off the top of the picture.</p>
+      <ul>
+        <li><b>Dive in:</b> the defender tries to win it at once. One dropped shoulder and he is beaten.</li>
+        <li><b>Delay and deny:</b> back off, stay side-on, steer him towards help. The ball is won because he ran out of options.</li>
+      </ul>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 400 460" role="img" aria-label="Our defending half. An attacker runs at our goal with most of his team behind him. In one version our first defender dives in and is beaten. In the other he delays, a cover player and a midfielder arrive, and we win the ball."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+<div class="panel stage" id="p-trans" role="tabpanel" aria-labelledby="t-p-trans" hidden>
+<section class="sec" id="transsec">
+  <h2 class="big">Transitions</h2>
+  <p class="intro">The seconds after the ball changes hands decide a lot of matches. Lose it and we delay and get back. Win it and we go, but not alone.</p>
+  <div class="demo" id="trans">
+    <div class="demo-text">
+      <h3>When we lose it</h3>
+      <p class="ptag"><span class="tag">Balance · Delay · Regain</span></p>
+      <p>The best time to win the ball back is straight away, but only if we are not exposed. The nearest player delays and the others squeeze up behind him, and a few stay back as a safety net (rest defence) so a long clearance does not become a goal.</p>
+      <ul>
+        <li><b>Everyone goes forward:</b> full backs and midfielders are all ahead of the ball, so one clearance puts three of them against two of us.</li>
+        <li><b>Keep a safety net:</b> the full backs stay level with the centre backs and the holding midfielder screens in front. The first defender delays, and nothing is on.</li>
+      </ul>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 600" role="img" aria-label="The full pitch. We attack, and their centre back clears our cross long. In one version everyone has gone forward and they score on the counter. In the other, a safety net and a first defender who delays stop the attack."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+<div class="panel stage" id="p-rest" role="tabpanel" aria-labelledby="t-p-rest" hidden>
+<section class="sec" id="restarts">
+  <h2 class="big">Restarts</h2>
+  <p class="intro">Goal kicks and throw-ins happen all game. Whose it is, and where on the pitch, decides what we do.</p>
+  <div class="demo-head"><h3 class="sub2">Goal kicks</h3></div>
+  <div class="demo" id="gkA">
+    <div class="demo-text">
+      <h3>Our goal kick</h3>
+      <p class="ptag"><span class="tag">Support · Width · Patience</span></p>
+      <p>A long kick that nobody is ready for is just a pass to them. The keeper has three jobs: read how they press, choose short or long, and make sure the team is moving before he kicks.</p>
+      <ul>
+        <li><b>They stand off:</b> play short. The centre backs split wide in the box, and the keeper is a free player. The holding midfielder takes it in the pocket, side-on.</li>
+        <li><b>They press, we go long with no plan:</b> the striker is on his own and they win the header. We have given the ball away.</li>
+        <li><b>They press, we go long with a plan:</b> the striker is the target, the midfield and defence step up as the ball is kicked, and we are ready for the second ball.</li>
+      </ul>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 520" role="img" aria-label="Our defending half. In one version they stand off and we play three short passes. In the second, they press and the keeper kicks it long to a lone striker, who loses it. In the third, they press and we go long with the whole team stepping up."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+  <div class="demo" id="gkB">
+    <div class="demo-text">
+      <h3>Their goal kick</h3>
+      <p class="ptag"><span class="tag">Concentration · Pressure · Delay</span></p>
+      <p>Their keeper will usually kick it long. The question is who is nearest to the second ball. If we are squeezed up, it is us. If we have dropped off, it is them.</p>
+      <ul>
+        <li><b>Squeeze up:</b> strikers go on their centre backs, midfield tight, back line high. The long kick lands near us and we win the second ball.</li>
+        <li><b>Sit too deep:</b> there is a huge gap, they win the second ball with time on it, and the game is played in our half.</li>
+      </ul>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 520" role="img" aria-label="Their goal kick, in their half. In one version we squeeze up and win the second ball. In the other we sit too deep and they win it and keep the ball."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+  <div class="demo-head"><h3 class="sub2">Throw-ins</h3><p class="intro">Throw-ins are a free restart with no offside. Whose throw it is, and which half it is in, decides what we do.</p></div>
+
+  <div class="demo" id="throwA">
+    <div class="demo-text">
+      <h3>Throw-in in our half</h3>
+      <p class="ptag"><span class="tag">Support · Delay</span></p>
+      <p>Our throw: keep it. Be safe and have two options. Their throw: the nearest player marks the short option, we stay on our feet and squeeze up together. The touchline is an extra defender.</p>
+      <ul>
+        <li><b>Our throw:</b> short and safe to feet. The thrower comes on to the pitch to give a second option, and the ball goes through the holding midfielder.</li>
+        <li><b>Their throw:</b> nearest player marks, nobody dives in, show him back down the line, then squeeze.</li>
+      </ul>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 520" role="img" aria-label="Our defending half. In one version we take a throw in and keep the ball safely. In the other, they take the throw, we delay it and they go backwards."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+  <div class="demo" id="throwB">
+    <div class="demo-text">
+      <h3>Throw-in in their half</h3>
+      <p class="ptag"><span class="tag">Penetration · Mobility · Delay</span></p>
+      <p>Our throw: be quick, before they set, with a give and go that gets the thrower into zone 18 and runners into the box. Their throw: we press the short options and try to win it high.</p>
+      <ul>
+        <li><b>Our throw:</b> short to a midfielder who has checked towards the ball, one touch back, and the thrower runs on beyond him.</li>
+        <li><b>Their throw:</b> winger closes, midfielder cuts off the inside, wait for the forced pass and win it about 25 yards from goal.</li>
+      </ul>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 420 520" role="img" aria-label="Our attacking half. In one version we take a quick throw, play a give and go and the full back reaches zone 18 with runners going into the box. In the other, they take the throw and we press and win it high."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+<div class="panel stage" id="p-concepts" role="tabpanel" aria-labelledby="t-p-concepts" hidden>
+<section class="sec stage" id="map">
+  <h2 class="big">Names for the pitch</h2>
+  <p class="intro">One set of words for where things happen, so we can all talk about the same space. We attack towards the top of every diagram.</p>
+  <div class="demo">
+    <div class="demo-text">
+      <h3>Thirds and lanes</h3>
+      <ul>
+        <li><b>Build-up zone:</b> the area around our own box, where play begins with the keeper and centre backs.</li>
+        <li><b>Defensive third:</b> protecting our goal and preventing shots.</li>
+        <li><b>Midfield battle zone:</b> where we win the ball back and where play changes direction.</li>
+        <li><b>Attacking third:</b> the final area before their goal, where we create and score.</li>
+      </ul>
+      <ul>
+        <li><b>Wide channels:</b> by the touchlines, for width and crossing.</li>
+        <li><b>Half-spaces:</b> the dangerous lanes between the wide channels and the middle, running down the edges of the penalty area.</li>
+        <li><b>Central channel:</b> the middle of the pitch, for direct attacks.</li>
+      </ul>
+      <ul>
+        <li><b>Zones 13 and 15:</b> early cross, and far post across the face of goal.</li>
+        <li><b>Zone 14:</b> the creation zone.</li>
+        <li><b>Zones 16 and 18:</b> late cross, and cut-back to the near post.</li>
+        <li><b>Zone 17:</b> the goalscoring zone, where the runners need to arrive.</li>
+      </ul>
+    </div>
+    <figure class="demo-fig" style="max-width:420px">
+      <svg id="mapSvg" viewBox="0 0 420 600" role="img" aria-label="A full pitch with the four areas named from our goal to theirs, the five lanes shaded, and the six attacking zones from 13 to 18 numbered."></svg>
+      <figcaption class="note">We attack towards the top. The shaded lanes are the half-spaces.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="sec" id="glossary">
+  <h2 class="big">Concepts</h2>
+  <p class="intro">Every idea and zone used on this page, in plain words. Terms on the other tabs link here. Press See it to jump to the demo that shows the idea.</p>
+  <nav class="jump" aria-label="Jump to a group"><a href="#cg-0">Pitch language</a><a href="#cg-1">With the ball</a><a href="#cg-2">Without the ball</a><a href="#cg-3">Transitions and the game as a whole</a></nav>
+  <h3 class="sub2" id="cg-0">Pitch language</h3>
+  <p class="intro">One set of words for where things happen, so everyone talks about the same space. We attack towards the top of every diagram.</p>
+  <div class="cgrid">
+    <article class="concept" id="c-zones"><h4>The 18 zones</h4><p>Coaches split the pitch into 18 areas: six columns from our goal to theirs, and three rows across (left, middle, right). Zones 1 to 3 are nearest our own goal and zones 16 to 18 are nearest theirs, so the numbers get bigger the closer we get to scoring.</p><a class="seeit" href="#map">See it: Names for the pitch</a></article>
+    <article class="concept" id="c-zone-13"><h4>Zone 13</h4><p>A wide area on one side, level with the front of the penalty area. It is the early cross zone: a ball played in before their defence is set, aimed at runners arriving at the near and far post. Zone 15 is the same on the other side.</p><a class="seeit" href="#box">See it: Get in the box</a></article>
+    <article class="concept" id="c-zone-14"><h4>Zone 14</h4><p>The creation zone. It is the central area just outside the penalty area. A player who receives here, facing forward, can shoot, slip a pass through or turn. Defenders protect it hard, so we often reach it from the half-spaces on either side.</p><a class="seeit" href="#map">See it: Names for the pitch</a></article>
+    <article class="concept" id="c-zone-15"><h4>Zone 15</h4><p>A wide area on the other side from zone 13, level with the front of the penalty area. It is also an early cross zone, and a good place to play a ball across the face of the goal to the far post.</p><a class="seeit" href="#box">See it: Get in the box</a></article>
+    <article class="concept" id="c-zone-16"><h4>Zone 16</h4><p>The wide area by the goal line, on one side of the penalty area. A late cross comes from here, and so does a ball pulled back to a runner arriving at the edge of the area. The aim is to get it across the face of goal, not high to nobody.</p><a class="seeit" href="#box">See it: Get in the box</a></article>
+    <article class="concept" id="c-zone-17"><h4>Zone 17</h4><p>The goalscoring zone: the middle of the penalty area. This is where our runners must arrive: near post, far post and the penalty spot. If nobody is in zone 17 when the ball is crossed, it is only a cross, not a chance.</p><a class="seeit" href="#box">See it: Get in the box</a></article>
+    <article class="concept" id="c-zone-18"><h4>Zone 18</h4><p>The wide area by the goal line, on the other side from zone 16. The ball is often cut back from here, low and to the near post or the penalty spot, away from the goalkeeper. A full back who overlaps usually ends up here.</p><a class="seeit" href="#box">See it: Get in the box</a></article>
+    <article class="concept" id="c-thirds"><h4>Thirds, the battle zone and build-up</h4><p>The pitch is split into the defensive third (protecting our goal), the middle third (the midfield battle zone, where we win it back and change direction) and the attacking third (where we create and score). The build-up zone is around our own box, where play starts with the keeper and centre backs.</p><a class="seeit" href="#thirds">See it: Where to take risks</a></article>
+    <article class="concept" id="c-lanes"><h4>Lanes</h4><p>Running up the pitch, we picture five lanes: wide, half-space, centre, half-space, wide. Spreading across the lanes pulls defenders apart and makes gaps.</p><a class="seeit" href="#map">See it: Names for the pitch</a></article>
+    <article class="concept" id="c-half-space"><h4>Half-space</h4><p>The lane between the wide area and the middle, running down the edge of the penalty area. It is hard for defenders to mark, because it sits between a full back and a centre back. A player who receives here on the half-turn is dangerous.</p><a class="seeit" href="#map">See it: Names for the pitch</a></article>
+    <article class="concept" id="c-wide"><h4>Wide channel and central channel</h4><p>The wide channels are by the touchlines, for width and crossing. The central channel is the middle of the pitch, for direct attacks and for the player who links play.</p><a class="seeit" href="#map">See it: Names for the pitch</a></article>
+    <article class="concept" id="c-lines"><h4>Lines</h4><p>A team is organised in lines: the back line (defenders), the midfield line and the attacking line (strikers). Keeping the lines about 15 yards apart means players can reach each other quickly.</p><a class="seeit" href="#shape">See it: Stay connected</a></article>
+    <article class="concept" id="c-between-lines"><h4>Between the lines</h4><p>The space between their midfield and their back four. A player who gets the ball there, side-on and facing forward, forces defenders to decide whether to step up or drop. This is where our link striker drops.</p><a class="seeit" href="#lines">See it: Break the lines</a></article>
+    <article class="concept" id="c-in-behind"><h4>In behind</h4><p>The space behind their back four. A well-timed run and a pass into it is our biggest weapon, because it needs few passes and catches defenders facing the wrong way.</p><a class="seeit" href="#patterns">See it: Two ways to break them down</a></article>
+    <article class="concept" id="c-pocket"><h4>The pocket</h4><p>A pocket of space between two lines. For us it is usually the area in front of our centre backs and behind our midfield, where the holding midfielder receives the ball side-on with time to play.</p><a class="seeit" href="#playout">See it: Play out from the back</a></article>
+    <article class="concept" id="c-edge-box"><h4>Edge of the box</h4><p>The line of the penalty area. When they have the ball our back four drop to here and no further, so there is still room for the keeper and no panic. When we attack, a midfielder arrives on the edge of their box to be ready for the cut-back.</p><a class="seeit" href="#shape">See it: Stay connected</a></article>
+  </div>
+  <h3 class="sub2" id="cg-1">With the ball</h3>
+  <p class="intro">The five attacking principles of play, and the ideas we build from them.</p>
+  <div class="cgrid">
+    <article class="concept" id="c-penetration"><h4>Penetration</h4><p>Getting the ball forward past opponents when the chance is there. If it is not on, we keep the ball and try again. It is the main reason we have the ball at all.</p><a class="seeit" href="#box">See it: Get in the box</a></article>
+    <article class="concept" id="c-support"><h4>Support</h4><p>Standing close to the player on the ball, and at an angle, so he always has a pass. It is the cure for forced passes and for holding the ball too long.</p><a class="seeit" href="#options">See it: Always have an option</a></article>
+    <article class="concept" id="c-width"><h4>Width</h4><p>Using the whole pitch so defenders are pulled apart. Wide players stay wide until the ball arrives, then the gaps open in the middle.</p><a class="seeit" href="#patterns">See it: Two ways to break them down</a></article>
+    <article class="concept" id="c-mobility"><h4>Mobility</h4><p>Moving off the ball: dropping into space, running in behind, swapping places. A moving player is hard to mark and creates new passing lanes for teammates.</p><a class="seeit" href="#carry">See it: Pass, move, get it back</a></article>
+    <article class="concept" id="c-improvisation"><h4>Improvisation</h4><p>Trying something the defender does not expect: a trick, a flick, a shot. It works best in their third, where a mistake costs least.</p><a class="seeit" href="#thirds">See it: Where to take risks</a></article>
+    <article class="concept" id="c-scanning"><h4>Scanning</h4><p>Looking around before the ball arrives, over the shoulder and across the pitch, so you know where the pressure is and who is free. It is a habit, so it needs lots of repetition.</p><a class="seeit" href="#scan">See it: Scan before you receive</a></article>
+    <article class="concept" id="c-half-turn"><h4>Half-turn</h4><p>Receiving the ball side-on, with your body half turned, so you can see both the ball and the pitch in front of you. You can play forward on the first touch instead of turning back.</p><a class="seeit" href="#scan">See it: Scan before you receive</a></article>
+    <article class="concept" id="c-playing-out"><h4>Playing out from the back</h4><p>Starting an attack from the keeper and centre backs with short passes, instead of kicking it long. It works best when they stand off or when there is a free player in the pocket.</p><a class="seeit" href="#playout">See it: Play out from the back</a></article>
+    <article class="concept" id="c-break-lines"><h4>Breaking the lines</h4><p>Passing through a line of their players, not just round it, so those defenders are out of the game. A pass from our back four into the holding midfielder breaks their strikers. A pass into the half-space breaks their midfield. A pass to a striker between the lines breaks their back four.</p><a class="seeit" href="#lines">See it: Break the lines</a></article>
+    <article class="concept" id="c-third-man"><h4>Third-man run</h4><p>A pass-and-move combination of three players. A passes to B, B lays it off to C who has run into space, and the defenders were watching the ball. The player who gives the first pass also moves, so the ball can come back to him facing forward.</p><a class="seeit" href="#carry">See it: Pass, move, get it back</a></article>
+    <article class="concept" id="c-give-go"><h4>Give and go</h4><p>A pass and a return pass. You pass, run past the defender into the space, and get it back. It is the quickest way to beat a player without dribbling.</p><a class="seeit" href="#throwB">See it: Throw-in in their half</a></article>
+    <article class="concept" id="c-overload"><h4>Overload</h4><p>More of us than them in an area. If our full back, winger and central midfielder are three against two on one side, someone is free. Overloading one side also leaves space on the other.</p><a class="seeit" href="#patterns">See it: Two ways to break them down</a></article>
+    <article class="concept" id="c-switch"><h4>Switching the play</h4><p>Moving the ball from one side to the other, often back through the holding midfielder first. We do it when one side is crowded and the other is empty, and the key is patience, not a rushed pass.</p><a class="seeit" href="#switch">See it: Switch the play</a></article>
+    <article class="concept" id="c-overlap"><h4>Overlap</h4><p>A full back running past the winger on the outside, so the winger has two choices: pass to the runner or cut inside. It is how we get a second player into zone 18.</p><a class="seeit" href="#box">See it: Get in the box</a></article>
+    <article class="concept" id="c-box-runs"><h4>Box runs</h4><p>Players sprinting into the penalty area when the ball is out wide, to arrive at the near post, far post, penalty spot and the edge of the area. The cross is only dangerous if somebody is there to meet it.</p><a class="seeit" href="#box">See it: Get in the box</a></article>
+    <article class="concept" id="c-near-far"><h4>Near post and far post</h4><p>The near post is the one closest to where the ball is coming from. The far post is the opposite one. A good cross finds one of them, with runners attacking each and one player ready for the ball that drops loose.</p><a class="seeit" href="#box">See it: Get in the box</a></article>
+    <article class="concept" id="c-cut-back"><h4>Cut-back</h4><p>A low pass pulled back from the goal line into the area, away from the goalkeeper and the defenders who are facing their own goal. It is usually the best ball from zone 16 or 18.</p><a class="seeit" href="#box">See it: Get in the box</a></article>
+    <article class="concept" id="c-target"><h4>Target player</h4><p>The player the ball is aimed at when we go long, usually a striker, who holds it up or heads it down to teammates arriving behind him. It only works if the team moves up to be near him.</p><a class="seeit" href="#gkA">See it: Our goal kick</a></article>
+    <article class="concept" id="c-positional-play"><h4>Positional play</h4><p>A way of organising the team so each player has a zone or zones to occupy, and when someone leaves a zone another rotates in to fill it. Players spread across the lanes and lines so the player on the ball always has options.</p><a class="seeit" href="#map">See it: Names for the pitch</a></article>
+    <article class="concept" id="c-triangles"><h4>Triangles and diamonds</h4><p>Shapes of three or four players that give the ball carrier passes at different angles. Our diamond in midfield (holding midfielder, two wide midfielders and central midfielder) and the triangle of full back, winger and central midfielder are the main ones.</p><a class="seeit" href="#options">See it: Always have an option</a></article>
+    <article class="concept" id="c-attack-1v1"><h4>Attacking one against one</h4><p>Taking a defender on with the ball. It is a good option in their third, with support nearby. In our own third, or with no support, it is a risk we do not need to take.</p><a class="seeit" href="#thirds">See it: Where to take risks</a></article>
+    <article class="concept" id="c-reserve"><h4>Reserve</h4><p>Players kept back while others attack, so there is cover if we lose it. It is the same idea as the safety net.</p><a class="seeit" href="#trans">See it: When we lose it</a></article>
+  </div>
+  <h3 class="sub2" id="cg-2">Without the ball</h3>
+  <p class="intro">The five defending principles of play, and the ideas we build from them.</p>
+  <div class="cgrid">
+    <article class="concept" id="c-delay"><h4>Delay</h4><p>Slowing the attacker down so the team can get back and get set. We do not dive in. We stay on our feet, show him one way and wait for help. Winning the ball is the bonus.</p><a class="seeit" href="#delay">See it: Delay first</a></article>
+    <article class="concept" id="c-cover"><h4>Depth and cover</h4><p>Having a teammate behind and to the side of the first defender, ready to step in if he is beaten. Before you go to a tackle, check someone is behind you. If not, delay.</p><a class="seeit" href="#delay">See it: Delay first</a></article>
+    <article class="concept" id="c-compactness"><h4>Concentration (staying compact)</h4><p>Keeping the team close together, with small gaps between players and between lines, so there is little space to play in. It matters most in the middle of the pitch.</p><a class="seeit" href="#shape">See it: Stay connected</a></article>
+    <article class="concept" id="c-balance"><h4>Balance</h4><p>Covering the space and the players on the far side as well as the ball. If the ball is on the right, our left-sided players tuck in to protect the middle, but are ready to move across.</p><a class="seeit" href="#shape">See it: Stay connected</a></article>
+    <article class="concept" id="c-discipline"><h4>Discipline and patience</h4><p>Staying on your feet, holding your position and waiting for the right moment to tackle. Most goals against come from a defender who lost patience.</p><a class="seeit" href="#delay">See it: Delay first</a></article>
+    <article class="concept" id="c-pressing"><h4>Pressure and pressing</h4><p>Closing the ball down so the player has no time to look up. Pressing can be a team decision to win the ball high up the pitch. It only works when the players behind the press are close enough to support.</p><a class="seeit" href="#gkB">See it: Their goal kick</a></article>
+    <article class="concept" id="c-press-trigger"><h4>Press trigger</h4><p>A moment that tells us to press together: a loose touch, a pass back, a player receiving with his back to us. Without a trigger, one player presses and the rest do not follow.</p><a class="seeit" href="#trans">See it: When we lose it</a></article>
+    <article class="concept" id="c-show-outside"><h4>Show them outside</h4><p>Forcing the attacker towards the touchline, where there is less space and the touchline acts as an extra defender. It also steers play to where our team is waiting.</p><a class="seeit" href="#throwA">See it: Throw-in in our half</a></article>
+    <article class="concept" id="c-drop-squeeze"><h4>Drop and squeeze</h4><p>When they have the ball our back four drop towards the edge of the box, but the rest of the team follows, staying about 15 yards behind. We squeeze up as the ball goes back. Dropping on its own leaves a huge gap in midfield.</p><a class="seeit" href="#shape">See it: Stay connected</a></article>
+    <article class="concept" id="c-rest-defence"><h4>Safety net (rest defence)</h4><p>The players who stay back while we attack, normally the two centre backs, the holding midfielder and one full back. Their job is to stop a counter-attack the moment we lose it.</p><a class="seeit" href="#trans">See it: When we lose it</a></article>
+    <article class="concept" id="c-second-ball"><h4>Second ball</h4><p>The ball that drops loose after a long kick or a header. Whoever has more players close by usually wins it, so a team that is compact and moves up wins more of them.</p><a class="seeit" href="#gkB">See it: Their goal kick</a></article>
+  </div>
+  <h3 class="sub2" id="cg-3">Transitions and the game as a whole</h3>
+  <p class="intro">What happens when the ball changes hands, and what holds it all together.</p>
+  <div class="cgrid">
+    <article class="concept" id="c-positive-transition"><h4>Winning it (positive transition)</h4><p>The moment we win the ball. We look forward quickly, but not alone. A lone counter-attacker rarely succeeds, so the team needs to get forward in support. If it is not on, we keep the ball.</p><a class="seeit" href="#trans">See it: When we lose it</a></article>
+    <article class="concept" id="c-negative-transition"><h4>Losing it (negative transition)</h4><p>The moment we lose the ball. The nearest player delays or presses at once, and everyone else either helps win it back quickly or gets into shape.</p><a class="seeit" href="#trans">See it: When we lose it</a></article>
+    <article class="concept" id="c-regain"><h4>The regain rule</h4><p>A common coaching rule is to press hard for about five or six seconds after losing it. If we have not won it back by then, we stop chasing and drop into our shape.</p><a class="seeit" href="#trans">See it: When we lose it</a></article>
+    <article class="concept" id="c-counter"><h4>Counter-attack</h4><p>A fast attack straight after winning the ball, before the other team has got back into shape. It is a race between our attack and their recovery.</p><a class="seeit" href="#patterns">See it: Two ways to break them down</a></article>
+    <article class="concept" id="c-cohesion"><h4>Cohesion</h4><p>The thing that links everything: eleven players moving as one team, with the right distances between them, whether we have the ball or not.</p><a class="seeit" href="#shape">See it: Stay connected</a></article>
+    <article class="concept" id="c-game-model"><h4>Game model</h4><p>The way a team plays across all four phases: we have it, we lose it, they have it, we win it. Our model is: stay connected, delay first, scan before you receive, and keep it when in doubt.</p><a class="seeit" href="#model">See it: How the game fits together</a></article>
+  </div>
+</section>
+</div>
+<div class="panel stage" id="p-train" role="tabpanel" aria-labelledby="t-p-train" hidden>
+<section class="sec" id="ask">
+  <h2 class="big">Five questions to ask yourself</h2>
+  <p class="intro">Before the ball comes to you, and again every time we lose it.</p>
+  <ul class="ask">
+    <li><b>What have I seen?</b>Scan before the ball arrives. Where is the pressure, who is free, where is the space?</li>
+    <li><b>Is there a safe pass?</b>If yes, take it. Sideways or back is fine if it keeps the ball.</li>
+    <li><b>Where is my cover?</b>Before you go to a tackle, check someone is behind you. If not, delay.</li>
+    <li><b>Are we still 15 yards apart?</b>If the gap is growing, move into it. Do not wait to be told.</li>
+    <li><b>Who is staying back?</b>When we attack, check there is a safety net. When the ball is wide, check someone is going into the box.</li>
+  </ul>
+</section>
+<section class="sec" id="train">
+  <h2 class="big">How we practise it</h2>
+  <p class="intro">Ideas borrowed from Ray Power's youth coaching books, <i>Making the Ball Roll</i> and <i>Coaching Youth Football</i>.</p>
+  <div class="method">
+    <p><b>Let the game teach.</b> Small-sided games sit at the heart of training. A pass that is too soft gets intercepted, so the consequence is obvious straight away and players learn to correct themselves.</p>
+    <p><b>Change the problem, not the lecture.</b> A coach can change the numbers (overloads and underloads), the task (a scenario, a scoring rule) or the pitch (size, shape, number of goals) so the right choice becomes the easy one.</p>
+    <p><b>Stop, ask, play on.</b> Pause the game and ask what players saw, instead of telling them what to do. Then restart straight away.</p>
+  </div>
+
+  <h3 class="sub2">Scanning</h3>
+  <p class="intro">Scanning is a habit, so it needs many cheap repetitions. These are standard coaching practices, set up as small games.</p>
+  <ul class="games">
+    <li><b>Colour call rondo (4v2 or 5v2).</b> A coach or teammate stands behind the receiver and holds up a bib colour or some fingers as the pass is made. The receiver must call it after the first touch. He can only do that if he looked.</li>
+    <li><b>Free player.</b> In a possession game, the player about to receive must shout the name of a free teammate before the ball arrives.</li>
+    <li><b>Open body points.</b> Possession game where a pass received side-on, facing the play, scores a point. Receiving with your back to everything scores nothing.</li>
+    <li><b>Freeze and describe.</b> Stop play as a pass is made. Ask the receiver: where was the nearest opponent, and who was free? Then play on.</li>
+    <li><b>Half-turn receiving.</b> In a possession game, a pass received side-on and played forward on the first touch scores a point.</li>
+    <li><b>Everyday habit.</b> Look over your shoulder at every throw-in, every goal kick and every pass you wait for.</li>
+  </ul>
+
+  <h3 class="sub2">Shape and decisions</h3>
+  <ul class="games">
+    <li><b>Possession game with end zones.</b> Score by passing the ball into a zone, but only if both lines are close together. This teaches staying connected.</li>
+    <li><b>1v1 and 2v1 defending.</b> The defenders score by stopping the shot, not by winning the ball. That rewards delaying.</li>
+    <li><b>Build-up from the keeper.</b> Back four plus keeper against two pressing forwards, with the holding midfielder offering short options and one striker dropping to link.</li>
+    <li><b>Three-second wingers.</b> In a small-sided game, a wide player has three seconds on the ball in the middle third. Then he must pass or move on. Free dribbling only in the final third.</li>
+    <li><b>Box runners.</b> A wide player crosses and three teammates must arrive in the box: near post, far post and penalty spot. A goal with all three in scores double.</li>
+    <li><b>Counter-attack game.</b> When we lose it, the nearest player must delay and two stay back. A goal against us only counts if nobody delayed.</li>
+    <li><b>Line-breaking game.</b> Three lines of defenders in a long grid. Points for passes that go through a line to a player between lines.</li>
+    <li><b>Keeper as a free player.</b> Back four plus keeper against two pressing strikers. A pass back to the keeper is allowed, as long as he plays it on with his feet.</li>
+    <li><b>Throw-in game.</b> Restart every ball out of play with a throw-in, with the rule that every throw must go to a player who has moved away first and come back.</li>
+    <li><b>Full game with a rule.</b> A goal only counts if the ball has gone through midfield, or the back line must stay above a marked line when the ball is in their half.</li>
+  </ul>
+</section>
+</div>
+<footer class="src">
+  <p>Principles of play as discussed in <i>Football's Principles of Play</i> by Peter Prickett (Hawksmoor Publishing, 2021). <a href="https://hawksmoorpublishing.com/?p=1917">Publisher page for the book</a>.</p>
+  <p>Coaching approach inspired by Ray Power, <i>Making the Ball Roll</i> and <i>Coaching Youth Football</i>. The publisher has put <a href="https://www.bennionkearny.com/?p=3546">a free chapter on small-sided games</a> online.</p>
+  <p>The wording, diagrams and examples on this page are our own. Distances are approximate and assume a pitch about 90 yards long. Use them as a guide, not a rule.</p>
+</footer>
+</main>
+<script src="js/core.js"></script>
+<script src="js/stay-connected.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/risk-and-map.js"></script>
+<script src="js/formation.js"></script>
+<script src="js/tabs.js"></script>
+</body>
+</html>
