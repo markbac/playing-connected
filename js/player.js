@@ -86,13 +86,13 @@ var CARD={
 };
 
 /* ---------- the team on one page ---------- */
-var RULES=[['Stay connected','About 15 yards between our lines. When the ball moves, we all move.'],
+var RULES=[['Stay connected','About 15 yards between our lines. Wide with the ball, narrow and compact without it.'],
   ['Delay first, win it second','Slow them down and wait for help. Winning it is the bonus.'],
   ['Scan before you receive','Know what is around you before the ball arrives.'],
   ['Keep it when in doubt','Safe in our half. Take people on in theirs.']];
-var PHASES=[['We have it','Spread out and give the ball two passes. Move it quickly, one or two touches. Safe in our half, brave in theirs.'],
+var PHASES=[['We have it','Get wide and spread out, so the gaps open, and give the ball two passes. Move it quickly, one or two touches. Safe in our half, brave in theirs.'],
   ['We lose it','Nearest player presses at once for about six seconds. Everyone else runs back goal-side. Run to the goal, not the ball.'],
-  ['They have it','Back four in one line. Delay, show them outside, press together on a trigger. Never follow a striker back on your own.'],
+  ['They have it','Get narrow and compact, squeezed towards the ball. Back four in one line. Delay, show them outside, press together on a trigger. Never follow a striker back on your own.'],
   ['We win it','Look forward first. If the fast break is on, go. If it is not, keep it.'],
   ['Set pieces','Arrive late on our corners. Goal-side and touch-tight on theirs. The holding midfielder and a full back stay back. Move before every throw.']];
 var BEFORE=['Read your card: your job, your partner, your calls.','Talk from the first touch of the warm-up.','First 10 minutes: keep it simple and watch them.','Their shape. Their quickest and biggest striker. Their best player. Which foot their winger uses.','After 10 minutes, tell a teammate one thing you have seen.'];
