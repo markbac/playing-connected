@@ -43,6 +43,61 @@ var POS={
 };
 var ORDER=['gk','cb','fb','dm','cm','wide','st'];
 
+/* ---------- position cards: calls, one "never", clips to watch ----------
+   onC/offC give, for each line of on/off, the clip it links to (-1 for none). */
+var CARD={
+  gk:{say:['Keeper\'s!','Away!','Step!','Drop!'],hear:['Man on: play it first time','Mine: let him deal with it'],
+    never:'Never pass across the front of your own goal.',
+    clips:[{l:'Playing out',scene:'gkA',modes:['short','bad','long'],you:'GK'},{l:'Sweeping behind the line',scene:'line',modes:['drop','hold'],you:'GK'},
+      {l:'Their corners',scene:'cornerD',modes:['watch','mark'],you:'GK'},{l:'Crosses',scene:'crossdef',modes:['watch','goalside'],you:'GK'}],
+    onC:[0,-1,-1],offC:[1,2,3]},
+  cb:{say:['Step!','Drop!','Away!','Mine!','Show him left / right!'],hear:['Keeper\'s!: get out of his way','Time: take a touch and look up'],
+    never:'Never follow a striker back on your own.',
+    clips:[{l:'One line',scene:'line',modes:['drop','hold'],you:'CBR'},{l:'Delay',scene:'delay',modes:['dive','delay'],you:'D'},
+      {l:'Outnumbered',scene:'outnum',modes:['rush','hold'],you:'D1'},{l:'Breaking a line',scene:'lines',modes:['round','through'],you:'CBL'},
+      {l:'Their corners',scene:'cornerD',modes:['watch','mark'],you:'CBR'},{l:'Crosses',scene:'crossdef',modes:['watch','goalside'],you:'CBL'}],
+    onC:[-1,3,-1],offC:[1,0,2]},
+  fb:{say:['Switch!','Hold!','Show him outside!'],hear:['Step! and Drop!: move with the line','Man on','Time'],
+    never:'Never both full backs up at once. One always stays back.',
+    clips:[{l:'With your winger',scene:'fbw',modes:['over','under','wall','spin'],you:'LB'},{l:'One line',scene:'line',modes:['drop','hold'],you:'LB'},
+      {l:'Pressing',scene:'press',modes:['alone','together'],you:'RB'},{l:'Throw-ins',scene:'throwB',modes:['ours','still','theirs'],you:'RB'},
+      {l:'Crosses',scene:'crossdef',modes:['watch','goalside'],you:'RB'}],
+    onC:[-1,0,-1],offC:[1,2,3]},
+  dm:{say:['Turn!','Time!','Man on!','Switch!'],hear:['Hold!: wait for support','Drop!: get back in front of the back four'],
+    never:'Never get dragged into the back four. Stay in front of it.',
+    clips:[{l:'Playing out',scene:'playout',modes:['long','out'],you:'DM'},{l:'Breaking lines',scene:'lines',modes:['round','through'],you:'DM'},
+      {l:'Counter-attack',scene:'counter',modes:['slow','fast'],you:'DM'},{l:'Crosses',scene:'crossdef',modes:['watch','goalside'],you:'DM'}],
+    onC:[0,1,-1],offC:[-1,-1,-1]},
+  cm:{say:['Man on!','Turn!','Time!','Switch!'],hear:['Man on: one or two touches','Turn: you have space'],
+    never:'Never stand still after you pass. Move to make a new angle.',
+    clips:[{l:'Scanning',scene:'scan',modes:['wait','scan'],you:'R'},{l:'Triangles',scene:'tri',modes:['dribble','tri'],you:'CM'},
+      {l:'Arriving late',scene:'box',modes:['watch','arrive'],you:'CM'},{l:'Recovery runs',scene:'recover',modes:['chase','recover'],you:'CM'}],
+    onC:[0,1,2],offC:[-1,-1,3]},
+  wide:{say:['Hold!','Switch!','Show him outside!'],hear:['Man on','Time','Turn'],
+    never:'Never carry it sideways into trouble.',
+    clips:[{l:'Play early',scene:'carry',modes:['side','early'],you:'LM'},{l:'Far post',scene:'box',modes:['watch','arrive'],you:'LM'},
+      {l:'Pressing',scene:'press',modes:['alone','together'],you:'RM'},{l:'Counter-attack',scene:'counter',modes:['slow','fast'],you:'RM'}],
+    onC:[0,-1,1],offC:[-1,2,-1]},
+  st:{say:['Turn!','Man on!','Mine!'],hear:['Hold!: keep it until we arrive','Time'],
+    never:'Never stand still waiting for the ball, and never drift miles from your partner.',
+    clips:[{l:'Strike partners',scene:'pair',modes:['apart','link','knock'],you:'ST2'},{l:'Curved runs',scene:'curve',modes:['early','feet','curve'],you:'ST2'},
+      {l:'Pressing',scene:'press',modes:['alone','together'],you:'ST2'},{l:'Counter-attack',scene:'counter',modes:['slow','fast'],you:'ST1'}],
+    onC:[0,-1,1],offC:[2,-1,-1]}
+};
+
+/* ---------- the team on one page ---------- */
+var RULES=[['Stay connected','About 15 yards between our lines. When the ball moves, we all move.'],
+  ['Delay first, win it second','Slow them down and wait for help. Winning it is the bonus.'],
+  ['Scan before you receive','Know what is around you before the ball arrives.'],
+  ['Keep it when in doubt','Safe in our half. Take people on in theirs.']];
+var PHASES=[['We have it','Spread out and give the ball two passes. Move it quickly, one or two touches. Safe in our half, brave in theirs.'],
+  ['We lose it','Nearest player presses at once for about six seconds. Everyone else runs back goal-side. Run to the goal, not the ball.'],
+  ['They have it','Back four in one line. Delay, show them outside, press together on a trigger. Never follow a striker back on your own.'],
+  ['We win it','Look forward first. If the fast break is on, go. If it is not, keep it.'],
+  ['Set pieces','Arrive late on our corners. Goal-side and touch-tight on theirs. The holding midfielder and a full back stay back. Move before every throw.']];
+var BEFORE=['Read your card: your job, your partner, your calls.','Talk from the first touch of the warm-up.','First 10 minutes: keep it simple and watch them.','Their shape. Their quickest and biggest striker. Their best player. Which foot their winger uses.','After 10 minutes, tell a teammate one thing you have seen.'];
+var HALF=['Where is the space?','Who is free?','What is hurting us?','One change, not five. Then next ball.'];
+
 /* ---------- questions: a moment from a scene, then you choose ----------
    show: the version on screen while you decide. at: the moment it freezes.
    Each choice plays its own version if it has one, otherwise the right version plays. */
@@ -379,25 +434,71 @@ function home(){
   app.innerHTML='<header class="hero"><p class="crumbs"><a href="./">Coach\'s notes</a></p><h1>Your game</h1><p class="lede">Tap your position. Learn your job in a minute. Then see if you would make the right call.</p></header>'+
     '<div class="homegrid"><div class="pickbox">'+svg+'<p class="hint">Tap a shirt</p></div>'+
     '<div class="homeside"><ul class="chips" aria-label="Positions">'+chips+'</ul>'+
-    '<a class="cta" href="#/q/all"><span class="cta-t">What would you do?</span><span class="cta-s">10 match moments from every position. You choose, then watch what happens.</span></a>'+bestLine('all')+'</div></div>';
+    '<a class="cta" href="#/q/all"><span class="cta-t">What would you do?</span><span class="cta-s">10 match moments from every position. You choose, then watch what happens.</span></a>'+bestLine('all')+
+    '<ul class="more"><li><a href="#/team"><b>Our game on one page</b><span>The rules, every phase, and the match-day checklist</span></a></li><li><a href="#/print"><b>All seven cards</b><span>Every position on one sheet, ready to print</span></a></li></ul></div></div>';
 }
 
-/* ---------- position page ---------- */
+/* ---------- position page: card, then watch it, then test yourself ---------- */
+function cardHTML(k,linked){
+  var p=POS[k],c=CARD[k];
+  var li=function(a,cl){return a.map(function(x,i){var n=cl?cl[i]:-1;
+    return '<li>'+h(x)+(linked&&n>=0?' <button type="button" class="seeit" data-c="'+n+'">Watch: '+h(c.clips[n].l.toLowerCase())+'</button>':'')+'</li>';}).join('');};
+  var chips=function(a){return a.map(function(x){var m=/^(.*?)(:\s.*)?$/.exec(x);return '<li><b>'+h(m[1])+'</b>'+(m[2]?'<span>'+h(m[2].replace(/^:\s*/,''))+'</span>':'')+'</li>';}).join('');};
+  return '<article class="pcard" aria-label="'+h(p.name)+' card">'+
+    '<header class="pc-head"><span class="pc-code">'+p.code+'</span><div><'+(linked?'h1':'h2')+' class="pc-name">'+h(p.name)+'</'+(linked?'h1':'h2')+'><p class="pc-job">'+h(p.tag)+'</p></div></header>'+
+    '<section class="pc-sec"><h3>With the ball</h3><ul class="pc-list">'+li(p.on,c.onC)+'</ul></section>'+
+    '<section class="pc-sec"><h3>Without it</h3><ul class="pc-list">'+li(p.off,c.offC)+'</ul></section>'+
+    '<section class="pc-sec pc-calls"><h3>Your calls</h3><div class="pc-two"><div><p class="pc-k">You say</p><ul class="calls">'+chips(c.say)+'</ul></div><div><p class="pc-k">Listen for</p><ul class="calls hear">'+chips(c.hear)+'</ul></div></div></section>'+
+    '<section class="pc-sec pc-mate"><h3>Your partner</h3><p>'+h(p.mate)+'</p></section>'+
+    '<p class="pc-never"><b>Never</b> '+h(c.never.replace(/^Never\s/,'').replace(/^./,function(x){return x;}))+'</p>'+
+  '</article>';
+}
 function posPage(k){
-  var p=POS[k];if(!p)return home();
-  var w=p.watch,cfg=REG[w.scene],n=Q.filter(function(q){return q.pos.indexOf(k)>=0;}).length;
-  var li=function(a){return a.map(function(x){return '<li>'+h(x)+'</li>';}).join('');};
+  var p=POS[k],c=CARD[k];if(!p)return home();
+  var n=Q.filter(function(q){return q.pos.indexOf(k)>=0;}).length;
   app.innerHTML='<p class="crumbs"><a href="#/">All positions</a></p>'+
-    '<header class="poshead"><span class="badge" aria-hidden="true">'+p.code+'</span><div><h1>'+h(p.name)+'</h1><p class="tagline">'+h(p.tag)+'</p></div></header>'+
-    '<div class="posgrid"><figure class="watch"><svg role="img" aria-label="An animated move for the '+h(p.name.toLowerCase())+'. You are the player with the gold ring."></svg><div class="modes" role="group" aria-label="Choose a version"></div><figcaption class="cap" aria-live="polite"></figcaption></figure>'+
-    '<div class="jobs"><section class="job"><h2>With the ball</h2><ul>'+li(p.on)+'</ul></section><section class="job"><h2>Without it</h2><ul>'+li(p.off)+'</ul></section><section class="job mate"><h2>Your partner</h2><p>'+h(p.mate)+'</p></section>'+
-    '<a class="cta" href="#/q/'+k+'"><span class="cta-t">Test yourself</span><span class="cta-s">'+n+' match moments for '+h(p.plural)+'</span></a>'+bestLine(k)+'</div></div>';
-  if(!cfg)return;
-  var fig=app.querySelector('.watch'),cap=fig.querySelector('.cap'),box=fig.querySelector('.modes');
-  var mini=Mini(fig.querySelector('svg'),cfg,function(n){cap.textContent=n;});mini.you(w.you);live=mini;
-  var btns=w.modes.map(function(m,i){var b=document.createElement('button');b.type='button';b.className='mb';b.textContent=cfg.modes[m].label;
-    b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});mini.play(m,0);});box.appendChild(b);return b;});
-  btns[0].setAttribute('aria-pressed','true');mini.play(w.modes[0],0);
+    '<div class="posgrid"><div class="cardcol">'+cardHTML(k,true)+'</div>'+
+    '<div class="watchcol"><section class="watchbox" id="watch" aria-labelledby="watch-h"><h2 id="watch-h" class="step">Watch it</h2>'+
+      '<div class="clips" role="group" aria-label="Choose a move"></div>'+
+      '<figure class="watch"><svg role="img" aria-label="An animated move for the '+h(p.name.toLowerCase())+'. You are the player with the gold ring."></svg><div class="modes" role="group" aria-label="Choose a version"></div><figcaption class="cap" aria-live="polite"></figcaption></figure></section>'+
+    '<section class="testbox"><h2 class="step">Test yourself</h2><a class="cta" href="#/q/'+k+'"><span class="cta-t">What would you do?</span><span class="cta-s">'+n+' match moments for '+h(p.plural)+'</span></a>'+bestLine(k)+'</section></div></div>';
+  var fig=app.querySelector('.watch'),cap=fig.querySelector('.cap'),box=fig.querySelector('.modes'),cb=app.querySelector('.clips'),mini=null;
+  function load(ci){
+    var w=c.clips[ci],cfg=REG[w.scene];if(!cfg)return;
+    [].forEach.call(cb.children,function(x,j){x.setAttribute('aria-pressed',j===ci?'true':'false');});
+    if(mini)mini.stop();
+    var old=fig.querySelector('svg'),svg=old.cloneNode(false);old.parentNode.replaceChild(svg,old);
+    mini=Mini(svg,cfg,function(t){cap.textContent=t;});mini.you(w.you);live=mini;
+    box.innerHTML='';
+    var btns=w.modes.map(function(m){var b=document.createElement('button');b.type='button';b.className='mb';b.textContent=cfg.modes[m].label;
+      b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});mini.play(m,0);});box.appendChild(b);return b;});
+    btns[0].setAttribute('aria-pressed','true');mini.play(w.modes[0],0);
+  }
+  c.clips.forEach(function(w,ci){var b=document.createElement('button');b.type='button';b.className='clip';b.textContent=w.l;b.addEventListener('click',function(){load(ci);});cb.appendChild(b);});
+  [].forEach.call(app.querySelectorAll('.seeit'),function(b){b.addEventListener('click',function(){load(+b.dataset.c);
+    var r=app.querySelector('#watch').getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.6)app.querySelector('#watch').scrollIntoView({block:'start',behavior:still?'auto':'smooth'});});});
+  load(0);
+}
+
+/* ---------- our game on one page, with the match-day checklist ---------- */
+function teamPage(){
+  var ticks=function(a,id){return a.map(function(x,i){return '<li><label><input type="checkbox" id="'+id+i+'"><span>'+h(x)+'</span></label></li>';}).join('');};
+  app.innerHTML='<p class="crumbs"><a href="#/">All positions</a></p>'+
+    '<header class="hero small"><h1>Our game on one page</h1><p class="lede">Read it before the game. It is the whole team plan.</p></header>'+
+    '<section class="tsec"><h2 class="step">The four rules</h2><ol class="rules4">'+RULES.map(function(r){return '<li><b>'+h(r[0])+'</b><span>'+h(r[1])+'</span></li>';}).join('')+'</ol></section>'+
+    '<section class="tsec"><h2 class="step">Every moment of the game</h2><dl class="phases">'+PHASES.map(function(r){return '<div><dt>'+h(r[0])+'</dt><dd>'+h(r[1])+'</dd></div>';}).join('')+'</dl></section>'+
+    '<section class="tsec"><h2 class="step">Read them</h2><p class="readthem">Watch for the first 10 minutes. Then tell each other what you have seen.</p></section>'+
+    '<div class="checks"><section class="tsec"><h2 class="step">Before kick-off</h2><ul class="ticks">'+ticks(BEFORE,'b')+'</ul></section>'+
+    '<section class="tsec"><h2 class="step">At half-time</h2><ul class="ticks">'+ticks(HALF,'h')+'</ul></section></div>';
+}
+
+/* ---------- all seven cards, for printing ---------- */
+function printPage(){
+  app.innerHTML='<div class="noprint"><p class="crumbs"><a href="#/">All positions</a></p><header class="hero small"><h1>All seven cards</h1><p class="lede">One sheet of A4, landscape. Print it, cut it up, hand them out.</p></header>'+
+    '<button type="button" class="nextb printb">Print the cards</button></div>'+
+    '<div class="sheet">'+ORDER.map(function(k){return cardHTML(k,false);}).join('')+
+    '<article class="pcard pc-team"><header class="pc-head"><span class="pc-code">11</span><div><h2 class="pc-name">The team</h2><p class="pc-job">Four rules, every game.</p></div></header><ol class="rules4">'+RULES.map(function(r){return '<li><b>'+h(r[0])+'</b><span>'+h(r[1])+'</span></li>';}).join('')+'</ol><p class="pc-never"><b>Half-time</b> Where is the space? Who is free? What is hurting us?</p></article></div>';
+  app.querySelector('.printb').addEventListener('click',function(){window.print();});
 }
 
 /* ---------- the challenge ---------- */
@@ -452,8 +553,9 @@ function quiz(k){
 function route(){
   if(live){live.stop();live=null;}
   var m=/^#\/(p|q)\/(\w+)/.exec(location.hash);
-  if(m&&m[1]==='p')posPage(m[2]);else if(m&&m[1]==='q')quiz(m[2]);else home();
-  var h1=app.querySelector('h1,h2');document.title=(h1&&m?h1.textContent+' · ':'')+'Your game · Playing connected';
+  if(m&&m[1]==='p')posPage(m[2]);else if(m&&m[1]==='q')quiz(m[2]);else if(location.hash==='#/team')teamPage();else if(location.hash==='#/print')printPage();else home();
+  document.body.classList.toggle('printing',location.hash==='#/print');
+  var h1=app.querySelector('h1,h2');document.title=(h1&&(m||location.hash.length>2)?h1.textContent+' · ':'')+'Your game · Playing connected';
   top();
 }
 window.addEventListener('hashchange',route);route();

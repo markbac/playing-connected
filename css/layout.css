@@ -113,3 +113,12 @@ svg .pl[tabindex]:focus-visible .dot{stroke:#fff;stroke-width:4}
 .calls th{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .calls td:first-child{font:700 20px/1.2 var(--display);text-transform:uppercase;white-space:nowrap}
 .calls tr:last-child td{border-bottom:0}
+.phases{margin:0 0 16px;max-width:860px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.phases div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.phases div:last-child{border-bottom:0}
+.phases dt{font:700 21px/1.15 var(--display);text-transform:uppercase;color:var(--brand)}
+.phases dd{margin:0}
+.summary-links{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.summary-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;text-decoration:none}
+.summary-links a:hover{border-color:var(--brand)}
+@media (max-width:560px){.phases div{grid-template-columns:1fr;gap:2px;padding:11px 14px}}

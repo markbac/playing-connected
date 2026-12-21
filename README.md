@@ -24,3 +24,5 @@ Plain static site: open `index.html` in a browser, or serve the folder with any 
 ### Added in December 2026
 
 Triangles, pressing as a team, the fast counter-attack, recovery runs, our corners, their corners, defending crosses, and throw-in movement (including a "standing still" version). Text sections on dribble, pass or carry, which way to show an attacker, talking to each other (a calls table on Habits), reading the opposition, and free kicks. The player page has 56 position-specific questions, at least 6 per position.
+
+The player page also has a card for each position (job, three things with the ball, three without, calls to make and listen for, partner, and one "never"), with links to the animations that show each point. `#/team` is the whole plan on one page with the match-day checklist, and `#/print` lays out all seven cards plus the team rules on one landscape A4 sheet. The coach's Start here tab opens with the same one-page summary.
