@@ -86,7 +86,7 @@ var CARD={
 };
 
 /* ---------- the team on one page ---------- */
-var RULES=[['Stay connected','About 15 yards between our lines. Wide with the ball, narrow and compact without it.'],
+var RULES=[['Stay connected','About 15 yards between our lines. Wide with the ball, narrow and compact without it. When the ball moves, we all move.'],
   ['Delay first, win it second','Slow them down and wait for help. Winning it is the bonus.'],
   ['Scan before you receive','Know what is around you before the ball arrives.'],
   ['Keep it when in doubt','Safe in our half. Take people on in theirs.']];
@@ -375,6 +375,11 @@ var Q=[
   set:'The holding midfielder has switched it to our left back. You are the winger on that side.',
   c:[{t:'Stay high on the touchline',w:'Then the full back has no angle to you, and their winger closes him down.'},
      {t:'Drop a few yards to make the triangle',ok:1,m:'hub',w:'Full back, holding midfielder and you: a triangle, and you got it facing forward.'}]}
+ ,{id:'wideover',scene:'fbw',show:'over',at:.18,you:'LM',pos:['wide'],
+  set:'You are the winger with the ball. Their right back has stepped up to you, and your left back is behind you, ready to go round the outside.',
+  c:[{t:'Dribble inside, take their right back with you, then slip it down the line for the overlap',ok:1,m:'over',w:'He followed you inside, so the space down the line was empty for your full back. Two of us against one.'},
+     {t:'Turn and try to beat him down the line yourself',w:'You run into him and the space your full back wanted. Use the overlap: let your movement drag him away.'},
+     {t:'Wait wide until your full back has run past you',w:'Standing still lets their right back pick up the runner. Carry it inside first, so he has to follow you.'}]}
  ,{id:'wideslide',scene:'slide',show:'slide',at:.02,you:'RM',pos:['wide'],
   set:'They have the ball out on our left. You are our right winger, on the far side.',
   c:[{t:'Stay wide, next to their winger',m:'stay',w:'Then there is a big hole in the middle of our midfield, and nobody to stop the pass through it.'},
@@ -405,8 +410,10 @@ function Mini(svg,cfg,onNote){
   function cur(a){var p=at(a,mode,t);if(from&&from[a.id]&&blend<1){var u=blend*blend*(3-2*blend);p=[lerp(from[a.id][0],p[0],u),lerp(from[a.id][1],p[1],u)];}return p;}
   function render(){
     var m=cfg.modes[mode],me=null;
-    acts.forEach(function(a){var p=cur(a);put(a.g,p[0],p[1]);if(a.id===youId)me=p;});
-    if(me){put(ring,me[0],me[1]);put(tag,me[0],me[1]);ring.setAttribute('opacity',1);tag.setAttribute('opacity',1);}
+    var ps=[];acts.forEach(function(a){var p=cur(a);put(a.g,p[0],p[1]);if(a.id===youId)me=p;else if(a.kind!=='ball')ps.push(p);});
+    /* the YOU tag sits above the player, unless someone is standing there: then below */
+    var dy=0;if(me&&ps.some(function(p){return Math.abs(p[0]-me[0])<30&&p[1]<me[1]-6&&p[1]>me[1]-46;}))dy=52;
+    if(me){put(ring,me[0],me[1]);put(tag,me[0],me[1]+dy);ring.setAttribute('opacity',1);tag.setAttribute('opacity',1);}
     else{ring.setAttribute('opacity',0);tag.setAttribute('opacity',0);}
     var pts=[];
     if(moving&&blend>=1)for(var i=Math.round(t0*100);i<=Math.round(t*100);i++){var q=posAt(m.keys,'ball',i/100);if(q)pts.push(q[0].toFixed(1)+','+q[1].toFixed(1));}
