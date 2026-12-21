@@ -95,6 +95,18 @@ var PHASES=[['We have it','Get wide and spread out, so the gaps open, and give t
   ['They have it','Get narrow and compact, and slide across with the ball. Back four in one line. Delay, show them outside, press together on a trigger. Never follow a striker back on your own.'],
   ['We win it','Look forward first. If the fast break is on, go. If it is not, keep it.'],
   ['Set pieces','Arrive late on our corners. Goal-side and touch-tight on theirs. The holding midfielder and a full back stay back. Move before every throw.']];
+var DRILLS={gk:[['d-corner','Set-piece rounds'],['d-line','Hold the line']],
+  cb:[['d-line','Hold the line'],['d-recover','Recovery race'],['d-hub','Through the hub']],
+  fb:[['d-over','Round or inside'],['d-slide','Slide as one'],['d-recover','Recovery race']],
+  dm:[['r-dm','Rondo with a hub'],['d-hub','Through the hub'],['d-six','Six-second game']],
+  cm:[['r-5v2','5v2 rondo'],['d-six','Six-second game'],['d-wide','Wide, then narrow']],
+  wide:[['d-over','Round or inside'],['d-press','Press on the trigger'],['d-slide','Slide as one']],
+  st:[['d-pair','Two strikers, one partnership','Strike partnership'],['d-press','Press on the trigger','Trigger press'],['d-six','Six-second game']]};
+var CALLS=[['Man on','Pressure is coming. Keep it simple.'],['Time','No pressure. Take a touch and look up.'],['Turn','You have space to turn.'],
+  ['Hold','Keep it until support arrives.'],['Keeper\'s','The keeper is coming for it. Get out of the way.'],['Away','Clear it. Height and distance.'],
+  ['Step','The back line moves up together.'],['Drop','The back line drops a few yards together.'],['Show him left / right','Which way to send their player.'],
+  ['Switch','Play it to the other side.'],['Mine / Leave','Who goes for a loose ball.'],['Round / Inside','Which side the full back is running past the winger.'],
+  ['Near post / Far post','The keeper tells you which post he wants you on.'],['Next ball','Forget the mistake, get on with the game.']];
 var BEFORE=['Read your card: your job, your partner, your calls.','Talk from the first touch of the warm-up.','First 10 minutes: keep it simple and watch them.','Their shape. Their quickest and biggest striker. Their best player. Which foot their winger uses.','After 10 minutes, tell a teammate one thing you have seen.'];
 var HALF=['Where is the space?','Who is free?','What is hurting us?','One change, not five. Then next ball.'];
 
@@ -474,11 +486,13 @@ function cardHTML(k,linked){
   var chips=function(a){return a.map(function(x){var m=/^(.*?)(:\s.*)?$/.exec(x);return '<li><b>'+h(m[1])+'</b>'+(m[2]?'<span>'+h(m[2].replace(/^:\s*/,''))+'</span>':'')+'</li>';}).join('');};
   return '<article class="pcard" aria-label="'+h(p.name)+' card">'+
     '<header class="pc-head"><span class="pc-code">'+p.code+'</span><div><'+(linked?'h1':'h2')+' class="pc-name">'+h(p.name)+'</'+(linked?'h1':'h2')+'><p class="pc-job">'+h(p.tag)+'</p><p class="pc-exh">Watch: '+h(c.ex[0])+'</p></div></header>'+
+    '<p class="pc-drh"><b>Practise</b> '+DRILLS[k].map(function(d){return h(d[2]||d[1]);}).join(', ')+'</p>'+
     '<p class="pc-ex"><span>Watch</span> <b>'+h(c.ex[0])+'</b> '+h(c.ex[1])+'</p>'+
     '<section class="pc-sec"><h3>With the ball</h3><ul class="pc-list">'+li(p.on,c.onC)+'</ul></section>'+
     '<section class="pc-sec"><h3>Without it</h3><ul class="pc-list">'+li(p.off,c.offC)+'</ul></section>'+
     '<section class="pc-sec pc-calls"><h3>Your calls</h3><div class="pc-two"><div><p class="pc-k">You say</p><ul class="calls">'+chips(c.say)+'</ul></div><div><p class="pc-k">Listen for</p><ul class="calls hear">'+chips(c.hear)+'</ul></div></div></section>'+
     '<section class="pc-sec pc-mate"><h3>Your partner</h3><p>'+h(p.mate)+'</p></section>'+
+    '<p class="pc-dr"><b>Practise</b> '+DRILLS[k].map(function(d){return linked?'<a href="./#'+d[0]+'">'+h(d[1])+'</a>':h(d[1]);}).join(' · ')+'</p>'+
     '<p class="pc-never"><b>Never</b> '+h(c.never.replace(/^Never\s/,'').replace(/^./,function(x){return x;}))+'</p>'+
   '</article>';
 }
@@ -516,6 +530,7 @@ function teamPage(){
     '<header class="hero small"><h1>Our game on one page</h1><p class="lede">Read it before the game. It is the whole team plan.</p></header>'+
     '<section class="tsec"><h2 class="step">The four rules</h2><ol class="rules4">'+RULES.map(function(r){return '<li><b>'+h(r[0])+'</b><span>'+h(r[1])+'</span></li>';}).join('')+'</ol></section>'+
     '<section class="tsec"><h2 class="step">Every moment of the game</h2><dl class="phases">'+PHASES.map(function(r){return '<div><dt>'+h(r[0])+'</dt><dd>'+h(r[1])+'</dd></div>';}).join('')+'</dl></section>'+
+    '<section class="tsec"><h2 class="step">Our shouts</h2><p class="readthem">Same words every time. Name first: "Sam, man on."</p><dl class="phases shouts">'+CALLS.map(function(r){return '<div><dt>'+h(r[0])+'</dt><dd>'+h(r[1])+'</dd></div>';}).join('')+'</dl></section>'+
     '<section class="tsec"><h2 class="step">Read them</h2><p class="readthem">Watch for the first 10 minutes. Then tell each other what you have seen.</p></section>'+
     '<div class="checks"><section class="tsec"><h2 class="step">Before kick-off</h2><ul class="ticks">'+ticks(BEFORE,'b')+'</ul></section>'+
     '<section class="tsec"><h2 class="step">At half-time</h2><ul class="ticks">'+ticks(HALF,'h')+'</ul></section></div>';

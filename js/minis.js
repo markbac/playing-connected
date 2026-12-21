@@ -66,7 +66,7 @@ var M={
   dline:{goalB:true,n:[[120,14,'P']],them:[[64,52],[120,48],[178,54]],
     line:[[20,74,220,74,'dash']],us:[[44,76,'LB'],[96,78,'CB'],[146,78,'CB'],[196,76,'RB']],
     run:[[96,86,96,96,96,98],[146,86,146,96,146,98]],
-    txt:[[232,96,'Up! Hold! Drop!','end'],[12,28,'one voice runs the line','start']]},
+    txt:[[232,96,'Step! Drop!','end'],[12,28,'one voice runs the line','start']]},
   dsix:{line:[[0,75,240,75,'solid']],them:[[70,58],[150,52],[190,90],[60,110]],
     us:[[120,96,''],[100,42,'ST'],[176,30,'ST'],[40,70,'LM'],[210,64,'RM']],ball:[126,98],pass:[[124,90,104,50],[108,40,168,30]],
     run:[[40,70,30,40,52,20],[210,64,220,40,206,22]],txt:[[8,130,'win it: score in 6 passes','start'],[8,144,'lose it: win it back in 6 seconds','start']]},
