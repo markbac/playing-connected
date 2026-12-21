@@ -590,3 +590,110 @@ scene('curve',{
         {t:.82,ST2:[236,72],ball:[234,70],g:[218,58],c2:[250,100],note:'He is facing goal, and their defenders have to turn and chase.'},
         {t:1,ball:[194,24],note:'Goal. Curve the run to stay onside. Angle the ball into space ahead of him.'}]}
   }});
+
+/* ---------- 19. Triangles: let the ball do the work ---------- */
+var TR_O={g:[210,48],rb:[95,150],c1:[165,135],c2:[250,135],lb:[325,150],rm:[100,232],m1:[175,225],m2:[250,238],lm:[318,250],s1:[190,320],s2:[268,330]};
+var TR_U={GK:[210,478],CBL:[160,395],CBR:[262,395],LB:[70,340],RB:[340,345],DM:[205,345],CM:[255,285],LM:[60,220],RM:[352,225],ST1:[180,175],ST2:[255,172],ball:[255,298]};
+var TR_NOTE='Our central midfielder has it on the right. Three of them are coming to close him down.';
+scene('tri',{
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat(UACT()),
+  modes:{
+    dribble:{label:'Dribble through them',dur:8000,
+      keys:[
+        S(S(TR_O,TR_U),{t:0,note:TR_NOTE}),
+        {t:.22,CM:[258,264],ball:[258,252],m2:[255,236],lm:[300,250],s2:[266,302],note:'He puts his head down and tries to dribble through.'},
+        {t:.42,CM:[260,254],ball:[260,246],m2:[260,226],lm:[284,248],s2:[262,282],note:'Three of them close in. He is running, but they are running faster.'},
+        {t:.58,ball:[252,232],m2:[252,228],note:'Tackled.'},
+        {t:.8,ball:[192,312],s1:[192,316],note:'They win it and play it straight into their striker.'},
+        {t:1,ball:[178,364],s1:[176,360],note:'Now they are running at our back four. No player can run faster than a pass.'}]},
+    tri:{label:'One or two touches in a triangle',dur:9000,
+      links:[{a:'CM',b:'RB',c:'ok',t0:0,t1:.5},{a:'RB',b:'RM',c:'ok',t0:0,t1:.5},{a:'RM',b:'CM',c:'ok',t0:0,t1:.6}],
+      keys:[
+        S(S(TR_O,TR_U),{t:0,note:TR_NOTE}),
+        {t:.15,ball:[338,332],CM:[245,268],lm:[330,296],note:'Out to the right back. The central midfielder moves straight away to make the triangle.'},
+        {t:.3,ball:[346,262],RM:[346,258],m2:[288,246],lm:[336,282],note:'One touch, up to the winger, who has dropped to make the angle.'},
+        {t:.45,ball:[240,262],CM:[240,262],note:'One touch, back inside. Their press has gone to where the ball was, not where it is.'},
+        {t:.6,ball:[250,202],ST2:[250,198],c2:[250,165],note:'Now forward, into the striker, who has dropped off.'},
+        {t:.78,ball:[356,162],RM:[356,164],lm:[340,268],note:'One touch, round the corner, for the winger running down the line.'},
+        {t:1,RM:[352,112],ball:[350,108],lb:[326,140],note:'Five passes in about six seconds. Nobody ran more than ten yards, and their press is behind the ball.'}]}
+  }});
+
+/* ---------- 20. Pressing as a team ---------- */
+var PS_O={g:[210,48],c1:[160,120],c2:[260,120],rb:[85,152],lb:[335,152],m1:[180,200],m2:[245,206],rm:[95,226],lm:[325,232],s1:[185,300],s2:[255,305],ball:[260,134]};
+var PS_U={GK:[210,478],CBL:[165,385],CBR:[260,385],LB:[70,330],RB:[345,330],DM:[215,290],CM:[170,252],LM:[65,215],RM:[352,222],ST1:[185,176],ST2:[245,170]};
+var PS_NOTE='Their centre back has it. We are in their half, and we want to win it back high up the pitch.';
+scene('press',{
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat(UACT()),
+  modes:{
+    alone:{label:'One presses alone',dur:8000,
+      keys:[
+        S(S(PS_O,PS_U),{t:0,note:PS_NOTE}),
+        {t:.22,ST2:[258,148],note:'Our striker sprints straight at him. Nobody else moves.'},
+        {t:.38,ball:[334,166],ST2:[262,140],note:'An easy pass round him, out to their full back.'},
+        {t:.58,ball:[324,244],lb:[338,170],note:'On into their winger. Our team is still standing where it was.'},
+        {t:.82,lm:[322,296],ball:[320,306],RM:[350,236],note:'He turns and runs at our full back.'},
+        {t:1,ball:[258,318],s2:[256,314],note:'One player pressing on his own just gets passed round, and he is out of the game.'}]},
+    together:{label:'Press together on a trigger',dur:10000,
+      keys:[
+        S(S(PS_O,PS_U),{t:0,note:PS_NOTE}),
+        {t:.2,ST2:[238,140],note:'Our striker curves his run, coming from the inside. The pass back into the middle is blocked, so the only pass on is out wide.'},
+        {t:.38,ball:[340,166],lb:[342,162],note:'He plays it out to their full back, by the touchline. That is the trigger.'},
+        {t:.58,ball:[340,170],RM:[334,190],RB:[348,262],lm:[322,236],CM:[266,228],m2:[250,206],DM:[232,256],ST2:[292,140],ST1:[210,140],LM:[124,180],note:'Everyone goes together. The winger curves in from the inside to close him down, the full back steps up on their winger, and the midfield squeezes across.'},
+        {t:.74,ball:[340,228],RB:[340,226],note:'The touchline is on one side and we are on the other. He forces it down the line, and our full back steps in and wins it.'},
+        {t:.88,ball:[266,228],note:'Straight inside.'},
+        {t:1,ball:[214,104],ST1:[214,108],c1:[176,118],note:'And through. Won 40 yards from their goal, with their defence spread out.'}]}
+  }});
+
+/* ---------- 21. The fast counter-attack ---------- */
+var CT_O={g:[210,58],rb:[90,250],c1:[172,232],c2:[250,234],lb:[332,256],rm:[92,330],m1:[180,318],m2:[238,326],lm:[330,332],s1:[178,372],s2:[252,374]};
+var CT_U={GK:[210,478],CBL:[168,408],CBR:[252,408],LB:[68,386],RB:[352,388],DM:[206,342],CM:[150,300],LM:[60,288],RM:[356,292],ST1:[180,264],ST2:[256,260],ball:[222,330]};
+var CT_NOTE='They are attacking with lots of players forward. Their full backs are high up the pitch.';
+scene('counter',{
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat(UACT()),
+  modes:{
+    slow:{label:'Slow it down',dur:8500,
+      keys:[
+        S(S(CT_O,CT_U),{t:0,note:CT_NOTE}),
+        {t:.18,ball:[208,330],DM:[208,338],m2:[236,320],note:'We win it.'},
+        {t:.4,ball:[252,396],ST1:[140,262],ST2:[300,262],note:'He turns and plays it back to the centre back, to be safe.'},
+        {t:.62,ball:[170,396],note:'Across the back. Nobody runs forward.'},
+        {t:.9,c1:[168,140],c2:[250,140],rb:[95,152],lb:[325,154],m1:[180,216],m2:[245,218],rm:[100,232],lm:[320,234],s1:[185,292],s2:[252,294],note:'By the time we look up, eight of them are back behind the ball.'},
+        {t:1,note:'The chance has gone. Six seconds, six players forward, into their half in six passes or fewer.'}]},
+    fast:{label:'Go forward fast',dur:10000,
+      links:[{a:'ST1',b:'RM',c:'ok',t0:.3,t1:.46}],
+      keys:[
+        S(S(CT_O,CT_U),{t:0,note:CT_NOTE}),
+        {t:.18,ball:[208,330],DM:[208,338],m2:[236,320],note:'We win it. First look: forward.'},
+        {t:.32,ball:[186,280],ST1:[186,278],RM:[362,250],ST2:[240,226],LM:[50,240],note:'Straight into the striker, who has dropped to take it. The winger is already sprinting.'},
+        {t:.46,ball:[362,206],RM:[362,206],c2:[270,196],c1:[176,192],lb:[332,236],note:'One touch, into the space their full back has left.'},
+        {t:.68,RM:[356,76],ball:[354,74],ST2:[236,104],LM:[112,118],ST1:[200,170],CM:[176,222],c2:[258,92],c1:[190,96],lb:[338,170],g:[222,60],note:'He runs with it into space, all the way to the byline. Four of us arrive against two.'},
+        {t:.82,ball:[236,100],note:'Cut back, behind their defenders, to the striker arriving.'},
+        {t:1,ball:[208,24],note:'Goal, about ten seconds after we won it. Look forward, run into space, and arrive in numbers.'}]}
+  }});
+
+/* ---------- 22. Recovery runs ---------- */
+var RC={A:[300,112],R:[180,110],S:[205,215],CM:[205,50],LB:[92,292],CBL:[175,300],CBR:[245,300],RB:[322,292],GK:[200,402],ball:[300,126]};
+var RC_NOTE='We lost it high up the pitch. Their winger is running at us, their midfielder is making a run, and our central midfielder (CM) is behind the play.';
+scene('recover',{
+  pitch:{W:400,H:460,x0:30,x1:370,y0:10,y1:420,openTop:true,box:{bw:190,bh:100,sw:90,sh:32,gw:44}},
+  actors:OA('A:LM R:CM S:ST').concat([{id:'GK',kind:'team',l:'GK'},{id:'LB',kind:'team',l:'LB'},{id:'CBL',kind:'team',l:'CB'},{id:'CBR',kind:'team',l:'CB'},{id:'RB',kind:'team',l:'RB'},{id:'CM',kind:'team',l:'CM'},{id:'ball',kind:'ball'}]),
+  modes:{
+    chase:{label:'Chase the ball',dur:8500,
+      keys:[
+        S(RC,{t:0,note:RC_NOTE}),
+        {t:.3,A:[304,186],ball:[304,200],CM:[284,132],R:[186,190],note:'Our midfielder chases the ball, from behind.'},
+        {t:.55,A:[308,252],ball:[308,266],CM:[296,206],RB:[322,270],R:[192,262],S:[214,282],CBL:[168,304],CBR:[232,306],note:'He never catches it. Their midfielder runs through the middle, and nobody is with him.'},
+        {t:.75,ball:[192,330],R:[192,326],CM:[290,226],note:'Pass inside. He is free.'},
+        {t:1,ball:[186,426],GK:[214,398],note:'Goal. Chasing the ball from behind never stops it.'}]},
+    recover:{label:'Recover goal-side',dur:9000,
+      keys:[
+        S(RC,{t:0,note:RC_NOTE}),
+        {t:.3,A:[304,186],ball:[304,200],CM:[214,150],R:[186,190],note:'Our midfielder sprints back towards our own goal, not towards the ball.'},
+        {t:.55,A:[308,252],ball:[308,266],CM:[206,250],RB:[322,270],R:[188,232],S:[240,270],CBL:[168,306],CBR:[236,306],note:'He is goal-side of their runner now: between him and our goal.'},
+        {t:.75,A:[318,298],ball:[318,310],R:[196,298],CM:[204,318],RB:[294,312],note:'Their winger has no pass inside. Our right back shows him down the line.'},
+        {t:.88,ball:[212,320],note:'He crosses it anyway. Our midfielder is there first.'},
+        {t:1,ball:[260,206],note:'Cleared. Run to the goal, not the ball. Get goal-side first, then mark.'}]}
+  }});

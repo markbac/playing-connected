@@ -210,6 +210,47 @@ var Q=[
   set:'Their goal kick. You are a striker, standing in our half.',
   c:[{t:'Stay here, ready for the counter',m:'deep',w:'Their centre backs had all the time in the world, and the team behind you could not push up.'},
      {t:'Push up and stand right on their centre backs',ok:1,m:'squeeze',w:'You pushed the whole team up with you, and we won the second ball high up.'}]}
+ /* ---- batch 2: triangles, pressing, counter, recovery ---- */
+ ,{id:'cmtri',scene:'tri',show:'tri',you:'CM',pos:['cm'],
+  set:'You have it on the right. Three of them are coming to close you down.',
+  c:[{t:'Put your head down and dribble through them',m:'dribble',w:'Three of them, one of you. You cannot run faster than a pass.'},
+     {t:'Pass it into the triangle, then move for the return',ok:1,m:'tri',w:'The ball did the work. Their press ended up behind it.'},
+     {t:'Shield it and wait for help',w:'Help is not coming while you stand still. Pass and move.'}]}
+ ,{id:'fbtri',scene:'tri',show:'tri',at:.15,you:'RB',pos:['fb'],
+  set:'You are the right back. The central midfielder has played it out to you and their winger is closing you down.',
+  c:[{t:'Take a touch and look up',w:'By then he is on you. One touch on, while the pass is open.'},
+     {t:'One touch, up to our winger',ok:1,m:'tri',w:'One touch, and the ball kept moving round the triangle faster than they could run.'}]}
+ ,{id:'stpress',scene:'press',show:'together',you:'ST2',pos:['st'],
+  set:'Their centre back has it. You are the nearest striker.',
+  c:[{t:'Sprint straight at him',m:'alone',w:'One pass round you and you are out of the game.'},
+     {t:'Curve your run, so the only pass is out wide',ok:1,m:'together',w:'You blocked the pass inside, so it went wide, which is where the team was ready to press.'},
+     {t:'Stand off and wait',w:'Then he has all day. Curve your run to send the ball where we want it.'}]}
+ ,{id:'widepress',scene:'press',show:'together',at:.38,you:'RM',pos:['wide'],
+  set:'The ball has gone out to their full back, by the touchline. That is our trigger.',
+  c:[{t:'Stay with their winger',w:'Then their full back has all day. The team is going with you, so go.'},
+     {t:'Press him, curving in to block the pass inside',ok:1,m:'together',w:'The touchline on one side and you on the other. He had nowhere to go.'},
+     {t:'Sprint straight at him',w:'Straight in, and he plays it inside you. Curve your run to shut the inside.'}]}
+ ,{id:'fbpress',scene:'press',show:'together',at:.38,you:'RB',pos:['fb'],
+  set:'Their full back has it by the touchline, and our winger is going to press him.',
+  c:[{t:'Stay back in line with the centre backs',w:'Then the pass down the line to their winger is free, and the press is broken.'},
+     {t:'Step up tight on their winger',ok:1,m:'together',w:'You took away the pass down the line and won it when he forced it.'}]}
+ ,{id:'dmcounter',scene:'counter',show:'fast',at:.18,you:'DM',pos:['dm'],
+  set:'You have just won it. They have lots of players forward and their full backs are high.',
+  c:[{t:'Play it back to the centre back, to be safe',m:'slow',w:'Safe, but eight of them got back behind the ball. The chance was gone.'},
+     {t:'Look forward first: into the striker who has dropped',ok:1,m:'fast',w:'First look forward. We scored about ten seconds after you won it.'}]}
+ ,{id:'widecounter',scene:'counter',show:'fast',at:.18,you:'RM',pos:['wide'],
+  set:'We have just won it in our half. Their full back is way up the pitch.',
+  c:[{t:'Stay where you are and wait for the ball',w:'By the time it reaches you, he is back. Go now.'},
+     {t:'Sprint into the space behind their full back',ok:1,m:'fast',w:'You were already running when the ball came, and the space was yours.'}]}
+ ,{id:'stcounter',scene:'counter',show:'fast',at:.18,you:'ST1',pos:['st'],
+  set:'We have just won it in our half. You are a striker, near halfway.',
+  c:[{t:'Drop to give the first pass forward',ok:1,m:'fast',w:'You gave him a forward pass straight away, then set the winger free.'},
+     {t:'Stay on their last defender and wait',w:'Then the first pass forward is not on, and they have time to get back.'}]}
+ ,{id:'cmrecover',scene:'recover',show:'recover',you:'CM',pos:['cm'],
+  set:'We have lost it high up the pitch. You are behind the play, and their midfielder is running through the middle.',
+  c:[{t:'Chase the player with the ball',m:'chase',w:'You never caught him, and their runner was free in the middle.'},
+     {t:'Sprint back towards our goal, inside their runner',ok:1,m:'recover',w:'You got goal-side first, so their winger had no pass inside.'}]}
+
 ];
 
 /* ---------- a small player for one scene ---------- */
