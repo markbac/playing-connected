@@ -251,6 +251,62 @@ var Q=[
   c:[{t:'Chase the player with the ball',m:'chase',w:'You never caught him, and their runner was free in the middle.'},
      {t:'Sprint back towards our goal, inside their runner',ok:1,m:'recover',w:'You got goal-side first, so their winger had no pass inside.'}]}
 
+ /* ---- batch 3: corners, crosses, throws ---- */
+ ,{id:'gkcorner',scene:'cornerD',show:'mark',you:'GK',pos:['gk'],
+  set:'Their corner. Our players are drifting into the box.',
+  c:[{t:'Stand on your line and watch the ball',m:'watch',w:'Nobody organised it, so everyone watched the ball and their runner was free.'},
+     {t:'Organise it: zones, markers, one on the edge, and call early',ok:1,m:'mark',w:'Everyone knew their job. Our near-post player won it and we stepped out together.'}]}
+ ,{id:'cbcorner',scene:'cornerD',show:'mark',you:'CBR',pos:['cb'],
+  set:'Their corner. You are marking one of their centre backs, who is good in the air.',
+  c:[{t:'Watch the ball, so you know where it is going',m:'watch',w:'He ran behind you while you watched the ball. Free header.'},
+     {t:'Stay goal-side and touch-tight, and go with his run',ok:1,m:'mark',w:'You stayed between him and the goal, so he never got a clean header.'},
+     {t:'Stand on the goal line',w:'Then he has a free run at the ball. Mark the man, goal-side.'}]}
+ ,{id:'stcorner',scene:'cornerD',show:'mark',you:'ST2',pos:['st'],
+  set:'Their corner. The coach has asked you to stay up the pitch.',
+  c:[{t:'Run back and help defend the box',w:'Then all their defenders can come forward too. Stay up, so two of them have to stay back with you.'},
+     {t:'Stay up near halfway, ready for the clearance',ok:1,m:'mark',w:'Two of their defenders had to stay with you, and you were ready to counter.'}]}
+ ,{id:'cbcornerA',scene:'cornerA',show:'runs',you:'CBL',pos:['cb'],
+  set:'Our corner. You are a centre back, going up to attack it.',
+  c:[{t:'Stand in the six-yard box, ready for it',m:'stand',w:'Standing still, you could not get any height or power, and the keeper caught it.'},
+     {t:'Start outside the six-yard box, then arrive late at pace',ok:1,m:'runs',w:'A runner beats a marker. You arrived at the far post and scored.'}]}
+ ,{id:'stcornerA',scene:'cornerA',show:'runs',you:'ST1',pos:['st'],
+  set:'Our corner from the right. Your job is the near post.',
+  c:[{t:'Get there early and wait',w:'Then your marker is waiting with you. Time it, so you arrive as the ball does.'},
+     {t:'Go as the taker runs up, get across your marker and flick it on',ok:1,m:'runs',w:'You got across him at the near post, and the flick-on found the far post.'}]}
+ ,{id:'cmcornerA',scene:'cornerA',show:'runs',you:'CM',pos:['cm'],
+  set:'Our corner. The big players are going into the box.',
+  c:[{t:'Go into the box as well',w:'Then nobody is on the edge for the clearance or the cut-back.'},
+     {t:'Stay on the edge of the box',ok:1,m:'runs',w:'You were there for the second ball, and stopped any counter at the start.'}]}
+ ,{id:'fbcross',scene:'crossdef',show:'goalside',you:'RB',pos:['fb'],
+  set:'Their winger is about to cross from the other side. You are the far-side full back.',
+  c:[{t:'Watch the winger and the ball',m:'watch',w:'Their far-post runner went behind you while you watched the ball.'},
+     {t:'Tuck in, goal-side of the far-post runner',ok:1,m:'goalside',w:'You were between him and the goal, and you attacked the cross first.'}]}
+ ,{id:'cbcross',scene:'crossdef',show:'goalside',you:'CBL',pos:['cb'],
+  set:'Their winger is about to cross. Their striker is heading for the near post.',
+  c:[{t:'Drift towards the ball to block the cross',m:'watch',w:'You left the middle and their runners went in behind you.'},
+     {t:'Stay goal-side of the near-post runner and attack the ball',ok:1,m:'goalside',w:'Goal-side first, then attack the ball. Nothing got through.'}]}
+ ,{id:'dmcross',scene:'crossdef',show:'goalside',you:'DM',pos:['dm'],
+  set:'Their winger is about to cross. One of their midfielders is arriving at the edge of our box.',
+  c:[{t:'Drop into the six-yard box to help',w:'Then the runner on the edge is free for the cut-back or the clearance.'},
+     {t:'Pick up the runner arriving at the edge',ok:1,m:'goalside',w:'You took the cut-back away, and were there for the second ball.'}]}
+ ,{id:'cmthrow',scene:'throwB',show:'ours',you:'CM',pos:['cm'],
+  set:'Our throw in their half. You are the nearest central midfielder, and a marker is close to you.',
+  c:[{t:'Stand still and wait for the throw',m:'still',w:'Everyone was marked, so the throw was lost.'},
+     {t:'Check away, then come short',ok:1,m:'ours',w:'You made the space before the throw, then set up the give and go.'}]}
+ ,{id:'widethrow',scene:'throwB',show:'ours',you:'RM',pos:['wide'],
+  set:'Our throw in their half. You are the winger on that side, with a marker on you.',
+  c:[{t:'Stay on the touchline and ask for it',m:'still',w:'Your marker stepped in front and won it.'},
+     {t:'Move inside and take your marker with you',ok:1,m:'ours',w:'You opened the line for the full back to run into.'}]}
+ ,{id:'fbthrow',scene:'throwB',show:'ours',you:'RB',pos:['fb'],
+  set:'You are taking a throw in their half. The midfielder has checked away and is coming short.',
+  c:[{t:'Throw it long down the line',w:'Into a crowd, and it is a 50-50 at best. Short to feet keeps it.'},
+     {t:'Throw it to his feet, then step straight back on for the return',ok:1,m:'ours',w:'Give and go from a throw. You were in behind straight away.'}]}
+
+ ,{id:'gkcross',scene:'crossdef',show:'goalside',you:'GK',pos:['gk'],
+  set:'Their winger is crossing towards the far post, beyond the six-yard box, and there is a crowd in front of you.',
+  c:[{t:'Come for it through the crowd',w:'Out of your area, through bodies, for a ball you will not reach first. The goal would be empty.'},
+     {t:'Stay, shout "Away!" early and cover the goal',ok:1,m:'goalside',w:'Your right back knew it was his. He attacked it and cleared it, and you were set if it came back in.'}]}
+
 ];
 
 /* ---------- a small player for one scene ---------- */

@@ -316,11 +316,19 @@ scene('throwB',{
     ours:{label:'Our throw',dur:9000,
       keys:[
         S(S(TB_O,TB_U),{t:0,ball:[388,227],note:'Our throw in their half. Be quick, before they get set, and have two options.'}),
-        {t:.2,CM:[300,254]},
+        {t:.1,CM:[268,290],RM:[324,196]},
+        {t:.2,CM:[300,254],RM:[298,178],lm:[316,160],note:'The midfielder checks away, then comes short. The winger moves inside and takes his marker with him.'},
         {t:.3,ball:[302,252],RB:[372,236],note:'Short to the midfielder, who checked towards the ball. The thrower steps on to the pitch.'},
         {t:.55,ball:[366,184],RB:[365,180],lm:[334,178],ST1:[238,118],ST2:[203,140],note:'One touch back into the full back, who has run beyond him. That is a give and go.'},
         {t:.8,RB:[362,142],ball:[364,146],lb:[314,130],ST1:[232,100],ST2:[205,104],LM:[160,92],CM:[260,200],note:'The full back is in zone 18 with runners already going into the box. Now it is the get-in-the-box demo.'},
         {t:1,ball:[364,146]}]},
+    still:{label:'Everyone stands still',dur:7500,
+      keys:[
+        S(S(TB_O,TB_U),{t:0,ball:[388,227],RM:[348,212],lm:[330,196],m2:[272,244],note:'Our throw in their half. This time nobody moves. Everyone is stood next to a marker.'}),
+        {t:.35,note:'The thrower has nothing. Every option is marked.'},
+        {t:.55,ball:[344,206],note:'He throws it down the line to the winger anyway.'},
+        {t:.7,ball:[332,194],lm:[332,192],note:'Their midfielder steps in front and wins it.'},
+        {t:1,ball:[260,246],m2:[262,250],note:'Lost from our own throw. Move before the throw: check away, then come short.'}]},
     theirs:{label:'Their throw',dur:9000,
       keys:[
         S(S(TBT_O,TBT_U),{t:0,ball:[388,217],note:'Their throw in their half. We press: take away the short options and try to win it high.'}),
@@ -696,4 +704,83 @@ scene('recover',{
         {t:.75,A:[318,298],ball:[318,310],R:[196,298],CM:[204,318],RB:[294,312],note:'Their winger has no pass inside. Our right back shows him down the line.'},
         {t:.88,ball:[212,320],note:'He crosses it anyway. Our midfielder is there first.'},
         {t:1,ball:[260,206],note:'Cleared. Run to the goal, not the ball. Get goal-side first, then mark.'}]}
+  }});
+
+/* ---------- 23. Corners: attacking (their goal at the top) ---------- */
+var CA_P={W:400,H:420,x0:30,x1:370,y0:30,y1:410,goalTop:true,box:{bw:190,bh:100,sw:90,sh:32,gw:44}};
+var CA={g:[200,42],d1:[244,100],d2:[204,110],d3:[164,102],d4:[234,56],d5:[174,150],d6:[306,62],s1:[200,340],
+  RM:[366,34],ST1:[226,128],CBR:[190,134],CBL:[150,128],ST2:[326,74],CM:[208,172],LM:[120,112],DM:[200,300],LB:[90,320],RB:[312,320],ball:[362,36]};
+scene('cornerA',{
+  pitch:CA_P,
+  actors:OA('g:GK d1:CB d2:CB d3:FB d4:CM d5:CM d6:FB s1:ST').concat([{id:'RM',kind:'team',l:'RM'},{id:'ST1',kind:'team',l:'ST'},{id:'ST2',kind:'team',l:'ST'},{id:'CBL',kind:'team',l:'CB'},{id:'CBR',kind:'team',l:'CB'},{id:'CM',kind:'team',l:'CM'},{id:'LM',kind:'team',l:'LM'},{id:'DM',kind:'team',l:'DM'},{id:'LB',kind:'team',l:'LB'},{id:'RB',kind:'team',l:'RB'},{id:'ball',kind:'ball'}]),
+  modes:{
+    stand:{label:'Stand and wait',dur:8000,
+      keys:[
+        S(CA,{t:0,ST1:[236,66],CBR:[204,76],CBL:[170,66],LM:[138,84],d1:[248,48],d2:[216,96],d3:[164,46],d4:[134,62],g:[200,40],note:'Our corner. Our tall players walk into the six-yard box and stand there, with their markers right next to them.'}),
+        {t:.35,note:'Nobody moves. The defenders just watch the ball and stand in the way.'},
+        {t:.6,ball:[204,52],g:[204,46],note:'The ball comes in. Standing still, nobody can get any height or power.'},
+        {t:.72,ball:[204,50],note:'Their keeper comes and catches it.'},
+        {t:1,ball:[130,250],note:'He throws it out and they break, with our centre backs still in their box.'}]},
+    runs:{label:'Arrive late',dur:9500,
+      keys:[
+        S(CA,{t:0,note:'Our corner. Runners start outside the six-yard box, at the edge of the area. One goes short. Our holding midfielder and both full backs stay back as the safety net.'}),
+        {t:.3,note:'The taker raises his arm. Nobody moves yet.'},
+        {t:.42,ball:[362,36],ST1:[226,128],CBR:[190,134],CBL:[150,128],LM:[120,112],CM:[208,172],d1:[244,100],d2:[204,110],d3:[164,102],d4:[234,56],note:'As he runs up, they go. Full pace, at different times.'},
+        {t:.58,ball:[230,70],ST1:[228,72],d1:[252,94],d4:[222,50],CBR:[196,92],d2:[216,104],CBL:[146,72],d3:[176,90],LM:[118,80],CM:[208,150],note:'Near post: our striker gets across his marker and flicks it on. The penalty spot and far post are filled behind him, and the midfielder holds the edge.'},
+        {t:.72,ball:[162,62],CBL:[160,64],note:'The flick goes across to the far post, where our centre back arrives.'},
+        {t:.82,ball:[172,26],g:[196,44],note:'Header, goal.'},
+        {t:1,note:'Start outside the six-yard box and arrive late, at pace. A runner beats a marker. Someone standing still never does.'}]}
+  }});
+
+/* ---------- 24. Corners: defending (our goal at the bottom) ---------- */
+var CD_P={W:400,H:460,x0:30,x1:370,y0:10,y1:420,openTop:true,box:{bw:190,bh:100,sw:90,sh:32,gw:44}};
+var CD={K:[368,418],A1:[250,318],A2:[204,312],A3:[160,322],A4:[124,316],A5:[210,276],A6:[338,394],
+  GK:[196,412],LM:[238,396],ST1:[196,392],DM:[250,340],CBR:[204,334],CBL:[160,344],LB:[124,338],RB:[318,402],CM:[214,298],RM:[120,270],ST2:[200,160],ball:[364,416]};
+var CD_NOTE='Their corner. Two of us guard the near post and the front of the six-yard box. The rest pick up a runner, goal-side. One waits on the edge, and one striker stays up.';
+scene('cornerD',{
+  pitch:CD_P,
+  actors:OA('K:LM A1:CB A2:CB A3:ST A4:ST A5:CM A6:FB').concat([{id:'GK',kind:'team',l:'GK'},{id:'LM',kind:'team',l:'LM'},{id:'ST1',kind:'team',l:'ST'},{id:'CBL',kind:'team',l:'CB'},{id:'CBR',kind:'team',l:'CB'},{id:'DM',kind:'team',l:'DM'},{id:'LB',kind:'team',l:'LB'},{id:'RB',kind:'team',l:'RB'},{id:'CM',kind:'team',l:'CM'},{id:'RM',kind:'team',l:'RM'},{id:'ST2',kind:'team',l:'ST'},{id:'ball',kind:'ball'}]),
+  modes:{
+    watch:{label:'Watch the ball',dur:8000,
+      keys:[
+        S(CD,{t:0,note:CD_NOTE}),
+        {t:.3,CBR:[242,354],DM:[278,346],CBL:[210,352],A1:[250,318],A2:[204,312],A3:[160,322],note:'As the ball is kicked, our markers turn to watch it and drift towards the near post.'},
+        {t:.5,A2:[172,370],A3:[146,360],A1:[250,330],note:'Their runners go behind them, into the space we left.'},
+        {t:.66,ball:[176,366],note:'The ball goes over the near post to the free runner.'},
+        {t:.8,ball:[186,426],GK:[214,410],note:'Free header. Goal.'},
+        {t:1,note:'Nobody was marking a runner when it mattered. Watching the ball is how goals from corners happen.'}]},
+    mark:{label:'Mark, attack it, step out',dur:9500,
+      keys:[
+        S(CD,{t:0,note:CD_NOTE}),
+        {t:.3,note:'Each marker is goal-side of his runner and touch-tight, able to see the man and the ball.'},
+        {t:.5,A1:[238,350],DM:[236,372],A2:[198,346],CBR:[196,368],A3:[158,352],CBL:[158,374],note:'They make their runs. Our markers go with them, staying between the runner and the goal.'},
+        {t:.64,ball:[238,392],note:'The ball comes in. Our near-post player attacks it first.'},
+        {t:.8,ball:[330,250],LB:[124,338],CBL:[158,374],ST1:[196,392],CBR:[196,368],DM:[236,372],LM:[238,396],RB:[318,402],CM:[236,296],RM:[120,270],A1:[238,350],A2:[198,346],A3:[158,352],note:'Headed away: high, wide and far.'},
+        {t:1,LB:[100,320],CBL:[156,318],ST1:[192,318],CBR:[228,318],DM:[264,318],LM:[300,320],RB:[330,330],CM:[232,262],RM:[150,258],A1:[250,300],A2:[196,296],A3:[150,300],ball:[334,246],note:'Then the whole team steps out together, to push them away from our goal. Our striker up the pitch is ready for the counter.'}]}
+  }});
+
+/* ---------- 25. Defending crosses ---------- */
+var CR={W:[68,300],R1:[214,268],R2:[276,276],R3:[204,214],ball:[74,308],
+  GK:[204,402],LB:[96,304],CBL:[186,318],CBR:[236,322],RB:[296,318],DM:[212,250]};
+var CR_NOTE='Their winger is wide on our left, about to cross. They have runners heading for the near post, the far post and the edge of the box.';
+scene('crossdef',{
+  pitch:{W:400,H:460,x0:30,x1:370,y0:10,y1:420,openTop:true,box:{bw:190,bh:100,sw:90,sh:32,gw:44}},
+  actors:OA('W:RM R1:ST R2:ST R3:CM').concat([{id:'GK',kind:'team',l:'GK'},{id:'LB',kind:'team',l:'LB'},{id:'CBL',kind:'team',l:'CB'},{id:'CBR',kind:'team',l:'CB'},{id:'RB',kind:'team',l:'RB'},{id:'DM',kind:'team',l:'DM'},{id:'ball',kind:'ball'}]),
+  modes:{
+    watch:{label:'Watch the ball',dur:8000,
+      keys:[
+        S(CR,{t:0,note:CR_NOTE}),
+        {t:.3,W:[72,346],ball:[76,354],LB:[96,340],CBL:[160,348],CBR:[206,356],RB:[256,350],DM:[184,296],note:'Our defenders turn to watch the ball and drift towards it. Our right back is looking at the winger, not his runner.'},
+        {t:.5,R1:[176,382],R2:[290,366],R3:[234,296],note:'Their far-post runner goes behind our right back.'},
+        {t:.68,ball:[288,370],note:'The cross goes over everyone to the far post.'},
+        {t:.82,ball:[214,426],GK:[188,404],note:'Free header. Goal.'},
+        {t:1,note:'Everyone watched the ball. Nobody watched a runner.'}]},
+    goalside:{label:'Goal-side and attack it',dur:9000,
+      keys:[
+        S(CR,{t:0,note:CR_NOTE}),
+        {t:.3,W:[72,346],ball:[76,354],LB:[96,340],CBL:[188,350],CBR:[234,352],RB:[284,348],DM:[206,280],GK:[196,398],note:'Our defenders get goal-side of a runner, between him and the goal, and stand so they can see the man and the ball.'},
+        {t:.5,R1:[204,346],R2:[286,334],R3:[210,262],CBL:[198,364],RB:[284,360],DM:[208,290],note:'Their runners arrive. Our right back is already between his runner and the goal.'},
+        {t:.68,ball:[286,354],RB:[286,356],note:'The cross comes to the far post. Our right back attacks it first.'},
+        {t:.86,ball:[372,250],note:'Headed away: high, wide and far. Out of play is fine.'},
+        {t:1,LB:[100,312],CBL:[184,326],CBR:[236,330],RB:[282,326],DM:[206,262],R1:[214,300],R2:[300,296],R3:[220,226],note:'Then step out together. Goal-side first, attack the ball, clear it high, wide and far.'}]}
   }});

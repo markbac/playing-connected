@@ -20,3 +20,7 @@ Plain static site: open `index.html` in a browser, or serve the folder with any 
 | `js/tabs.js` | Tab navigation and automatic links to the Concepts tab |
 
 `player.html` is the player version: tap a position for that player's job, written to them, and a "What would you do?" challenge (`js/player.js`, `css/player.css`). It reuses the scene data from `js/scenes.js`.
+
+### Added in December 2026
+
+Triangles, pressing as a team, the fast counter-attack, recovery runs, our corners, their corners, defending crosses, and throw-in movement (including a "standing still" version). Text sections on dribble, pass or carry, which way to show an attacker, talking to each other (a calls table on Habits), reading the opposition, and free kicks. The player page has 56 position-specific questions, at least 6 per position.
