@@ -1,7 +1,8 @@
 /* Small still diagrams for the Concepts cards. Each <svg data-mini="name"> is drawn from a spec below.
    The viewBox is 240 x 150 and we attack up the page.
    us/them: [x, y, label]. pass: [x1,y1,x2,y2] (solid arrow). run: [x1,y1,cx,cy,x2,y2] (dashed curved arrow).
-   line: [x1,y1,x2,y2,'dash'|'solid'|'link']. txt: [x, y, text]. shade: [x, y, w, h]. goal: draw their box at the top. */
+   line: [x1,y1,x2,y2,'dash'|'solid'|'link']. txt: [x, y, text]. shade: [x, y, w, h]. goal: draw their box at the top. goalB: our box at the bottom.
+   area: dashed grid [x,y,w,h]. mg: small goal [x,y,w,h]. n: neutral player or coach [x,y,label]. */
 (function(){
 var M={
   between:{shade:[14,48,212,44],
@@ -41,6 +42,45 @@ var M={
     us:[[16,108,'LB'],[48,112,'CB'],[80,112,'CB'],[106,108,'RB'],[16,62,'LM'],[46,70,'DM'],[78,58,'CM'],[106,62,'RM'],
         [142,112,'LB'],[164,114,'CB'],[186,114,'CB'],[208,112,'RB'],[146,86,'LM'],[168,92,'DM'],[190,84,'CM'],[212,86,'RM']],
     ball:[88,50],txt:[[60,22,'with it: wide','middle'],[178,22,'without it: narrow','middle']]},
+  /* ---- drills ---- */
+  dhub:{area:[[36,14,168,124]],us:[[70,128,'CB'],[196,112,'RB'],[196,34,'RM'],[44,58,'LB'],[122,78,'DM']],them:[[98,66],[150,96]],
+    line:[[70,128,122,78,'link'],[122,78,196,112,'link'],[196,112,70,128,'link']],pass:[[78,122,114,84],[130,74,186,38]],ball:[81,128],
+    txt:[[120,10,'through the DM, out to a third: 1 point','middle']]},
+  dwide:{line:[[80,8,80,142,'dash'],[160,8,160,142,'dash']],
+    us:[[20,56,''],[220,60,''],[120,40,''],[52,112,''],[188,112,''],[120,96,'DM']],them:[[100,70],[140,72],[150,116]],ball:[131,98],
+    txt:[[40,18,'wide lane','middle'],[200,18,'wide lane','middle'],[120,142,'a goal needs both wide lanes filled','middle']]},
+  dslide:{mg:[[2,20,4,26],[234,20,4,26]],line:[[20,60,236,60,'dash']],
+    them:[[60,30],[110,24],[160,26],[212,40],[100,70],[150,72]],
+    us:[[98,110,'LB'],[140,114,'CB'],[180,112,'CB'],[214,96,'RB'],[108,84,'LM'],[148,88,'DM'],[182,82,'CM'],[214,68,'RM']],ball:[218,47],
+    run:[[64,104,78,96,90,100],[64,80,80,74,96,80]],txt:[[8,142,'slide across with every pass','start']]},
+  dpress:{goal:true,them:[[120,18],[96,46],[146,46],[42,62],[204,58]],
+    us:[[140,88,'ST'],[96,92,'ST'],[52,122,'LM'],[110,128,'DM'],[160,126,'CM'],[206,110,'RM']],
+    pass:[[152,48,194,56]],run:[[140,88,168,84,176,64],[206,110,214,88,208,70]],ball:[200,62],
+    txt:[[16,144,'trigger: the pass to their full back','start']]},
+  dover:{goal:true,area:[[6,6,96,140]],them:[[60,44],[150,30],[120,14]],us:[[52,74,'LM'],[30,120,'LB'],[140,52,'ST']],
+    run:[[30,120,10,70,24,30],[52,74,70,66,84,56]],pass:[[86,52,34,30]],ball:[63,77],
+    txt:[[230,140,'carry in, he goes round','end']]},
+  dpair:{goal:true,line:[[20,50,220,50,'dash']],them:[[96,46],[150,46],[120,14]],
+    us:[[104,76,'ST'],[152,74,'ST'],[124,130,'CM']],run:[[104,76,92,92,100,104],[152,74,196,62,174,30]],pass:[[128,124,168,38]],ball:[135,129],
+    txt:[[230,98,'one short, one long','end']]},
+  dline:{goalB:true,n:[[120,14,'P']],them:[[64,52],[120,48],[178,54]],
+    line:[[20,74,220,74,'dash']],us:[[44,76,'LB'],[96,78,'CB'],[146,78,'CB'],[196,76,'RB']],
+    run:[[96,86,96,96,96,98],[146,86,146,96,146,98]],
+    txt:[[232,96,'Up! Hold! Drop!','end'],[12,28,'one voice runs the line','start']]},
+  dsix:{line:[[0,75,240,75,'solid']],them:[[70,58],[150,52],[190,90],[60,110]],
+    us:[[120,96,''],[100,42,'ST'],[176,30,'ST'],[40,70,'LM'],[210,64,'RM']],ball:[126,98],pass:[[124,90,104,50],[108,40,168,30]],
+    run:[[40,70,30,40,52,20],[210,64,220,40,206,22]],txt:[[8,130,'win it: score in 6 passes','start'],[8,144,'lose it: win it back in 6 seconds','start']]},
+  drecover:{goalB:true,them:[[96,40],[156,44]],us:[[106,62,''],[170,64,''],[128,14,'DM']],ball:[89,47],
+    run:[[106,62,92,92,108,112],[170,64,166,96,148,112],[128,14,140,40,126,82]],txt:[[236,14,'turn, run inside his line','end']]},
+  dcorner:{goal:true,n:[[226,12,'']],us:[[150,66,''],[124,72,''],[96,68,''],[120,104,'']],them:[[106,28],[128,26],[150,30],[92,36]],
+    run:[[150,66,150,46,144,22],[124,72,124,50,120,32],[96,68,90,44,94,22]],ball:[216,16],
+    txt:[[120,128,'edge of the box: the second ball','middle']]},
+  rondo5:{area:[[64,24,112,108]],us:[[120,24,''],[176,60,''],[166,132,''],[74,132,''],[64,62,'']],them:[[108,80],[140,90]],
+    pass:[[166,128,128,30]],ball:[162,128],txt:[[230,144,'split pass: 1 point','end']]},
+  rondodm:{area:[[64,24,112,108]],us:[[120,24,''],[176,78,''],[120,132,''],[64,78,''],[120,78,'DM']],them:[[94,56],[146,100]],
+    pass:[[120,124,120,86],[128,74,168,78]],ball:[122,128],line:[[64,78,120,78,'link'],[120,24,120,78,'link']],txt:[[230,144,'through the middle: 2 points','end']]},
+  rondotr:{area:[[10,30,96,90],[134,30,96,90]],us:[[20,40,''],[96,40,''],[96,110,''],[20,110,''],[40,86,'']],them:[[164,60],[200,90],[52,58],[72,80]],
+    pass:[[60,62,150,66]],ball:[58,66],txt:[[120,142,'win it, play it into the other box','middle']]},
   curved:{line:[[16,56,224,56,'dash']],them:[[56,56],[110,56],[196,58]],us:[[206,82,'ST'],[64,130,'CM']],
     run:[[206,82,160,72,150,26]],pass:[[72,124,146,32]],ball:[75,121],txt:[[16,44,'their back line','start']]}
 };
@@ -53,6 +93,9 @@ function el(p,t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttr
   el(mk,'path',{d:'M0 0L10 5L0 10z',fill:'#fff'});
   el(svg,'rect',{width:240,height:150,rx:8,'class':'g-bg'});
   if(m.goal){el(svg,'rect',{x:60,y:-2,width:120,height:48,'class':'g-line'});el(svg,'rect',{x:96,y:-2,width:48,height:16,'class':'g-line'});el(svg,'line',{x1:0,y1:2,x2:240,y2:2,'class':'g-line'});}
+  if(m.goalB){el(svg,'rect',{x:60,y:102,width:120,height:50,'class':'g-line'});el(svg,'rect',{x:96,y:134,width:48,height:18,'class':'g-line'});el(svg,'line',{x1:0,y1:148,x2:240,y2:148,'class':'g-line'});}
+  (m.area||[]).forEach(function(r){el(svg,'rect',{x:r[0],y:r[1],width:r[2],height:r[3],rx:3,fill:'none',stroke:'rgba(255,255,255,.7)','stroke-width':1.6,'stroke-dasharray':'2 5','stroke-linecap':'round'});});
+  (m.mg||[]).forEach(function(r){el(svg,'rect',{x:r[0],y:r[1],width:r[2],height:r[3],fill:'none',stroke:'#fff','stroke-width':2.2});});
   if(m.shade)el(svg,'rect',{x:m.shade[0],y:m.shade[1],width:m.shade[2],height:m.shade[3],rx:6,fill:'rgba(255,210,63,.16)'});
   (m.line||[]).forEach(function(l){var s=l[4]==='link'?{stroke:'#6ee7a8','stroke-width':2,'stroke-dasharray':'5 4'}:l[4]==='dash'?{stroke:'rgba(255,255,255,.6)','stroke-width':1.6,'stroke-dasharray':'6 5'}:{stroke:'rgba(255,255,255,.75)','stroke-width':2};
     s.x1=l[0];s.y1=l[1];s.x2=l[2];s.y2=l[3];el(svg,'line',s);});
@@ -63,6 +106,7 @@ function el(p,t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttr
     if(p[2]){var t=el(g,'text',{y:3,'text-anchor':'middle','font-size':p[2].length>2?6.5:7.5,'font-weight':700,fill:'#14211a','font-family':'Barlow, sans-serif'});t.textContent=p[2];}}
   (m.them||[]).forEach(function(p){dot(p,false);});
   (m.us||[]).forEach(function(p){dot(p,true);});
+  (m.n||[]).forEach(function(p){var g=el(svg,'g',{transform:'translate('+p[0]+' '+p[1]+')'});el(g,'circle',{r:8,fill:'#fff',stroke:'#333','stroke-width':1.2});if(p[2]){var t=el(g,'text',{y:3,'text-anchor':'middle','font-size':7,'font-weight':700,fill:'#14211a','font-family':'Barlow, sans-serif'});t.textContent=p[2];}});
   if(m.ball)el(svg,'circle',{cx:m.ball[0],cy:m.ball[1],r:4,fill:'#fff',stroke:'#111','stroke-width':1});
   (m.txt||[]).forEach(function(x){var t=el(svg,'text',{x:x[0],y:x[1],'text-anchor':x[3]||'middle','font-size':10,'font-weight':600,fill:'#fff','font-family':'Barlow, sans-serif','paint-order':'stroke',stroke:'rgba(0,0,0,.45)','stroke-width':2.5});t.textContent=x[2];});
 });

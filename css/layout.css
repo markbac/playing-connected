@@ -174,3 +174,8 @@ h3.sub2{scroll-margin-top:calc(var(--tabs-h,0px) + 16px)}
 .cmini svg{display:block;width:100%;height:auto;border-radius:8px}
 .concept.has-mini{grid-row:span 2}
 .cgrid{grid-auto-flow:dense}
+/* drills */
+.drill .trains{margin:0;font-size:14px;color:var(--muted)}
+.drill ul{margin:4px 0 0;padding-left:18px}
+.drill .cmini{max-width:420px}
+.demo-text .seeit+.seeit,.demo-text .seeit{margin-right:6px}
