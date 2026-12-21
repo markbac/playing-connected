@@ -92,7 +92,7 @@ var RULES=[['Stay connected','About 15 yards between our lines. Wide with the ba
   ['Keep it when in doubt','Safe in our half. Take people on in theirs.']];
 var PHASES=[['We have it','Get wide and spread out, so the gaps open, and give the ball two passes. Move it quickly, one or two touches. Safe in our half, brave in theirs.'],
   ['We lose it','Nearest player presses at once for about six seconds. Everyone else runs back goal-side. Run to the goal, not the ball.'],
-  ['They have it','Get narrow and compact, squeezed towards the ball. Back four in one line. Delay, show them outside, press together on a trigger. Never follow a striker back on your own.'],
+  ['They have it','Get narrow and compact, and slide across with the ball. Back four in one line. Delay, show them outside, press together on a trigger. Never follow a striker back on your own.'],
   ['We win it','Look forward first. If the fast break is on, go. If it is not, keep it.'],
   ['Set pieces','Arrive late on our corners. Goal-side and touch-tight on theirs. The holding midfielder and a full back stay back. Move before every throw.']];
 var BEFORE=['Read your card: your job, your partner, your calls.','Talk from the first touch of the warm-up.','First 10 minutes: keep it simple and watch them.','Their shape. Their quickest and biggest striker. Their best player. Which foot their winger uses.','After 10 minutes, tell a teammate one thing you have seen.'];
@@ -375,6 +375,14 @@ var Q=[
   set:'The holding midfielder has switched it to our left back. You are the winger on that side.',
   c:[{t:'Stay high on the touchline',w:'Then the full back has no angle to you, and their winger closes him down.'},
      {t:'Drop a few yards to make the triangle',ok:1,m:'hub',w:'Full back, holding midfielder and you: a triangle, and you got it facing forward.'}]}
+ ,{id:'wideslide',scene:'slide',show:'slide',at:.02,you:'RM',pos:['wide'],
+  set:'They have the ball out on our left. You are our right winger, on the far side.',
+  c:[{t:'Stay wide, next to their winger',m:'stay',w:'Then there is a big hole in the middle of our midfield, and nobody to stop the pass through it.'},
+     {t:'Tuck in towards the middle, and slide back as the ball comes across',ok:1,m:'slide',w:'You closed the middle, then slid back across in time to double up on their winger.'}]}
+ ,{id:'fbslide',scene:'slide',show:'slide',at:.4,you:'RB',pos:['fb'],
+  set:'The ball is moving across their midfield towards your side.',
+  c:[{t:'Stay tucked in with the centre backs',m:'stay',w:'Their winger got it with time and space, and their full back overlapped.'},
+     {t:'Slide out towards their winger as the ball travels',ok:1,m:'slide',w:'You arrived with the ball, so he had no time to turn and run at you.'}]}
 ];
 
 /* ---------- a small player for one scene ---------- */

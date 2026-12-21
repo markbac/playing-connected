@@ -801,3 +801,40 @@ scene('crossdef',{
         {t:.86,ball:[372,250],note:'Headed away: high, wide and far. Out of play is fine.'},
         {t:1,LB:[100,312],CBL:[184,326],CBR:[236,330],RB:[282,326],DM:[206,262],R1:[214,300],R2:[300,296],R3:[220,226],note:'Then step out together. Goal-side first, attack the ball, clear it high, wide and far.'}]}
   }});
+
+/* ---------- 26. Slide with the ball (our half, they attack down) ---------- */
+var SL_P={W:400,H:460,x0:30,x1:370,y0:10,y1:420,openTop:true,box:{bw:190,bh:100,sw:90,sh:32,gw:44}};
+var SL_L={LB:[66,228],CBL:[130,290],CBR:[190,296],RB:[250,296],LM:[96,176],DM:[150,214],CM:[196,190],RM:[250,196],ST1:[160,110],ST2:[220,100],GK:[190,404]};
+var SL_M={LB:[96,292],CBL:[165,298],CBR:[235,298],RB:[304,292],LM:[100,200],DM:[180,222],CM:[230,196],RM:[300,200],ST1:[175,110],ST2:[235,100],GK:[200,404]};
+var SL_R={LB:[150,296],CBL:[210,296],CBR:[270,290],RB:[334,228],LM:[150,200],DM:[215,214],CM:[256,190],RM:[304,176],ST1:[180,100],ST2:[240,110],GK:[210,404]};
+var SL_O={F1:[60,90],W1:[60,200],M1:[150,140],M2:[250,140],W2:[320,180],F2:[340,90],S1:[140,250],S2:[205,255],ball:[66,192]};
+var SL_NOTE='Their winger has it on our left. We have all slid across: the full back is on him, the midfield has squeezed over, and the far side has tucked in.';
+scene('slide',{
+  pitch:SL_P,
+  actors:OA('F1:FB W1:RM M1:CM M2:CM W2:LM F2:FB S1:ST S2:ST').concat(UACT()),
+  modes:{
+    stay:{label:'Stay in our spots',dur:10000,
+      keys:[
+        S(S(SL_O,SL_M),{t:0,note:'Their winger has it on our left. This time we all stay in our usual spots, whatever side the ball is on.'}),
+        {t:.15,ball:[150,148],note:'He plays it inside.'},
+        {t:.32,ball:[250,148],S1:[170,252],S2:[235,250],note:'Across the middle. Nobody on our team moves.'},
+        {t:.5,ball:[332,190],W2:[340,200],W1:[90,170],F2:[350,120],note:'Out to their other winger. He has space and time, because our right side is still where it started.'},
+        {t:.62,W2:[326,282],ball:[322,292],RM:[310,214],note:'He runs at our right back, and their full back comes round the outside.'},
+        {t:.7,F2:[362,300],S2:[272,300],RM:[322,232]},
+        {t:.74,ball:[360,304],RB:[316,300],note:'Two against one on our right back. Our winger is too late to help.'},
+        {t:.84,S2:[256,368],ball:[256,368],note:'Cross, and their striker is in.'},
+        {t:.95,ball:[214,428],GK:[226,410],note:'Goal. The ball went across the pitch and we stood still.'},
+        {t:1}]},
+    slide:{label:'Slide with the ball',dur:10500,
+      keys:[
+        S(S(SL_O,SL_L),{t:0,note:SL_NOTE}),
+        {t:.08,ball:[66,192]},
+        {t:.15,ball:[150,148],note:'He plays it inside. As the ball moves, we move.'},
+        S(SL_M,{t:.3}),
+        {t:.32,ball:[250,148],S1:[170,252],S2:[235,250],note:'Across the middle. Every pass, every player slides a few yards.'},
+        {t:.5,ball:[332,190],W2:[340,200],W1:[90,170],S1:[195,255],S2:[260,250],note:'Out to their other winger.'},
+        S(SL_R,{t:.56,note:'We have arrived with the ball. Right back on him, our winger doubling up, and the left side tucked in.'}),
+        {t:.7,F2:[360,150],RM:[336,160],note:'Their full back tries to overlap. Our winger goes with him.'},
+        {t:.82,ball:[250,148],note:'No way through, so he has to play it back.'},
+        {t:1,note:'Ball on the left, we slide left. Ball on the right, we slide right. The far side tucks in, and the shape stays the same, just in a different place.'}]}
+  }});

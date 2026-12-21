@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=44">
-<link rel="stylesheet" href="css/layout.css?v=44">
-<link rel="stylesheet" href="css/diagrams.css?v=44">
+<link rel="stylesheet" href="css/base.css?v=46">
+<link rel="stylesheet" href="css/layout.css?v=46">
+<link rel="stylesheet" href="css/diagrams.css?v=46">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
   <dl class="phases">
     <div><dt>We have it</dt><dd>Get wide and spread out, so the gaps open, and give the ball two passes. Move it quickly, one or two touches. Safe in our half, brave in theirs.</dd></div>
     <div><dt>We lose it</dt><dd>The nearest player presses at once for about six seconds. Everyone else runs back goal-side. Run to the goal, not the ball.</dd></div>
-    <div><dt>They have it</dt><dd>Get narrow and compact, squeezed towards the ball. Back four in one line. Delay, show them outside, press together on a trigger. Never follow a striker back on your own.</dd></div>
+    <div><dt>They have it</dt><dd>Get narrow and compact, and slide across with the ball. Back four in one line. Delay, show them outside, press together on a trigger. Never follow a striker back on your own.</dd></div>
     <div><dt>We win it</dt><dd>Look forward first. If the fast break is on, go. If it is not, keep it.</dd></div>
     <div><dt>Set pieces</dt><dd>Arrive late on our corners. Goal-side and touch-tight on theirs. The holding midfielder and a full back stay back. Move before every throw.</dd></div>
     <div><dt>Read them</dt><dd>Watch for the first 10 minutes, then tell each other. At half-time: where is the space, who is free, what is hurting us?</dd></div>
@@ -784,6 +784,23 @@
       <figcaption class="note">We attack towards the top. Gold ring on the ball means ours, blue ring means theirs. Drag the ball, or focus it and use the arrow keys. Gaps assume a pitch about 90 yards long.</figcaption>
     </figure>
   </div>
+  <div class="demo" id="slide">
+    <div class="demo-text">
+      <h3>Slide with the ball</h3>
+      <p class="ptag"><span class="tag">Concentration · Balance</span></p>
+      <p>When they have it, the whole team moves as one block towards the ball. Ball on our left, we all slide left. Ball on our right, we all slide right. The far side tucks in, because a long pass over there takes time and we can slide back while it travels.</p>
+      <ul>
+        <li><b>Stay in our spots:</b> the ball goes across the pitch and nobody moves. Their winger on the far side gets it with space, and their full back overlaps to make it two against one.</li>
+        <li><b>Slide with the ball:</b> every pass, every player moves a few yards. By the time the ball reaches their winger, our full back is on him, our winger is doubling up, and there is no way through.</li>
+      </ul>
+      <p>Strikers slide too, to block the pass back into the middle. Wide with the ball, narrow without it, and always on the ball's side.</p>
+      <div data-ctl></div>
+    </div>
+    <figure class="demo-fig">
+      <svg viewBox="0 0 400 460" role="img" aria-label="Our half of the pitch. Their team moves the ball from our left to our right. In one version we stay in our usual spots and they get two against one on our right and score. In the other, our whole team slides across with each pass and they have to go back."></svg>
+      <figcaption class="note" data-note></figcaption>
+    </figure>
+  </div>
   <div class="demo" id="delay">
     <div class="demo-text">
       <h3>Delay and deny</h3>
@@ -1136,7 +1153,7 @@
   <h4 class="cg-sub">The five big ideas</h4>
   <p class="cg-lead">Each one answers a question. Are we wide enough? Does the player on the ball have help? Are we moving? Are we going forward? Is someone willing to try something?</p>
   <div class="cgrid">
-    <article class="concept has-mini" id="c-wide-narrow"><h4>Wide with it, narrow without it</h4><figure class="cmini"><svg data-mini="widenarrow" role="img" aria-label="Two pictures of our back four and midfield. With the ball they spread across the whole width. Without it they squeeze into a narrow, compact block."></svg></figure><p>The same eleven players, two shapes. When we have the ball, get wide and spread out: it pulls their players apart and opens gaps. The moment we lose it, get narrow and compact: squeeze in towards the ball, close the gaps, and make them go round the outside.</p><a class="seeit" href="#shape">See it: Stay connected</a></article>
+    <article class="concept has-mini" id="c-wide-narrow"><h4>Wide with it, narrow without it</h4><figure class="cmini"><svg data-mini="widenarrow" role="img" aria-label="Two pictures of our back four and midfield. With the ball they spread across the whole width. Without it they squeeze into a narrow, compact block."></svg></figure><p>The same eleven players, two shapes. When we have the ball, get wide and spread out: it pulls their players apart and opens gaps. The moment we lose it, get narrow and compact: squeeze in towards the ball, close the gaps, and make them go round the outside. As the ball moves across, the whole block slides with it.</p><a class="seeit" href="#slide">See it: Slide with the ball</a></article>
     <article class="concept" id="c-width"><h4>Width</h4><p>Using the whole pitch so defenders are pulled apart. Wide players stay wide until the ball arrives, then the gaps open in the middle.</p><a class="seeit" href="#patterns">See it: Two ways to break them down</a></article>
     <article class="concept" id="c-support"><h4>Support</h4><p>Standing close to the player on the ball, and at an angle, so he always has a pass. It is the cure for forced passes and for holding the ball too long.</p><a class="seeit" href="#options">See it: Always have an option</a></article>
     <article class="concept" id="c-mobility"><h4>Mobility</h4><p>Moving off the ball: dropping into space, running in behind, swapping places. A moving player is hard to mark and creates new passing lanes for teammates.</p><a class="seeit" href="#carry">See it: Pass, move, get it back</a></article>
@@ -1284,13 +1301,13 @@
 </main>
 </div>
 <dialog class="sheet" id="toc-sheet" aria-label="Contents"><div class="sheet-head"><b>Contents</b><button type="button" class="sheet-close">Close</button></div><nav class="toc" aria-label="Contents"></nav></dialog>
-<script src="js/core.js?v=44"></script>
-<script src="js/stay-connected.js?v=44"></script>
-<script src="js/scenes.js?v=44"></script>
-<script src="js/risk-and-map.js?v=44"></script>
-<script src="js/formation.js?v=44"></script>
-<script src="js/minis.js?v=44"></script>
-<script src="js/tabs.js?v=44"></script>
-<script src="js/ui.js?v=44"></script>
+<script src="js/core.js?v=46"></script>
+<script src="js/stay-connected.js?v=46"></script>
+<script src="js/scenes.js?v=46"></script>
+<script src="js/risk-and-map.js?v=46"></script>
+<script src="js/formation.js?v=46"></script>
+<script src="js/minis.js?v=46"></script>
+<script src="js/tabs.js?v=46"></script>
+<script src="js/ui.js?v=46"></script>
 </body>
 </html>
