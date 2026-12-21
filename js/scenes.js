@@ -489,3 +489,104 @@ scene('outnum',{
         {t:.86,W1:[95,302],ball:[96,304],D1:[110,306],D2:[232,292],R:[180,298],A:[205,280],LB:[100,235],RB:[318,235],X3:[220,210],note:'D1 keeps him on the outside, away from goal. The other two have the middle.'},
         {t:1,W1:[98,318],D1:[118,326],ball:[96,330],note:'He has run out of room. D1 blocks the cross and the ball goes out. We are back in shape.'}]}
   }});
+
+/* ---------- 16. Two strikers, one partnership ---------- */
+var PR_O={g:[210,48],rb:[88,150],c1:[165,132],c2:[248,132],lb:[330,140],rm:[95,232],m1:[160,222],m2:[262,222],lm:[318,232],s1:[185,310],s2:[255,312]};
+var PR_U={GK:[210,478],CBL:[160,390],CBR:[262,392],RB:[345,350],DM:[210,335],CM:[175,272],LB:[68,330],LM:[55,215],RM:[352,222],ball:[175,286]};
+scene('pair',{
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat(UACT()),
+  modes:{
+    apart:{label:'Miles apart',dur:8000,
+      links:[{a:'ST1',b:'ST2',c:'bad',t0:0,t1:.6}],
+      keys:[
+        S(S(PR_O,PR_U),{t:0,ST1:[112,152],ST2:[300,154],note:'Our strikers are about 30 yards apart, both standing on their back line, waiting.'}),
+        {t:.3,ball:[175,286],c1:[150,140],note:'Nobody shows for the ball. The central midfielder has to guess.'},
+        {t:.48,ball:[114,166],c1:[124,140],rb:[92,158],note:'Up to the left striker\'s feet. He has his back to goal and a centre back tight behind him.'},
+        {t:.62,ball:[132,186],m1:[140,196],ST1:[118,160],note:'No partner near him to lay it off to, so he tries to turn. Two of them are on him.'},
+        {t:.78,ball:[142,196],m1:[142,198],ST2:[296,158],note:'Their midfielder wins it. The other striker is still 30 yards away.'},
+        {t:1,ball:[186,296],s1:[186,300],note:'Lost, and they break. Two strikers who are not near each other are two players on their own.'}]},
+    link:{label:'One drops, one runs',dur:9000,
+      links:[{a:'ST1',b:'ST2',c:'ok',t0:0,t1:.56}],
+      keys:[
+        S(S(PR_O,PR_U),{t:0,ST1:[180,165],ST2:[240,152],note:'This time they are about 12 yards apart, working as a pair. Both are moving, not waiting.'}),
+        {t:.2,ST1:[210,200],c1:[190,160],ST2:[226,142],note:'One checks short into the gap between their midfield and defence. Their centre back follows him.'},
+        {t:.38,ball:[208,198],m2:[250,212],note:'The pass goes into his feet. His partner is already on the move, level with their back line so he stays onside.'},
+        {t:.52,ball:[206,196],ST2:[214,138],note:'One touch, round the corner, into the space their centre back has left.'},
+        {t:.7,ball:[186,96],ST2:[188,100],c1:[196,138],c2:[244,118],note:'His partner runs on to it. One drops, one runs.'},
+        {t:.86,ST2:[200,72],ball:[202,70],g:[206,54],c1:[200,104],note:'Through on goal.'},
+        {t:1,ball:[224,24],note:'Goal. Two passes, because the strikers were close enough to play together.'}]},
+    knock:{label:'Knock-down',dur:8500,
+      links:[{a:'ST1',b:'ST2',c:'ok',t0:0,t1:.6}],
+      keys:[
+        S(S(PR_O,PR_U),{t:0,ball:[210,466],ST1:[198,162],ST2:[236,182],CM:[180,262],note:'Long ball from our keeper. One striker goes for the header. His partner sits a few yards away, ready for the knock-down.'}),
+        {t:.42,ball:[200,152],c1:[186,142],ST2:[232,178],m2:[258,214],CM:[182,236],note:'He gets in front of their centre back and attacks the ball.'},
+        {t:.55,ball:[230,180],note:'Header down, into his partner\'s path. Close enough to pick it up first.'},
+        {t:.72,ST2:[246,140],ball:[246,136],m2:[258,196],ST1:[200,148],c1:[192,132],note:'He takes it on, while his partner spins and gets ready for a return pass.'},
+        {t:.88,ST2:[244,102],ball:[244,96],c2:[266,118],g:[214,54],note:'Into the box with their defence turned.'},
+        {t:1,ball:[198,24],note:'Goal. If the strikers had been 30 yards apart, that header goes to their midfielder.'}]}
+  }});
+
+/* ---------- 17. Hold the line ---------- */
+var HL={A:[200,112],M:[120,128],W1:[70,172],W2:[330,168],S1:[200,268],S2:[270,262],
+  GK:[200,402],LB:[85,290],CBL:[160,290],CBR:[240,290],RB:[318,290],DM:[200,196],CM:[140,150],LM:[80,200],RM:[322,202],ball:[200,126]};
+var HL_NOTE='Their midfielder has it in the middle. Our back four are in one line, about 15 yards behind our midfield.';
+scene('line',{
+  pitch:{W:400,H:460,x0:30,x1:370,y0:10,y1:420,openTop:true,box:{bw:190,bh:100,sw:90,sh:32,gw:44}},
+  actors:OA('A:CM M:CM W1:RM W2:LM S1:ST S2:ST').concat([
+    {id:'GK',kind:'team',l:'GK'},{id:'LB',kind:'team',l:'LB'},{id:'CBL',kind:'team',l:'CB'},{id:'CBR',kind:'team',l:'CB'},{id:'RB',kind:'team',l:'RB'},
+    {id:'DM',kind:'team',l:'DM'},{id:'CM',kind:'team',l:'CM'},{id:'LM',kind:'team',l:'LM'},{id:'RM',kind:'team',l:'RM'},{id:'ball',kind:'ball'}]),
+  modes:{
+    drop:{label:'One drops with him',dur:9000,
+      links:[{a:'LB',b:'CBL',c:'ok',t0:0,t1:.42},{a:'CBL',b:'CBR',c:'ok',t0:0,t1:.2},{a:'CBR',b:'RB',c:'ok',t0:0,t1:.2},{a:'CBL',b:'CBR',c:'bad',t0:.2,t1:.5},{a:'CBR',b:'RB',c:'bad',t0:.2,t1:.5}],
+      keys:[
+        S(HL,{t:0,note:HL_NOTE}),
+        {t:.24,S2:[268,324],CBR:[238,330],note:'Their striker wanders in behind our line. Our centre back follows him back towards goal. The line is broken.'},
+        {t:.42,A:[200,126],ball:[200,140],DM:[200,176],S1:[198,272],note:'Their other striker is still in front of the line, but our dropped centre back is now the deepest defender, so he is onside.'},
+        {t:.62,ball:[190,352],S1:[190,346],CBL:[176,318],CBR:[226,342],LB:[96,302],RB:[306,302],note:'Through ball, into the space between our centre backs. He is onside, because our deep centre back played him on.'},
+        {t:.82,S1:[196,382],ball:[198,386],GK:[222,388],CBL:[184,350],note:'Clean through, one against the keeper.'},
+        {t:1,ball:[188,426],note:'Goal. One defender dropping on his own kept everyone onside.'}]},
+    hold:{label:'Drop and step together',dur:10000,
+      links:[{a:'LB',b:'CBL',c:'ok'},{a:'CBL',b:'CBR',c:'ok'},{a:'CBR',b:'RB',c:'ok'}],
+      keys:[
+        S(HL,{t:0,note:HL_NOTE}),
+        {t:.22,S2:[268,324],note:'Their striker wanders in behind our line. Our centre back lets him go. He is offside there, so he is out of the game unless one of us drops and plays him back on.'},
+        {t:.42,A:[200,124],ball:[200,138],LB:[88,306],CBL:[160,304],CBR:[240,304],RB:[316,306],DM:[200,214],LM:[82,214],RM:[320,216],CM:[146,166],S1:[200,280],GK:[200,382],note:'Nobody is pressing him and his head is up. So the whole line drops a few yards, together, and the keeper comes off his line.'},
+        {t:.6,ball:[205,350],S1:[205,326],CBL:[178,330],CBR:[232,326],note:'He tries the ball in behind, but there is no space behind us now.'},
+        {t:.72,GK:[205,356],ball:[205,354],note:'Our keeper gets there first.'},
+        {t:.9,ball:[98,300],LB:[98,302],CBL:[160,272],CBR:[240,272],RB:[315,274],S1:[205,300],note:'We have it. As it goes out, the line steps up together to squeeze the space.'},
+        {t:1,note:'Their wandering striker is even further out of the game. Drop together, step together, and never follow a striker back on your own.'}]}
+  }});
+
+/* ---------- 18. Curved runs and angled balls ---------- */
+var CV_O={g:[210,48],rb:[95,148],c1:[170,140],c2:[250,140],lb:[325,146],rm:[100,230],m1:[175,220],m2:[255,222],lm:[320,232],s1:[185,318],s2:[255,320]};
+var CV_U={GK:[210,478],CBL:[160,395],CBR:[262,395],LB:[70,330],RB:[350,340],DM:[210,330],CM:[168,268],LM:[62,210],RM:[352,215],ST1:[190,178],ST2:[290,152],ball:[168,282]};
+var CV_NOTE='Our central midfielder has it with time. Our striker is on their back line, between their centre back and left back.';
+scene('curve',{
+  pitch:{W:420,H:520,x0:30,x1:390,y0:30,y1:510,both:true,halfway:true,r:40,lanes:true,box:{bw:200,bh:100,sw:96,sh:32,gw:44}},
+  actors:OA('g rb c1 c2 lb rm m1 m2 lm s1 s2').concat(UACT()),
+  modes:{
+    early:{label:'Runs too early',dur:7500,
+      keys:[
+        S(S(CV_O,CV_U),{t:0,note:CV_NOTE}),
+        {t:.3,ST2:[294,104],note:'He sprints in behind before the ball is played. Now he is past their last defender.'},
+        {t:.45,ball:[168,282],ST2:[296,96],note:'The pass is played to him.'},
+        {t:.7,ball:[296,86],ST2:[298,88],note:'Flag. He was offside when the pass was made.'},
+        {t:1,note:'Free kick to them. Stay level until the pass is played, then go.'}]},
+    feet:{label:'Ball to his feet',dur:7500,
+      keys:[
+        S(S(CV_O,CV_U),{t:0,note:CV_NOTE}),
+        {t:.3,ST2:[290,150],note:'This time he waits, level with their line, so he is onside.'},
+        {t:.42,ball:[168,282],lb:[318,146],note:'The pass goes straight to where he is standing, with their defenders right next to him.'},
+        {t:.62,ball:[300,150],lb:[304,144],ST2:[288,156],note:'Their left back steps in front of him and cuts it out.'},
+        {t:1,ball:[330,226],lm:[326,228],note:'Lost. A pass to where he is, not to where he is going.'}]},
+    curve:{label:'Curve the run, angle the ball',dur:9000,
+      links:[{a:'CM',b:'ST2',c:'ok',t0:.2,t1:.42}],
+      keys:[
+        S(S(CV_O,CV_U),{t:0,note:CV_NOTE}),
+        {t:.22,ST2:[276,146],c2:[252,142],note:'He bends his run across, along their line, so he stays level and onside. He is watching the passer.'},
+        {t:.4,ball:[168,282],ST2:[272,144],note:'The passer\'s head comes up. Now he goes.'},
+        {t:.6,ball:[262,96],ST2:[264,100],c2:[242,126],lb:[314,130],note:'The ball is angled into the space in front of him, between their centre back and full back. He runs on to it without breaking stride.'},
+        {t:.82,ST2:[236,72],ball:[234,70],g:[218,58],c2:[250,100],note:'He is facing goal, and their defenders have to turn and chase.'},
+        {t:1,ball:[194,24],note:'Goal. Curve the run to stay onside. Angle the ball into space ahead of him.'}]}
+  }});
