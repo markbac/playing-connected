@@ -13,17 +13,17 @@ var POS={
   cb:{code:'CB',name:'Centre back',plural:'centre backs',tag:'Calm on the ball. Patient without it.',
     on:['Split wide when the keeper has it, so he has an easy pass.','Look for the holding midfielder first. Break a line if you can.','Nothing on? Sideways or back to the keeper is fine. A hopeful hoof is not.'],
     off:['Work as a pair: one goes to the ball, the other covers behind.','One line with the full backs. Drop together, step together, and never follow a striker back on your own.','Outnumbered? Drop together, stay on your feet and wait for help.'],
-    mate:'The other centre back. Then the holding midfielder in front of you.',
+    mate:'The other centre back. Then the holding midfielder in front: you, him and your full back make a triangle.',
     watch:{scene:'line',modes:['drop','hold'],you:'CBR'}},
   fb:{code:'FB',name:'Full back',plural:'full backs',tag:'You defend the side and you attack the side.',
     on:['Give us width when we build up.','Overlap when your winger cuts inside. Underlap when he stays wide.','One full back always stays back with the centre backs.'],
     off:['Ball on the far side? Tuck in, in one line with the centre backs.','Ball on your side? Delay him and let your winger help.','Their throw: stay on your feet and show him back down the line.'],
-    mate:'Your winger in front and the centre back beside you. You three are a triangle.',
+    mate:'Your winger in front and the holding midfielder inside you. You three are a triangle.',
     watch:{scene:'fbw',modes:['over','under','wall','spin'],you:'LB'}},
-  dm:{code:'DM',name:'Holding midfielder',plural:'holding midfielders',tag:'You are the link and the shield.',
+  dm:{code:'DM',name:'Holding midfielder',plural:'holding midfielders',tag:'You are the linchpin: every triangle goes through you.',
     on:['Drop into the pocket in front of the centre backs and show for it.','Receive side-on, so you can play forward first time.','Cannot go forward? Switch it to the other side.'],
     off:['Screen the space in front of the centre backs.','Do not get dragged into the back four, or the midfield splits.','When we attack, you stay back as part of the safety net.'],
-    mate:'The central midfielder in front, the centre backs behind. About 15 yards from both.',
+    mate:'Everyone. Centre backs, full backs and wingers all make triangles with you, so stay about 15 yards from them.',
     watch:{scene:'playout',modes:['long','out'],you:'DM'}},
   cm:{code:'CM',name:'Central midfielder',plural:'central midfielders',tag:'You are the engine. Get everywhere, but never leave a hole.',
     on:['Scan before every pass reaches you. Three looks.','Take it on the half-turn, facing forward.','Arrive late on the edge of their box for the cut-back.'],
@@ -33,7 +33,7 @@ var POS={
   wide:{code:'LM',name:'Winger',plural:'wingers',tag:'You stretch them, then you hurt them.',
     on:['Get it early and play early, or run in behind.','Do not dribble sideways into trouble. Pass, then move.','Ball on the other side? Get to the far post.'],
     off:['Tuck in to protect the middle.','Show their winger down the line and help your full back.','Lose it? Sprint back. You are needed.'],
-    mate:'Your full back behind you and the central midfielder inside you.',
+    mate:'Your full back behind you and the holding midfielder inside. You three are a triangle.',
     watch:{scene:'carry',modes:['side','early'],you:'LM'}},
   st:{code:'ST',name:'Striker',plural:'strikers',tag:'Two of you, two jobs: one drops, one runs.',
     on:['Stay 10 to 15 yards from your partner. Close enough to link up and win knock-downs.','One drops to link the play, the other runs in behind. Never both stand still.','Curve your run along their line, then go when the passer looks up.'],
@@ -46,39 +46,39 @@ var ORDER=['gk','cb','fb','dm','cm','wide','st'];
 /* ---------- position cards: calls, one "never", clips to watch ----------
    onC/offC give, for each line of on/off, the clip it links to (-1 for none). */
 var CARD={
-  gk:{say:['Keeper\'s!','Away!','Step!','Drop!'],hear:['Man on: play it first time','Mine: let him deal with it'],
+  gk:{ex:['Alisson Becker','Off his line to sweep up, and calm with the ball at his feet.'],say:['Keeper\'s!','Away!','Step!','Drop!','Near post! / Far post!'],hear:['Man on: play it first time','Mine: let him deal with it'],
     never:'Never pass across the front of your own goal.',
     clips:[{l:'Playing out',scene:'gkA',modes:['short','bad','long'],you:'GK'},{l:'Sweeping behind the line',scene:'line',modes:['drop','hold'],you:'GK'},
       {l:'Their corners',scene:'cornerD',modes:['watch','mark'],you:'GK'},{l:'Crosses',scene:'crossdef',modes:['watch','goalside'],you:'GK'}],
     onC:[0,-1,-1],offC:[1,2,3]},
-  cb:{say:['Step!','Drop!','Away!','Mine!','Show him left / right!'],hear:['Keeper\'s!: get out of his way','Time: take a touch and look up'],
+  cb:{ex:['Virgil van Dijk','Never rushes, never dives in, and talks to everyone around him.'],say:['Step!','Drop!','Away!','Mine!','Show him left / right!'],hear:['Keeper\'s!: get out of his way','Time: take a touch and look up'],
     never:'Never follow a striker back on your own.',
     clips:[{l:'One line',scene:'line',modes:['drop','hold'],you:'CBR'},{l:'Delay',scene:'delay',modes:['dive','delay'],you:'D'},
-      {l:'Outnumbered',scene:'outnum',modes:['rush','hold'],you:'D1'},{l:'Breaking a line',scene:'lines',modes:['round','through'],you:'CBL'},
+      {l:'Outnumbered',scene:'outnum',modes:['rush','hold'],you:'D1'},{l:'Breaking a line',scene:'lines',modes:['round','through'],you:'CBL'},{l:'Triangles',scene:'tri',modes:['hub','tri'],you:'CBR'},
       {l:'Their corners',scene:'cornerD',modes:['watch','mark'],you:'CBR'},{l:'Crosses',scene:'crossdef',modes:['watch','goalside'],you:'CBL'}],
-    onC:[-1,3,-1],offC:[1,0,2]},
-  fb:{say:['Switch!','Hold!','Show him outside!'],hear:['Step! and Drop!: move with the line','Man on','Time'],
+    onC:[-1,4,-1],offC:[1,0,2]},
+  fb:{ex:['Achraf Hakimi','Gets forward at the right moment, and always gets back.'],say:['Switch!','Hold!','Show him outside!'],hear:['Step! and Drop!: move with the line','Man on','Time'],
     never:'Never both full backs up at once. One always stays back.',
     clips:[{l:'With your winger',scene:'fbw',modes:['over','under','wall','spin'],you:'LB'},{l:'One line',scene:'line',modes:['drop','hold'],you:'LB'},
-      {l:'Pressing',scene:'press',modes:['alone','together'],you:'RB'},{l:'Throw-ins',scene:'throwB',modes:['ours','still','theirs'],you:'RB'},
+      {l:'Pressing',scene:'press',modes:['alone','together'],you:'RB'},{l:'Triangles',scene:'tri',modes:['hub','tri'],you:'RB'},{l:'Throw-ins',scene:'throwB',modes:['ours','still','theirs'],you:'RB'},
       {l:'Crosses',scene:'crossdef',modes:['watch','goalside'],you:'RB'}],
-    onC:[-1,0,-1],offC:[1,2,3]},
-  dm:{say:['Turn!','Time!','Man on!','Switch!'],hear:['Hold!: wait for support','Drop!: get back in front of the back four'],
+    onC:[3,0,-1],offC:[1,2,4]},
+  dm:{ex:['Rodri','Always side-on, always available. The ball keeps going through him.'],say:['Turn!','Time!','Man on!','Switch!'],hear:['Hold!: wait for support','Drop!: get back in front of the back four'],
     never:'Never get dragged into the back four. Stay in front of it.',
-    clips:[{l:'Playing out',scene:'playout',modes:['long','out'],you:'DM'},{l:'Breaking lines',scene:'lines',modes:['round','through'],you:'DM'},
+    clips:[{l:'Triangles',scene:'tri',modes:['hub','tri'],you:'DM'},{l:'Playing out',scene:'playout',modes:['long','out'],you:'DM'},{l:'Breaking lines',scene:'lines',modes:['round','through'],you:'DM'},
       {l:'Counter-attack',scene:'counter',modes:['slow','fast'],you:'DM'},{l:'Crosses',scene:'crossdef',modes:['watch','goalside'],you:'DM'}],
-    onC:[0,1,-1],offC:[-1,-1,-1]},
-  cm:{say:['Man on!','Turn!','Time!','Switch!'],hear:['Man on: one or two touches','Turn: you have space'],
+    onC:[0,2,-1],offC:[-1,-1,-1]},
+  cm:{ex:['Jude Bellingham','Box to box, and arrives late in the box to score.'],say:['Man on!','Turn!','Time!','Switch!'],hear:['Man on: one or two touches','Turn: you have space'],
     never:'Never stand still after you pass. Move to make a new angle.',
     clips:[{l:'Scanning',scene:'scan',modes:['wait','scan'],you:'R'},{l:'Triangles',scene:'tri',modes:['dribble','tri'],you:'CM'},
       {l:'Arriving late',scene:'box',modes:['watch','arrive'],you:'CM'},{l:'Recovery runs',scene:'recover',modes:['chase','recover'],you:'CM'}],
     onC:[0,1,2],offC:[-1,-1,3]},
-  wide:{say:['Hold!','Switch!','Show him outside!'],hear:['Man on','Time','Turn'],
+  wide:{ex:['Bukayo Saka','Takes on his full back, then tracks back to help his own.'],say:['Hold!','Switch!','Show him outside!'],hear:['Man on','Time','Turn'],
     never:'Never carry it sideways into trouble.',
-    clips:[{l:'Play early',scene:'carry',modes:['side','early'],you:'LM'},{l:'Far post',scene:'box',modes:['watch','arrive'],you:'LM'},
+    clips:[{l:'Play early',scene:'carry',modes:['side','early'],you:'LM'},{l:'Far post',scene:'box',modes:['watch','arrive'],you:'LM'},{l:'Triangles',scene:'tri',modes:['hub','tri'],you:'LM'},
       {l:'Pressing',scene:'press',modes:['alone','together'],you:'RM'},{l:'Counter-attack',scene:'counter',modes:['slow','fast'],you:'RM'}],
-    onC:[0,-1,1],offC:[-1,2,-1]},
-  st:{say:['Turn!','Man on!','Mine!'],hear:['Hold!: keep it until we arrive','Time'],
+    onC:[0,2,1],offC:[-1,3,-1]},
+  st:{ex:['Harry Kane and Erling Haaland','Two jobs: Kane drops in to link the play, Haaland runs in behind.'],say:['Turn!','Man on!','Mine!'],hear:['Hold!: keep it until we arrive','Time'],
     never:'Never stand still waiting for the ball, and never drift miles from your partner.',
     clips:[{l:'Strike partners',scene:'pair',modes:['apart','link','knock'],you:'ST2'},{l:'Curved runs',scene:'curve',modes:['early','feet','curve'],you:'ST2'},
       {l:'Pressing',scene:'press',modes:['alone','together'],you:'ST2'},{l:'Counter-attack',scene:'counter',modes:['slow','fast'],you:'ST1'}],
@@ -310,7 +310,7 @@ var Q=[
  ,{id:'gkcorner',scene:'cornerD',show:'mark',you:'GK',pos:['gk'],
   set:'Their corner. Our players are drifting into the box.',
   c:[{t:'Stand on your line and watch the ball',m:'watch',w:'Nobody organised it, so everyone watched the ball and their runner was free.'},
-     {t:'Organise it: zones, markers, one on the edge, and call early',ok:1,m:'mark',w:'Everyone knew their job. Our near-post player won it and we stepped out together.'}]}
+     {t:'Organise it: decide on post players, set the zones and markers, one on the edge, and call early',ok:1,m:'mark',w:'Everyone knew their job. Our near-post player won it and we stepped out together.'}]}
  ,{id:'cbcorner',scene:'cornerD',show:'mark',you:'CBR',pos:['cb'],
   set:'Their corner. You are marking one of their centre backs, who is good in the air.',
   c:[{t:'Watch the ball, so you know where it is going',m:'watch',w:'He ran behind you while you watched the ball. Free header.'},
@@ -362,6 +362,19 @@ var Q=[
   c:[{t:'Come for it through the crowd',w:'Out of your area, through bodies, for a ball you will not reach first. The goal would be empty.'},
      {t:'Stay, shout "Away!" early and cover the goal',ok:1,m:'goalside',w:'Your right back knew it was his. He attacked it and cleared it, and you were set if it came back in.'}]}
 
+ ,{id:'dmtri',scene:'tri',show:'hub',at:.04,you:'DM',pos:['dm'],
+  set:'Our centre back has it and their two strikers are pressing him.',
+  c:[{t:'Drop in between the centre backs to help',w:'Then you are in the back four, and there is nobody to pass to in front of it.'},
+     {t:'Show side-on in the gap between their strikers',ok:1,m:'hub',w:'You made the first triangle, and the ball went through you three times.'},
+     {t:'Stay where you are, behind their striker',w:'He is between you and the ball, so the pass is not on. Move to make the angle.'}]}
+ ,{id:'cbtri',scene:'tri',show:'hub',at:.1,you:'CBR',pos:['cb'],
+  set:'Their striker is closing you down. The holding midfielder is showing for it, side-on.',
+  c:[{t:'Kick it long, out of trouble',w:'A 50-50 at best, and we lose it more often than not.'},
+     {t:'Pass into the holding midfielder',ok:1,m:'hub',w:'One pass, and both their strikers were out of the game.'}]}
+ ,{id:'widetri',scene:'tri',show:'hub',at:.62,you:'LM',pos:['wide'],
+  set:'The holding midfielder has switched it to our left back. You are the winger on that side.',
+  c:[{t:'Stay high on the touchline',w:'Then the full back has no angle to you, and their winger closes him down.'},
+     {t:'Drop a few yards to make the triangle',ok:1,m:'hub',w:'Full back, holding midfielder and you: a triangle, and you got it facing forward.'}]}
 ];
 
 /* ---------- a small player for one scene ---------- */
@@ -445,7 +458,8 @@ function cardHTML(k,linked){
     return '<li>'+h(x)+(linked&&n>=0?' <button type="button" class="seeit" data-c="'+n+'">Watch: '+h(c.clips[n].l.toLowerCase())+'</button>':'')+'</li>';}).join('');};
   var chips=function(a){return a.map(function(x){var m=/^(.*?)(:\s.*)?$/.exec(x);return '<li><b>'+h(m[1])+'</b>'+(m[2]?'<span>'+h(m[2].replace(/^:\s*/,''))+'</span>':'')+'</li>';}).join('');};
   return '<article class="pcard" aria-label="'+h(p.name)+' card">'+
-    '<header class="pc-head"><span class="pc-code">'+p.code+'</span><div><'+(linked?'h1':'h2')+' class="pc-name">'+h(p.name)+'</'+(linked?'h1':'h2')+'><p class="pc-job">'+h(p.tag)+'</p></div></header>'+
+    '<header class="pc-head"><span class="pc-code">'+p.code+'</span><div><'+(linked?'h1':'h2')+' class="pc-name">'+h(p.name)+'</'+(linked?'h1':'h2')+'><p class="pc-job">'+h(p.tag)+'</p><p class="pc-exh">Watch: '+h(c.ex[0])+'</p></div></header>'+
+    '<p class="pc-ex"><span>Watch</span> <b>'+h(c.ex[0])+'</b> '+h(c.ex[1])+'</p>'+
     '<section class="pc-sec"><h3>With the ball</h3><ul class="pc-list">'+li(p.on,c.onC)+'</ul></section>'+
     '<section class="pc-sec"><h3>Without it</h3><ul class="pc-list">'+li(p.off,c.offC)+'</ul></section>'+
     '<section class="pc-sec pc-calls"><h3>Your calls</h3><div class="pc-two"><div><p class="pc-k">You say</p><ul class="calls">'+chips(c.say)+'</ul></div><div><p class="pc-k">Listen for</p><ul class="calls hear">'+chips(c.hear)+'</ul></div></div></section>'+

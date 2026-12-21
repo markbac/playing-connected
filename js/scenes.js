@@ -624,7 +624,24 @@ scene('tri',{
         {t:.45,ball:[240,262],CM:[240,262],note:'One touch, back inside. Their press has gone to where the ball was, not where it is.'},
         {t:.6,ball:[250,202],ST2:[250,198],c2:[250,165],note:'Now forward, into the striker, who has dropped off.'},
         {t:.78,ball:[356,162],RM:[356,164],lm:[340,268],note:'One touch, round the corner, for the winger running down the line.'},
-        {t:1,RM:[352,112],ball:[350,108],lb:[326,140],note:'Five passes in about six seconds. Nobody ran more than ten yards, and their press is behind the ball.'}]}
+        {t:1,RM:[352,112],ball:[350,108],lb:[326,140],note:'Five passes in about six seconds. Nobody ran more than ten yards, and their press is behind the ball.'}]},
+    hub:{label:'Through the holding midfielder',dur:11000,
+      links:[{a:'CBR',b:'DM',c:'ok',t0:0,t1:.34},{a:'DM',b:'RB',c:'ok',t0:0,t1:.34},{a:'RB',b:'CBR',c:'ok',t0:0,t1:.34},
+             {a:'RB',b:'RM',c:'ok',t0:.34,t1:.6},{a:'RM',b:'DM',c:'ok',t0:.34,t1:.6},{a:'DM',b:'RB',c:'ok',t0:.34,t1:.6},
+             {a:'LB',b:'LM',c:'ok',t0:.6,t1:.9},{a:'LM',b:'DM',c:'ok',t0:.6,t1:.9},{a:'DM',b:'LB',c:'ok',t0:.6,t1:.9}],
+      keys:[
+        S(S(TR_O,TR_U),{t:0,ball:[262,382],CM:[290,230],s1:[178,318],s2:[275,345],note:'Our centre back has it and their strikers are pressing. The holding midfielder is the hub: every triangle goes through him.'}),
+        {t:.1,ball:[262,382],s2:[268,370],DM:[215,350],note:'Triangle one: centre back, holding midfielder, full back. He shows side-on, in the gap between their strikers.'},
+        {t:.18,ball:[215,350],s1:[190,335],note:'Into the holding midfielder.'},
+        {t:.22,DM:[215,350]},
+        {t:.28,ball:[338,340],RB:[338,340],s2:[285,360],lm:[334,300],note:'One touch out to the full back. Both their strikers are now behind the ball.'},
+        {t:.36,ball:[338,334],RM:[350,270],DM:[240,318],note:'Triangle two: full back, winger, holding midfielder. He moves again to make the angle.'},
+        {t:.44,ball:[350,270],lm:[338,292],note:'Up to the winger.'},
+        {t:.52,ball:[240,318],DM:[240,318],m2:[242,292],note:'One touch, back inside to the holding midfielder. Now they have all moved across to this side.'},
+        {t:.62,ball:[74,318],LB:[74,318],rm:[104,268],note:'So he switches it to the other full back, where there is space.'},
+        {t:.72,ball:[76,312],DM:[180,300],LM:[64,256],note:'Triangle three, on the other side: full back, winger, holding midfielder.'},
+        {t:.82,ball:[64,256],LM:[64,256],note:'Up to the winger, who has dropped to make the angle.'},
+        {t:1,LM:[66,200],ball:[66,196],note:'The ball has been through the holding midfielder three times, and we are past their front two with space down the left.'}]}
   }});
 
 /* ---------- 20. Pressing as a team ---------- */
@@ -736,7 +753,7 @@ scene('cornerA',{
 var CD_P={W:400,H:460,x0:30,x1:370,y0:10,y1:420,openTop:true,box:{bw:190,bh:100,sw:90,sh:32,gw:44}};
 var CD={K:[368,418],A1:[250,318],A2:[204,312],A3:[160,322],A4:[124,316],A5:[210,276],A6:[338,394],
   GK:[196,412],LM:[238,396],ST1:[196,392],DM:[250,340],CBR:[204,334],CBL:[160,344],LB:[124,338],RB:[318,402],CM:[214,298],RM:[120,270],ST2:[200,160],ball:[364,416]};
-var CD_NOTE='Their corner. Two of us guard the near post and the front of the six-yard box. The rest pick up a runner, goal-side. One waits on the edge, and one striker stays up.';
+var CD_NOTE='Their corner. The keeper has chosen no one on the posts this time. Two of us guard the space at the near post and the front of the six-yard box. The rest pick up a runner, goal-side. One waits on the edge, and one striker stays up.';
 scene('cornerD',{
   pitch:CD_P,
   actors:OA('K:LM A1:CB A2:CB A3:ST A4:ST A5:CM A6:FB').concat([{id:'GK',kind:'team',l:'GK'},{id:'LM',kind:'team',l:'LM'},{id:'ST1',kind:'team',l:'ST'},{id:'CBL',kind:'team',l:'CB'},{id:'CBR',kind:'team',l:'CB'},{id:'DM',kind:'team',l:'DM'},{id:'LB',kind:'team',l:'LB'},{id:'RB',kind:'team',l:'RB'},{id:'CM',kind:'team',l:'CM'},{id:'RM',kind:'team',l:'RM'},{id:'ST2',kind:'team',l:'ST'},{id:'ball',kind:'ball'}]),
