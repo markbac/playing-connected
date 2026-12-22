@@ -5,26 +5,26 @@ var ROLES={"GK": {"name": "Goalkeeper", "out": "Organise the team and set the li
 var P={W:420,H:600,x0:40,x1:380,y0:20,y1:580};
 pitch(svg,{W:420,H:600,x0:40,x1:380,y0:20,y1:580,both:true,halfway:true,lanes:true,box:{bw:190,bh:84,sw:90,sh:28,gw:44}});
 var PH=[
- {k:'def',ball:[256,284],label:'They have the ball',note:'They have the ball. We drop together into a compact block: back four around the edge of our box, the holding midfielder in the pocket, the midfield narrow, and the strikers about 15 yards ahead.',
-  pos:{GK:[210,548],LB:[105,478],LCB:[172,490],RCB:[248,490],RB:[315,478],DM:[210,428],LM:[95,378],CM:[190,372],RM:[325,380],ST1:[170,302],ST2:[245,306]}},
+ {k:'def',ball:[256,284],label:'They have the ball',note:'They have the ball. We drop together into a compact block: the back four in one line about 25 yards from goal, the holding midfielder in the pocket in front of them, the midfield narrow, and the strikers just inside our half. If they get closer, the whole block drops together towards the edge of our box.',
+  pos:{GK:[210,520],LB:[105,424],LCB:[172,428],RCB:[248,428],RB:[315,424],DM:[210,384],LM:[98,352],CM:[196,342],RM:[322,354],ST1:[178,298],ST2:[236,306]}},
  {k:'build',ball:[224,536],label:'We build from the back',note:'We have the ball and are building. The back four spread, the keeper is in play, the holding midfielder offers in the pocket, the wide players stay high and wide, one striker drops into our half and the other stays near halfway.',
   pos:{GK:[210,545],LB:[65,462],LCB:[150,498],RCB:[270,498],RB:[355,458],DM:[210,422],LM:[70,302],CM:[258,352],RM:[352,300],ST1:[182,335],ST2:[238,288]}},
- {k:'att',ball:[366,151],label:'We attack with a safety net',note:'We are attacking down the right. The winger has it wide, the full back overlaps, the strikers go to the near post and penalty spot, the far-side winger comes in to the far post and the central midfielder arrives on the edge of the area. Centre backs, holding midfielder and left back stay back.',
+ {k:'att',ball:[366,151],label:'We attack with a safety net',note:'We are attacking down the right. The winger has it wide, the full back backs him up from behind, the strikers go to the near post and penalty spot, the far-side winger comes in to the far post and the central midfielder arrives on the edge of the area. Centre backs, holding midfielder and left back stay back.',
   pos:{GK:[210,478],LB:[105,378],LCB:[168,390],RCB:[252,390],RB:[342,232],DM:[210,340],LM:[145,82],CM:[228,172],RM:[352,160],ST1:[212,98],ST2:[276,76]}}
 ];
 /* The opposition attack down the screen, so their right side is on our left.
    Each shape lists eleven players in the same order for every phase: [label,x,y]. */
 var OPP={
  '442':{label:'4-4-2',note:'Like for like: every player has a direct opponent. Our holding midfielder is the free player between their strikers and their midfield, so get the ball to him.',
-  def:[['GK',210,40],['RB',85,170],['CB',165,150],['CB',255,150],['LB',335,172],['RM',75,330],['CM',175,262],['CM',250,272],['LM',345,320],['ST',160,440],['ST',262,445]],
+  def:[['GK',210,40],['RB',85,170],['CB',165,150],['CB',255,150],['LB',335,172],['RM',75,330],['CM',175,262],['CM',250,272],['LM',345,320],['ST',140,404],['ST',282,406]],
   build:[['GK',210,60],['RB',90,245],['CB',170,235],['CB',250,232],['LB',330,245],['RM',85,360],['CM',170,375],['CM',250,385],['LM',338,365],['ST',175,455],['ST',250,452]],
   att:[['GK',210,36],['RB',118,72],['CB',180,62],['CB',242,60],['LB',338,128],['RM',140,165],['CM',190,140],['CM',262,158],['LM',310,178],['ST',190,268],['ST',250,276]]},
  '433':{label:'4-3-3',note:'Three in central midfield against our two. When they have the ball our far-side winger tucks in and our strikers screen their holding player. Their wingers pin our full backs, so only one full back goes forward.',
-  def:[['GK',210,40],['RB',80,200],['CB',165,150],['CB',255,150],['LB',340,205],['DM',210,215],['CM',150,275],['CM',250,272],['RW',72,420],['ST',215,460],['LW',348,420]],
+  def:[['GK',210,40],['RB',80,200],['CB',165,150],['CB',255,150],['LB',340,205],['DM',210,215],['CM',150,275],['CM',250,272],['RW',72,390],['ST',236,404],['LW',348,392]],
   build:[['GK',210,60],['RB',85,250],['CB',170,232],['CB',250,230],['LB',335,250],['DM',215,328],['CM',160,372],['CM',270,382],['RW',110,450],['ST',210,470],['LW',310,450]],
   att:[['GK',210,36],['RB',118,72],['CB',180,62],['CB',242,60],['LB',338,128],['DM',190,145],['CM',140,175],['CM',272,150],['RW',100,262],['ST',215,272],['LW',318,268]]},
  '352':{label:'3-5-2',note:'Three centre backs against our two strikers, and wing backs for width. Our wide midfielders track their wing backs. When we build, only their two strikers press our back four, so a full back is nearly always free.',
-  def:[['GK',210,40],['CB',140,165],['CB',210,150],['CB',280,165],['RWB',65,330],['CM',155,270],['DM',210,220],['CM',250,272],['LWB',355,320],['ST',175,445],['ST',255,448]],
+  def:[['GK',210,40],['CB',140,165],['CB',210,150],['CB',280,165],['RWB',65,330],['CM',155,270],['DM',210,220],['CM',250,272],['LWB',355,320],['ST',140,404],['ST',282,406]],
   build:[['GK',210,60],['CB',140,240],['CB',210,228],['CB',280,240],['RWB',80,360],['CM',165,375],['DM',215,328],['CM',272,385],['LWB',345,365],['ST',170,455],['ST',252,452]],
   att:[['GK',210,36],['CB',175,70],['CB',236,58],['CB',300,100],['RWB',110,110],['CM',180,160],['DM',250,138],['CM',305,188],['LWB',345,128],['ST',200,262],['ST',255,270]]}
 };

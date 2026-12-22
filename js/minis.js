@@ -1,6 +1,6 @@
 /* Small still diagrams for the Concepts cards. Each <svg data-mini="name"> is drawn from a spec below.
    The viewBox is 240 x 150 and we attack up the page.
-   us/them: [x, y, label]. pass: [x1,y1,x2,y2] (solid arrow). run: [x1,y1,cx,cy,x2,y2] (dashed curved arrow).
+   us/them: [x, y, label]. pass: [x1,y1,x2,y2] (solid arrow). run: [x1,y1,cx,cy,x2,y2] (dashed curved arrow; add 'both' for a head at each end).
    line: [x1,y1,x2,y2,'dash'|'solid'|'link']. txt: [x, y, text]. shade: [x, y, w, h]. goal: draw their box at the top. goalB: our box at the bottom.
    area: dashed grid [x,y,w,h]. mg: small goal [x,y,w,h]. n: neutral player or coach [x,y,label]. */
 (function(){
@@ -34,7 +34,7 @@ var M={
     txt:[[140,76,'delay','start'],[64,120,'cover','middle'],[176,128,'balance','middle']]},
   holdline:{them:[[70,40],[160,34]],us:[[44,84,'LB'],[96,86,'CB'],[148,86,'CB'],[198,84,'RB']],
     line:[[20,86,222,86,'dash']],pass:[],
-    run:[[44,84,44,76,44,66],[96,86,96,78,96,68],[148,86,148,78,148,68],[198,84,198,76,198,66]],
+    run:[[44,62,44,84,44,106,'both'],[96,64,96,86,96,108,'both'],[148,64,148,86,148,108,'both'],[198,62,198,84,198,106,'both']],
     txt:[[120,124,'one line: drop together, step together','middle']]},
   outside:{line:[[12,8,12,146,'solid']],them:[[78,70]],us:[[100,92,'LB'],[138,112,'DM']],ball:[89,61],
     run:[[78,70,52,52,30,26]],txt:[[230,62,'show him down the line','end']]},
@@ -58,27 +58,27 @@ var M={
     pass:[[152,48,194,56]],run:[[140,88,168,84,176,64],[206,110,214,88,208,70]],ball:[200,62],
     txt:[[16,144,'trigger: the pass to their full back','start']]},
   dover:{goal:true,area:[[6,6,96,140]],them:[[60,44],[150,30],[120,14]],us:[[52,74,'LM'],[30,120,'LB'],[140,52,'ST']],
-    run:[[30,120,10,70,24,30],[52,74,70,66,84,56]],pass:[[86,52,34,30]],ball:[63,77],
+    run:[[30,120,10,70,24,30],[52,74,70,66,84,56]],pass:[[84,56,36,30]],ball:[63,77],
     txt:[[230,140,'carry in, he goes round','end']]},
   dpair:{goal:true,line:[[20,50,220,50,'dash']],them:[[96,46],[150,46],[120,14]],
     us:[[104,76,'ST'],[152,74,'ST'],[124,130,'CM']],run:[[104,76,92,92,100,104],[152,74,196,62,174,30]],pass:[[128,124,168,38]],ball:[135,129],
     txt:[[230,98,'one short, one long','end']]},
   dline:{goalB:true,n:[[120,14,'P']],them:[[64,52],[120,48],[178,54]],
     line:[[20,74,220,74,'dash']],us:[[44,76,'LB'],[96,78,'CB'],[146,78,'CB'],[196,76,'RB']],
-    run:[[96,86,96,96,96,98],[146,86,146,96,146,98]],
-    txt:[[232,96,'Step! Drop!','end'],[12,28,'one voice runs the line','start']]},
+    run:[[96,58,96,78,96,99,'both'],[146,58,146,78,146,99,'both']],
+    txt:[[232,98,'Step! Drop!','end'],[12,28,'one voice runs the line','start']]},
   dsix:{line:[[0,75,240,75,'solid']],them:[[70,58],[150,52],[190,90],[60,110]],
     us:[[120,96,''],[100,42,'ST'],[176,30,'ST'],[40,70,'LM'],[210,64,'RM']],ball:[126,98],pass:[[124,90,104,50],[108,40,168,30]],
     run:[[40,70,30,40,52,20],[210,64,220,40,206,22]],txt:[[8,130,'win it: score in 6 passes','start'],[8,144,'lose it: win it back in 6 seconds','start']]},
-  drecover:{goalB:true,them:[[96,40],[156,44]],us:[[106,62,''],[170,64,''],[128,14,'DM']],ball:[89,47],
-    run:[[106,62,92,92,108,112],[170,64,166,96,148,112],[128,14,140,40,126,82]],txt:[[236,14,'turn, run inside his line','end']]},
+  drecover:{goalB:true,them:[[96,40],[156,44]],us:[[120,44,''],[180,46,''],[128,14,'DM']],ball:[89,47],
+    run:[[120,44,98,84,108,112],[180,46,170,92,148,112],[128,14,140,40,126,82]],txt:[[8,142,'turn, run inside his line','start']]},
   dcorner:{goal:true,n:[[226,12,'']],us:[[150,66,''],[124,72,''],[96,68,''],[120,104,'']],them:[[106,28],[128,26],[150,30],[92,36]],
     run:[[150,66,150,46,144,22],[124,72,124,50,120,32],[96,68,90,44,94,22]],ball:[216,16],
     txt:[[120,128,'edge of the box: the second ball','middle']]},
   rondo5:{area:[[64,24,112,108]],us:[[120,24,''],[176,60,''],[166,132,''],[74,132,''],[64,62,'']],them:[[108,80],[140,90]],
-    pass:[[166,128,128,30]],ball:[162,128],txt:[[230,144,'split pass: 1 point','end']]},
+    pass:[[166,128,128,30]],ball:[162,128],txt:[[8,14,'split pass: 1 point','start']]},
   rondodm:{area:[[64,24,112,108]],us:[[120,24,''],[176,78,''],[120,132,''],[64,78,''],[120,78,'DM']],them:[[94,56],[146,100]],
-    pass:[[120,124,120,86],[128,74,168,78]],ball:[122,128],line:[[64,78,120,78,'link'],[120,24,120,78,'link']],txt:[[230,144,'through the middle: 2 points','end']]},
+    pass:[[120,124,120,86],[128,74,168,78]],ball:[122,128],line:[[64,78,120,78,'link'],[120,24,120,78,'link']],txt:[[8,14,'through the','start'],[8,27,'middle: 2 points','start']]},
   rondotr:{area:[[10,30,96,90],[134,30,96,90]],us:[[20,40,''],[96,40,''],[96,110,''],[20,110,''],[40,86,'']],them:[[164,60],[200,90],[52,58],[72,80]],
     pass:[[60,62,150,66]],ball:[58,66],txt:[[120,142,'win it, play it into the other box','middle']]},
   curved:{line:[[16,56,224,56,'dash']],them:[[56,56],[110,56],[196,58]],us:[[206,82,'ST'],[64,130,'CM']],
@@ -99,7 +99,7 @@ function el(p,t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttr
   if(m.shade)el(svg,'rect',{x:m.shade[0],y:m.shade[1],width:m.shade[2],height:m.shade[3],rx:6,fill:'rgba(255,210,63,.16)'});
   (m.line||[]).forEach(function(l){var s=l[4]==='link'?{stroke:'#6ee7a8','stroke-width':2,'stroke-dasharray':'5 4'}:l[4]==='dash'?{stroke:'rgba(255,255,255,.6)','stroke-width':1.6,'stroke-dasharray':'6 5'}:{stroke:'rgba(255,255,255,.75)','stroke-width':2};
     s.x1=l[0];s.y1=l[1];s.x2=l[2];s.y2=l[3];el(svg,'line',s);});
-  (m.run||[]).forEach(function(r){el(svg,'path',{d:'M'+r[0]+' '+r[1]+'Q'+r[2]+' '+r[3]+' '+r[4]+' '+r[5],fill:'none',stroke:'#fff','stroke-width':2,'stroke-dasharray':'3 4','stroke-linecap':'round','marker-end':'url(#'+id+')'});});
+  (m.run||[]).forEach(function(r){var a={d:'M'+r[0]+' '+r[1]+'Q'+r[2]+' '+r[3]+' '+r[4]+' '+r[5],fill:'none',stroke:'#fff','stroke-width':2,'stroke-dasharray':'3 4','stroke-linecap':'round','marker-end':'url(#'+id+')'};if(r[6]==='both')a['marker-start']='url(#'+id+')';el(svg,'path',a);});
   (m.pass||[]).forEach(function(p){el(svg,'line',{x1:p[0],y1:p[1],x2:p[2],y2:p[3],stroke:'#fff','stroke-width':2.2,'marker-end':'url(#'+id+')'});});
   function dot(p,team){var g=el(svg,'g',{transform:'translate('+p[0]+' '+p[1]+')'});
     el(g,'circle',{r:9,fill:team?'#ffd23f':'#8fc8ff',stroke:team?'#3a2f00':'#0d2a4a','stroke-width':1.4});
