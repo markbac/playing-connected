@@ -201,3 +201,9 @@ h3.sub2{scroll-margin-top:calc(var(--tabs-h,0px) + 16px)}
 .week{max-width:860px;margin-top:12px}
 .week .msg{font:700 26px/1.15 var(--display);margin:0}
 .week .trains{margin:0;font-size:14px;color:var(--muted)}
+/* who does what, under each animation */
+.whos{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px 32px;border-top:1px solid var(--line);padding-top:14px}
+.whos>p{margin:0;align-self:start}
+.who{max-width:70ch;scroll-margin-top:calc(var(--tabs-h,62px) + 10px)}
+.who h4{font:700 21px/1.1 var(--display);margin:0 0 6px;color:var(--brand)}
+.who p{margin:0 0 6px}

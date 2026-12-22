@@ -79,7 +79,7 @@ var TERMS=[[/\bzones? 13\b/i,'c-zone-13'],[/\bzones? 14\b/i,'c-zone-14'],[/\bzon
 [/\b(?:near|far) post\b/i,'c-near-far'],[/\bbox runs?\b/i,'c-box-runs'],[/\boverloads?\b/i,'c-overload'],[/\bpositional play\b/i,'c-positional-play'],[/\b(?:triangles?|diamonds?)\b/i,'c-triangles'],
 [/\bcompact(?:ness)?\b/i,'c-compactness'],[/\bdelay(?:s|ing)?\b/i,'c-delay'],[/\bcover\b/i,'c-cover'],[/\btarget player\b/i,'c-target'],[/\bregain\b/i,'c-regain'],[/\bcounter-attack\b/i,'c-counter'],[/\bcohesion\b/i,'c-cohesion'],
 [/\b(?:pressing|press)\b/i,'c-pressing'],[/\bshow(?:ing)? (?:them |him )?outside\b/i,'c-show-outside'],[/\bplay(?:ing)? out from the back\b/i,'c-playing-out'],[/\bwidth\b/i,'c-width'],[/\bpenetration\b/i,'c-penetration'],[/\bgoal-side\b/i,'c-goal-side'],[/\bfirst touch\b/i,'c-first-touch'],[/\bthrough balls?\b/i,'c-through-ball'],[/\bfree player\b/i,'c-free-player']];
-var SEL='.demo-text p,.demo-text li,.card p,.gapb,.gmc p,.method p,.games li,.ask li,.mday li,.pat dd,.trans p,.pcol dd,.advice,.sec>.intro';
+var SEL='.demo-text p,.whos p,.demo-text li,.card p,.gapb,.gmc p,.method p,.games li,.ask li,.mday li,.pat dd,.trans p,.pcol dd,.advice,.sec>.intro';
 var CONT='.demo,.card,.pat,.gaprow,.gmc,.mday,.trans,.method,.ask li,.games li,.pcol,section';
 [].slice.call(document.querySelectorAll('.panel')).forEach(function(panel){if(panel.id==='p-concepts')return;
   var used=new WeakMap();
