@@ -5,6 +5,14 @@
    area: dashed grid [x,y,w,h]. mg: small goal [x,y,w,h]. n: neutral player or coach [x,y,label]. */
 (function(){
 var M={
+  checkaway:{us:[[60,128,'CB'],[130,64,'CM']],them:[[208,24]],run:[[130,64,150,36,184,28],[186,34,186,84,122,98]],pass:[[68,123,108,104]],ball:[71,121],
+    txt:[[230,134,'away first, then short','end']]},
+  decoy:{line:[[12,8,12,146,'solid']],us:[[44,80,'LM'],[36,132,'LB']],them:[[66,60]],
+    run:[[44,80,76,84,118,64],[66,60,96,52,122,46],[36,132,20,92,28,26]],txt:[[226,112,'he takes the defender,','end'],[226,130,'the space is behind him','end']]},
+  goalside:{goalB:true,them:[[120,34]],us:[[120,68,'CB']],ball:[131,25],line:[[120,34,120,132,'dash']],
+    txt:[[230,66,'between him','end'],[230,80,'and our goal','end']]},
+  shadow:{them:[[70,30,'CB'],[132,92,'DM'],[196,40,'LB']],us:[[96,56,'ST']],ball:[80,38],run:[[128,34,122,56,101,57]],
+    shade:[104,64,46,46],txt:[[230,134,'the pass to their DM is blocked','end']]},
   between:{shade:[14,48,212,44],
     them:[[48,36],[98,32],[142,32],[192,36],[48,104],[98,108],[142,108],[192,104]],
     us:[[120,70,'CM'],[118,138,'CB']],pass:[[118,128,119,82]],ball:[130,80],

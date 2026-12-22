@@ -1,8 +1,8 @@
 (function(){
 /* ---------- contents: a sidebar on wide screens, a sheet on phones and tablets ---------- */
-var LABELS={'p-start':'Start here','p-442':'Our 4-4-2','p-habits':'Where we are','p-with':'With the ball','p-pat':'Patterns','p-without':'Without the ball','p-trans':'Transitions','p-rest':'Restarts','p-concepts':'Concepts','p-train':'Practise'};
-var GROUPS=[['Start',['p-start','p-442','p-habits']],['Our game',['p-with','p-pat','p-without','p-trans','p-rest']],['Look it up',['p-concepts','p-train']]];
-var SKIP={'with':1,'patsec':1,'without':1,'transsec':1,'restarts':1,'glossary':1,'four':1};
+var LABELS={'p-start':'Start here','p-plan':'Six-week plan','p-442':'Our 4-4-2','p-habits':'Where we are','p-with':'With the ball','p-pat':'Patterns','p-without':'Without the ball','p-trans':'Transitions','p-rest':'Restarts','p-concepts':'Concepts','p-train':'Practise'};
+var GROUPS=[['Start',['p-start','p-plan','p-442','p-habits']],['Our game',['p-with','p-pat','p-without','p-trans','p-rest']],['Look it up',['p-concepts','p-train']]];
+var SKIP={'with':1,'patsec':1,'without':1,'transsec':1,'restarts':1,'glossary':1,'plan':1,'four':1};
 var panels=[].slice.call(document.querySelectorAll('.panel')),order=panels.map(function(p){return p.id;});
 var main=document.getElementById('main'),mbar=document.getElementById('mbar'),where=mbar&&mbar.querySelector('.mbar-where');
 var sheet=document.getElementById('toc-sheet'),still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -78,7 +78,7 @@ var TERMS=[[/\bzones? 13\b/i,'c-zone-13'],[/\bzones? 14\b/i,'c-zone-14'],[/\bzon
 [/\bthird[- ]man\b/i,'c-third-man'],[/\b(?:give and go|wall pass(?:es)?)\b/i,'c-give-go'],[/\bunderlap(?:s|ping)?\b/i,'c-underlap'],[/\bsafe side\b/i,'c-safe-side'],[/\boutnumbered\b/i,'c-outnumbered'],[/\b(?:knock-?downs?|flick-?ons?)\b/i,'c-knock-down'],[/\bcurved runs?\b/i,'c-curved-run'],[/\brecovery runs?\b/i,'c-recovery-run'],[/\bhold-?up play\b/i,'c-hold-up'],[/\b(?:offside line|hold(?:ing)? the line)\b/i,'c-offside-line'],[/\boverlap(?:s|ping)?\b/i,'c-overlap'],[/\bswitch(?:ing)? the play\b/i,'c-switch'],[/\bcut-?backs?\b/i,'c-cut-back'],
 [/\b(?:near|far) post\b/i,'c-near-far'],[/\bbox runs?\b/i,'c-box-runs'],[/\boverloads?\b/i,'c-overload'],[/\bpositional play\b/i,'c-positional-play'],[/\b(?:triangles?|diamonds?)\b/i,'c-triangles'],
 [/\bcompact(?:ness)?\b/i,'c-compactness'],[/\bdelay(?:s|ing)?\b/i,'c-delay'],[/\bcover\b/i,'c-cover'],[/\btarget player\b/i,'c-target'],[/\bregain\b/i,'c-regain'],[/\bcounter-attack\b/i,'c-counter'],[/\bcohesion\b/i,'c-cohesion'],
-[/\b(?:pressing|press)\b/i,'c-pressing'],[/\bshow(?:ing)? (?:them |him )?outside\b/i,'c-show-outside'],[/\bplay(?:ing)? out from the back\b/i,'c-playing-out'],[/\bwidth\b/i,'c-width'],[/\bpenetration\b/i,'c-penetration']];
+[/\b(?:pressing|press)\b/i,'c-pressing'],[/\bshow(?:ing)? (?:them |him )?outside\b/i,'c-show-outside'],[/\bplay(?:ing)? out from the back\b/i,'c-playing-out'],[/\bwidth\b/i,'c-width'],[/\bpenetration\b/i,'c-penetration'],[/\bgoal-side\b/i,'c-goal-side'],[/\bfirst touch\b/i,'c-first-touch'],[/\bthrough balls?\b/i,'c-through-ball'],[/\bfree player\b/i,'c-free-player']];
 var SEL='.demo-text p,.demo-text li,.card p,.gapb,.gmc p,.method p,.games li,.ask li,.mday li,.pat dd,.trans p,.pcol dd,.advice,.sec>.intro';
 var CONT='.demo,.card,.pat,.gaprow,.gmc,.mday,.trans,.method,.ask li,.games li,.pcol,section';
 [].slice.call(document.querySelectorAll('.panel')).forEach(function(panel){if(panel.id==='p-concepts')return;

@@ -165,8 +165,7 @@ h3.sub2{scroll-margin-top:calc(var(--tabs-h,0px) + 16px)}
 .sheet .toc-x{width:44px;height:44px}
 .sheet .toc-t{padding:10px 12px}
 /* ---------- concepts, as a read ---------- */
-#glossary .sub2{margin-top:44px;padding-top:22px;border-top:2px solid var(--brand)}
-#glossary .jump+.sub2{margin-top:22px}
+#p-concepts .sub2,.tier>.sub2,#plan .sub2{margin-top:44px;padding-top:22px;border-top:2px solid var(--brand)}
 .cg-sub{font:700 24px/1.1 var(--display);text-transform:uppercase;margin:26px 0 4px;color:var(--ink)}
 .cg-lead{max-width:62ch;margin:0 0 14px;color:var(--muted)}
 .cg-sub+.cgrid{margin-top:12px}
@@ -179,3 +178,26 @@ h3.sub2{scroll-margin-top:calc(var(--tabs-h,0px) + 16px)}
 .drill ul{margin:4px 0 0;padding-left:18px}
 .drill .cmini{max-width:420px}
 .demo-text .seeit+.seeit,.demo-text .seeit{margin-right:6px}
+
+/* concepts: how it goes wrong, and what goes with it */
+.concept .wrong,.concept .with{font-size:15px;line-height:1.45}
+.concept .wrong{border-left:4px solid var(--warn);padding-left:10px}
+.concept .with{color:var(--muted)}
+.concept .with a{color:var(--brand)}
+/* four rules, with the habits beneath */
+.tier-why{max-width:62ch;margin:0 0 4px}
+.tier .cg-sub{font-size:20px;margin:18px 0 8px}
+.habit{margin:0 0 10px;max-width:860px}
+.habit summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:12px;font:700 22px/1.1 var(--display);list-style:none}
+.habit summary::-webkit-details-marker{display:none}
+.habit summary::after{content:"";margin-left:auto;flex:0 0 auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.habit[open] summary::after{transform:rotate(-135deg)}
+.hn{color:var(--brand)}
+/* six-week plan */
+.weeks{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;max-width:860px}
+.weeks a{display:flex;flex-direction:column;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none}
+.weeks a:hover{border-color:var(--brand)}
+.weeks b{font:700 20px/1.1 var(--display);text-transform:uppercase;color:var(--brand)}
+.week{max-width:860px;margin-top:12px}
+.week .msg{font:700 26px/1.15 var(--display);margin:0}
+.week .trains{margin:0;font-size:14px;color:var(--muted)}
