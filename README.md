@@ -17,7 +17,7 @@ Plain static site: open `index.html` in a browser, or serve the folder with any 
 | `js/scenes.js` | Animated scenes (delay, play out, scan, carry, patterns, box, transitions, restarts, switch, full back and winger, outnumbered) |
 | `js/risk-and-map.js` | "Where to take risks" slider and the pitch-zones map |
 | `js/formation.js` | "Our 4-4-2" phases and player roles |
-| `js/tabs.js` | Tab navigation and automatic links to the Concepts tab |
+| `js/tabs.js` | Tab navigation and automatic links to the Principles of play tab |
 
 `player.html` is the player version: tap a position for that player's job, written to them, and a "What would you do?" challenge (`js/player.js`, `css/player.css`). It reuses the scene data from `js/scenes.js`.
 
@@ -27,4 +27,16 @@ Triangles, pressing as a team, the fast counter-attack, recovery runs, our corne
 
 The player page also has a card for each position (job, three things with the ball, three without, calls to make and listen for, partner, and one "never"), with links to the animations that show each point. `#/team` is the whole plan on one page with the match-day checklist, and `#/print` lays out all seven cards plus the team rules on one landscape A4 sheet. The coach's Start here tab opens with the same one-page summary.
 
-Navigation: on wide screens a contents sidebar (js/tabs.js) lists every section, grouped, and opens the current one to show its topics, highlighting the one you are reading. On phones and tablets a slim bar shows where you are and opens the same contents as a sheet. Concepts reads as a guided sequence, with small still diagrams drawn by js/minis.js.
+Navigation: on wide screens a contents sidebar (js/tabs.js) lists every section, grouped, and opens the current one to show its topics, highlighting the one you are reading. On phones and tablets a slim bar shows where you are and opens the same contents as a sheet. Principles of play reads as a guided sequence, with small still diagrams drawn by js/minis.js.
+
+## PDFs
+
+`pdf/` holds three documents made from the site itself: the coaches' notes, the players' guide and Principles of play. After changing the site, rebuild them with:
+
+    python tools/make_pdfs.py
+
+It needs Google Chrome and `pip install pymupdf`. Each animation becomes one still per version, with its captions as numbered steps. `tools/handout.js` and `tools/handout.css` do the conversion and are never loaded by the site.
+
+## Hosting it yourself
+
+`tools/deploy.sh user@host` copies the last commit to `/opt/stacks/football` on a Docker host and serves it with nginx on port 8103.

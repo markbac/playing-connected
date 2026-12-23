@@ -1,0 +1,138 @@
+/* A4 layout for the PDFs. Loaded only by tools/make_pdfs.py. */
+@page{size:A4;margin:15mm 14mm 16mm;
+  @bottom-left{content:"Playing connected";font:600 8pt Barlow,Arial,sans-serif;color:#4b5c52}
+  @bottom-right{content:counter(page);font:600 9pt Barlow,Arial,sans-serif;color:#15231b}}
+@page:first{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+:root{color-scheme:light;--bg:#fff;--surface:#fff}
+html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10pt;line-height:1.42}
+.handout{display:block}
+.handout h2,.handout h3,.handout h4{break-after:avoid}
+.handout p,.handout li,.handout dd{orphans:3;widows:3}
+.handout .content{display:block;padding:0;max-width:none}
+.handout .intro{max-width:none;font-size:10.5pt;margin:0 0 4mm}
+.handout .sec{padding:0;margin:0 0 7mm}
+.handout .big{font-size:27pt;line-height:1;margin:0 0 3mm}
+.handout .sub2{font-size:16pt;margin:6mm 0 2.5mm;padding-top:0;border:0}
+.handout .panel{break-before:page}
+.handout .cover+main>.panel:first-child{break-before:auto}
+.handout .tag,.handout .ptag{font-size:8pt}
+.handout a{color:var(--brand)}
+/* cover */
+.cover{break-after:page;padding:0 18mm 12mm;min-height:296mm;display:flex;flex-direction:column}
+.band{background:#16402d;color:#f5f2ea;margin:0 -18mm 9mm;padding:22mm 18mm 13mm}
+.band h1{font:700 54pt/.95 var(--display);text-transform:uppercase;margin:0 0 4mm;color:#fff}
+.band .kick{margin:0 0 4mm;color:#ffd23f;font:600 10pt var(--body);letter-spacing:.06em;text-transform:uppercase}
+.band .lede{margin:0;font-size:14pt;line-height:1.35;max-width:140mm;color:#f5f2ea}
+.cin{margin:0 0 2.5mm;max-width:155mm;font-size:10.5pt}
+.ctoc{font:700 18pt/1 var(--display);text-transform:uppercase;margin:5mm 0 3mm}
+.toclist{list-style:none;margin:0;padding:0;columns:2;column-gap:10mm;font-size:9.4pt;line-height:1.36}
+.toclist .t{font-weight:600;margin-top:1.4mm;break-after:avoid}.toclist .s{padding-left:4mm}
+.players .toclist .t{break-after:auto;font-size:11pt}
+.toclist li,.ixl li{break-inside:avoid}
+.handout .toclist a,.handout .ixl a{display:flex;align-items:baseline;gap:1.5mm;color:inherit;text-decoration:none}
+.toclist i,.ixl i{flex:1;border-bottom:.25mm dotted #8a978e}
+.pgno{font-variant-numeric:tabular-nums}
+.cfoot{margin:auto 0 0;padding-top:6mm;color:var(--muted);font-size:8.5pt}
+/* moves */
+.handout .demo{display:block;padding:0;margin:0 0 6mm;border:0}
+.handout .demo-text{display:block}
+.handout .demo-text h3{font-size:20pt;margin:0 0 1.5mm}
+.handout .demo-text p{margin:0 0 1.8mm}.handout .demo-text ul{margin:0 0 2mm}.handout .demo-text li{margin:0 0 .8mm}
+.coaches .demo[id]{break-before:page}
+.coaches .sec>.big+.intro+.demo[id],.coaches .sec>.big+.demo[id],.coaches .hkey+.demo[id]{break-before:auto}
+.stills{display:grid;gap:4mm 6mm;margin:3mm 0 0;align-items:start}
+.stills.n1,.stills.n2,.stills.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stills.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm}
+.still{margin:0;break-inside:avoid}
+.still figcaption{font:700 13pt/1.1 var(--display);color:var(--brand);margin:0 0 1.2mm}
+.still svg{display:block;width:100%;max-width:var(--pw,72mm);height:auto;border-radius:2mm}
+.stills.n4 .still svg{max-width:var(--pw,56mm)}
+.stills.n7{grid-template-columns:repeat(4,minmax(0,1fr));gap:4mm 3mm}
+.players .stills.n4 .still svg{max-width:66mm}
+.still .cap{margin:1.5mm 0 0;font-size:8.8pt;line-height:1.35}
+.steps{margin:1.5mm 0 0;padding-left:4.6mm;font-size:8.7pt;line-height:1.33}.steps li{margin:0 0 .5mm}
+.steps li::marker{font-weight:700;color:var(--brand)}
+.handout .pl .dot{r:13.5px}.handout .pl .lab2{font-size:11.5px}
+.run{fill:none;stroke-width:2;opacity:.6}.run.team{stroke:#ffd23f}.run.opp{stroke:#8fc8ff}
+.handout .trail{stroke:#fff;stroke-width:2.6;stroke-dasharray:3 5}
+.ball0{fill:none;stroke:#fff;stroke-width:1.6}
+.youring{fill:none;stroke:#fff;stroke-width:3.4}
+.hsub{font:700 14pt/1.1 var(--display);margin:5mm 0 1.5mm}
+.brk{break-before:page}
+.roles{columns:2;column-gap:7mm;font-size:8.8pt;line-height:1.34;margin-top:3mm}
+.role{break-inside:avoid;border-left:1mm solid var(--brand);padding:0 0 0 3mm;margin:0 0 3.5mm}
+.role h4{font:700 13pt/1.1 var(--display);text-transform:uppercase;margin:0 0 .8mm}.role p{margin:0 0 .8mm}
+.handout .lab{display:block;font:600 7.4pt var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--brand);margin:0}
+.handout .whos{display:block;border-top:.25mm solid var(--line);margin-top:3.5mm;padding-top:2.5mm;break-inside:avoid}
+.handout .who{max-width:none;margin:0 0 2mm;break-inside:avoid}.handout .who h4{font-size:12.5pt;margin:0 0 .6mm}.handout .who p{margin:0 0 .6mm;font-size:9.2pt}
+.hkey{display:flex;flex-wrap:wrap;align-items:center;gap:1mm 4mm;font-size:8.6pt;color:var(--muted);margin:0 0 5mm;padding:2mm 3mm;border:.25mm solid var(--line);border-radius:2mm}
+.k{display:inline-block;width:3mm;height:3mm;border-radius:50%;border:.3mm solid #111;margin-right:1.2mm;vertical-align:-.4mm}
+.k.us{background:#ffd23f}.k.them{background:#8fc8ff}.k.ball{background:#fff;width:2.2mm;height:2.2mm}
+.kl{display:inline-block;width:8mm;border-top:.6mm dotted #4b5c52;margin-right:1.2mm;vertical-align:1mm}.kl.r{border-top-style:solid;border-color:#c9a21c}
+/* cards and lists */
+.handout .seeit{display:inline-block;font:600 8.6pt var(--body);min-height:0;line-height:1.3;padding:.4mm 2.2mm;border:.25mm solid var(--brand);border-radius:4mm;color:var(--brand);text-decoration:none;background:none}
+.handout small{font-size:inherit;font-weight:500}
+.handout .cards,.handout .cgrid,.handout .cols{display:block;columns:2;column-gap:5mm}
+.handout .card,.handout .concept,.handout .pcol{display:block;break-inside:avoid;margin:0 0 4mm;padding:3mm 3.6mm;border-radius:2mm}
+.handout .card>*,.handout .concept>*{margin:0 0 1.6mm}
+.handout .card h3,.handout .concept h4{font-size:14pt}.handout .concept .wrong,.handout .concept .with{font-size:9pt}
+.handout .concept a:not(.seeit){text-decoration:none}
+.handout .cmini svg{max-width:78mm;margin:0 auto}
+.handout .cg-sub{font-size:15pt;margin:4mm 0 1mm}.handout .cg-lead{margin:0 0 2.5mm;max-width:none}
+.principles #principles,.principles #reference,.principles #map,.principles .index,.principles #cg-1,.principles #cg-2,.principles #cg-3{break-before:page}
+.principles .demo{display:grid;grid-template-columns:1fr 78mm;gap:6mm}.principles .demo-fig{position:static}
+.handout .gm{max-width:none;gap:3mm;grid-template-columns:repeat(3,1fr);grid-template-areas:". top ." "left mid right" ". bottom ."}
+.handout .gmc{padding:3mm}.handout .gmc h3{font-size:13pt}.handout .gmc p{font-size:9.2pt}
+.handout .trans{break-inside:avoid;padding:3mm 4mm}
+.handout .pat{display:block;break-inside:avoid;padding:3mm 4mm;margin:0 0 5mm}.handout .patgrid{display:block}
+.handout .pat h3{font-size:16pt;margin:0 0 1mm}
+.handout .drill .cmini{float:right;width:70mm;margin:0 0 2mm 5mm}.handout .drill::after{content:"";display:block;clear:both}
+.handout .pat dl{display:block;margin:1.5mm 0 0}.handout .pat dl>div{display:block;margin:0 0 1.4mm}.handout .pat dt{font-size:12pt;margin:0}.handout .pat dd{margin:0;font-size:9.4pt}
+.handout .games{max-width:none;gap:2mm;margin:0 0 4mm}.handout .games li{break-inside:avoid}
+.handout .method{max-width:none;padding:3mm 4mm}
+.handout .rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm;margin:0 0 5mm;padding:0}
+.handout .rule{break-inside:avoid;margin:0;padding:3mm;box-shadow:none;background:#fff;color:var(--ink);border:.25mm solid var(--line);border-top:1.2mm solid #ffd23f;border-radius:2mm}
+.handout .rule h2{font-size:13pt;margin:0 0 1mm;color:var(--ink)}.handout .rule p{font-size:8.8pt;margin:0;color:var(--ink)}
+.handout .mday{max-width:none}
+.handout .phases{max-width:none}.handout .phases>div{break-inside:avoid;padding:2.2mm 4mm}.handout .phases dt{font-size:12.5pt}
+.handout .habit,.handout .week,.handout .gaprow,.handout .weeks li{break-inside:avoid;max-width:none}
+.handout .habit summary::after{display:none}.handout .habit summary{min-height:0;font-size:13pt}
+.handout .week{margin:0 0 4mm}.handout .weeks a{min-height:0;padding:2mm 3mm}
+.index .ixl{columns:3;column-gap:7mm;list-style:none;margin:0;padding:0;font-size:9.2pt;line-height:1.55}
+.hsrc{margin:8mm 0 0;padding:3mm 0 0;border-top:.25mm solid var(--line);font-size:8pt;color:var(--muted);break-inside:avoid}
+/* players */
+.players .sec{break-before:page}
+.players .cover+main>.sec:first-child{break-before:auto}
+.players .pos .big{display:none}
+.players .two{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.ticks{list-style:none;margin:0;padding:0}.ticks li{position:relative;padding:0 0 1.6mm 7mm}
+.ticks li::before{content:"";position:absolute;left:0;top:.6mm;width:3.6mm;height:3.6mm;border:.4mm solid #15231b;border-radius:.6mm}
+.pcard{font-size:12pt;line-height:1.42}
+.pc-head{display:flex;align-items:center;gap:6mm;background:#ffd23f;padding:7mm 8mm;border-radius:3mm;margin:0 0 6mm}
+.pc-code{font:700 40pt/1 var(--display)}.pc-name{font:700 36pt/1 var(--display);text-transform:uppercase;margin:0}.pc-job{margin:1mm 0 0;font-size:13pt;font-weight:600}
+.pc-exh,.pc-drh{display:none}.pc-ex{margin:0 0 3mm}.pc-ex span{color:var(--muted)}
+.pc-sec h3,.pc-k{font:700 17pt/1 var(--display);text-transform:uppercase;color:var(--brand);margin:5mm 0 2mm}.pc-k{font-size:13pt;color:var(--ink);margin:0 0 1.5mm}
+.pc-list{margin:0;padding-left:6mm}.pc-list li{margin:0 0 1.4mm}
+.pc-two{display:grid;grid-template-columns:1fr 1fr;gap:8mm}.handout .calls{list-style:none;margin:0;padding:0;border:0;background:none}.pc-ex b::after{content:":"}.calls li{margin:0 0 1mm}.calls span{display:block;font-size:10pt;color:var(--muted)}
+.pc-mate p{margin:0}.pc-dr{margin:5mm 0 0}
+.pc-never{margin:5mm 0 0;padding:3.5mm 5mm;border-left:2mm solid var(--bad);background:#fbeeeb;font-weight:600}.pc-never b{color:var(--bad);text-transform:uppercase}
+.qs{counter-reset:q}
+.q{display:grid;grid-template-columns:29mm 1fr;gap:6mm;break-inside:avoid;margin:0 0 3.5mm;padding:0 0 3.5mm;border-bottom:.25mm solid var(--line);counter-increment:q}
+.q svg{width:100%;height:auto;border-radius:1.6mm;display:block}
+.qs-set{font-weight:600;font-size:11pt;margin:0 0 2mm}.qs-set::before{content:counter(q) ". ";color:var(--brand)}
+.ch{list-style:upper-alpha;margin:0;padding-left:6mm;font-size:10.5pt}.ch li{margin:0 0 1.4mm}.ch li::marker{font-weight:700;color:var(--brand)}
+.ans{margin:0;padding-left:6mm;font-size:9.4pt}.ans li{margin:0 0 1.2mm;break-inside:avoid}.ans span{color:var(--muted)}
+/* page breaks and stranded headings */
+.handout main .sub2,.handout #plan .sub2,.handout #p-concepts .sub2{margin:6mm 0 2.5mm;padding-top:0;border-top:0}
+.coaches #matchday,.coaches #read,.coaches #talk{break-before:page}
+.handout .mday{break-inside:avoid}
+.handout .cg-lead,.handout .big+.intro,.handout .sub2+.intro,.handout .tier-why{break-after:avoid}
+.handout .cards.three{columns:3}
+.handout .week dl{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 6mm}
+.handout .tier-why,.handout .week{max-width:none}
+.handout #p-concepts .intro,.handout .cg-lead{max-width:none}
+/* measure at the printed width, so fit() in handout.js gets real heights */
+@media screen{.handout .content{width:182mm}}
+.coaches .demo~.demo-head{break-before:page}
+.handout .whos:has(.who+.who){columns:2;column-gap:7mm}

@@ -475,7 +475,7 @@ function home(){
     '<div class="homegrid"><div class="pickbox">'+svg+'<p class="hint">Tap a shirt</p></div>'+
     '<div class="homeside"><ul class="chips" aria-label="Positions">'+chips+'</ul>'+
     '<a class="cta" href="#/q/all"><span class="cta-t">What would you do?</span><span class="cta-s">10 match moments from every position. You choose, then watch what happens.</span></a>'+bestLine('all')+
-    '<ul class="more"><li><a href="#/team"><b>Our game on one page</b><span>The rules, every phase, and the match-day checklist</span></a></li><li><a href="#/print"><b>All seven cards</b><span>Every position on one sheet, ready to print</span></a></li></ul></div></div>';
+    '<ul class="more"><li><a href="#/team"><b>Our game on one page</b><span>The rules, every phase, and the match-day checklist</span></a></li><li><a href="#/print"><b>All seven cards</b><span>Every position on one sheet, ready to print</span></a></li><li><a href="pdf/playing-connected-players.pdf" download><b>Download it as a PDF</b><span>Every position, plus the questions and answers</span></a></li></ul></div></div>';
 }
 
 /* ---------- position page: card, then watch it, then test yourself ---------- */
@@ -602,5 +602,7 @@ function route(){
   var h1=app.querySelector('h1,h2');document.title=(h1&&(m||location.hash.length>2)?h1.textContent+' · ':'')+'Your game · Playing connected';
   top();
 }
+/* tools/handout.js builds the players' PDF from the same data */
+window.PLAYBOOK={POS:POS,ORDER:ORDER,CARD:CARD,RULES:RULES,PHASES:PHASES,CALLS:CALLS,BEFORE:BEFORE,HALF:HALF,DRILLS:DRILLS,Q:Q,cardHTML:cardHTML};
 window.addEventListener('hashchange',route);route();
 })();

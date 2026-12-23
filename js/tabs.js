@@ -1,6 +1,6 @@
 (function(){
 /* ---------- contents: a sidebar on wide screens, a sheet on phones and tablets ---------- */
-var LABELS={'p-start':'Start here','p-plan':'Six-week plan','p-442':'Our 4-4-2','p-habits':'Where we are','p-with':'With the ball','p-pat':'Patterns','p-without':'Without the ball','p-trans':'Transitions','p-rest':'Restarts','p-concepts':'Concepts','p-train':'Practise'};
+var LABELS={'p-start':'Start here','p-plan':'Six-week plan','p-442':'Our 4-4-2','p-habits':'Where we are','p-with':'With the ball','p-pat':'Patterns','p-without':'Without the ball','p-trans':'Transitions','p-rest':'Restarts','p-concepts':'Principles of play','p-train':'Practise'};
 var GROUPS=[['Start',['p-start','p-plan','p-442','p-habits']],['Our game',['p-with','p-pat','p-without','p-trans','p-rest']],['Look it up',['p-concepts','p-train']]];
 var SKIP={'with':1,'patsec':1,'without':1,'transsec':1,'restarts':1,'glossary':1,'plan':1,'four':1};
 var panels=[].slice.call(document.querySelectorAll('.panel')),order=panels.map(function(p){return p.id;});

@@ -1,0 +1,13 @@
+# Playing connected: static site copied here by tools/deploy.sh and served by nginx.
+services:
+  football:
+    image: nginx:alpine
+    container_name: football
+    restart: unless-stopped
+    ports:
+      - "8103:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    labels:
+      - wud.tag.include=^\d+\.\d+\.\d+-alpine$$
