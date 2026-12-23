@@ -77,6 +77,17 @@ def print_pdf(kind, port, out, profile):
     return doc
 
 
+def looks_same(new, old):
+    """True if every page draws the same, so an unchanged document is not saved (and committed) again."""
+    if not os.path.exists(old):
+        return False
+    with pymupdf.open(new) as a, pymupdf.open(old) as b:
+        return len(a) == len(b) and a.metadata.get("title") == b.metadata.get("title") and all(
+            p.get_text() == q.get_text() and p.get_pixmap(dpi=60).samples == q.get_pixmap(dpi=60).samples
+            and [(k.get("uri"), k.get("page")) for k in p.get_links()] == [(k.get("uri"), k.get("page")) for k in q.get_links()]
+            for p, q in zip(a, b))
+
+
 def main():
     global pages
     if not CHROME:
@@ -102,6 +113,9 @@ def main():
             if not pages:
                 sys.exit(f"{kind}: no link targets found, so the page numbers would be blank")
             out = ROOT / "pdf" / DOCS[kind][1]
+            if looks_same(draft, out):
+                print(f"{out.name}: {count} pages, unchanged")
+                continue
             doc = pymupdf.open(draft)
             doc.save(out, garbage=4, deflate=True)
             doc.close()

@@ -31,7 +31,7 @@ Navigation: on wide screens a contents sidebar (js/tabs.js) lists every section,
 
 ## PDFs
 
-`pdf/` holds three documents made from the site itself: the coaches' notes, the players' guide and Principles of play. After changing the site, rebuild them with:
+`pdf/` holds three documents made from the site itself: the coaches' notes, the players' guide and Principles of play. A GitHub Action (`.github/workflows/pdfs.yml`) rebuilds them whenever the site changes on `main`, and commits them if they come out different, so `git pull` before the next change. To build them yourself:
 
     python tools/make_pdfs.py
 
@@ -39,4 +39,4 @@ It needs Google Chrome and `pip install pymupdf`. Each animation becomes one sti
 
 ## Hosting it yourself
 
-`tools/deploy.sh user@host` copies the last commit to `/opt/stacks/football` on a Docker host and serves it with nginx on port 8103.
+`git pull`, to pick up the latest PDFs, then `tools/deploy.sh user@host`, which copies the last commit to `/opt/stacks/football` on a Docker host and serves it with nginx on port 8103.

@@ -9,7 +9,7 @@ git -c core.autocrlf=false archive HEAD | ssh "$HOST" '
   mkdir -p /opt/stacks/football && cd /opt/stacks/football
   rm -rf new && mkdir new && tar -xf - -C new
   cp new/tools/server/compose.yaml new/tools/server/nginx.conf .
-  rm -rf new/tools new/README.md
+  rm -rf new/tools new/README.md new/.github
   rm -rf old; if [ -d site ]; then mv site old; fi
   mv new site; rm -rf old
   docker compose up -d --force-recreate --quiet-pull 2>&1 | tail -1

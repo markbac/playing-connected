@@ -1,0 +1,55 @@
+# Rebuild the PDFs when the site changes, and publish them if they come out different.
+name: Build PDFs
+
+on:
+  push:
+    branches: [main]
+    # not pdf/, so the commit made below cannot start another run
+    paths:
+      - index.html
+      - player.html
+      - "js/**"
+      - "css/**"
+      - tools/make_pdfs.py
+      - "tools/handout.*"
+      - .github/workflows/pdfs.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: pdfs
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install pymupdf
+      - run: python tools/make_pdfs.py
+      - name: Keep a copy with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdfs
+          path: pdf/*.pdf
+          retention-days: 14
+      - name: Commit and publish if they changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add pdf
+          if git diff --cached --quiet; then echo "PDFs are already up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild the PDFs"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # a commit made by an Action does not republish GitHub Pages by itself
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
